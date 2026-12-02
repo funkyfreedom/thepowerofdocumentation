@@ -1,6 +1,6 @@
 # The Power of Documentation
 
-The website at [thepowerofdocumentation.org](https://thepowerofdocumentation.org): an initiative by Daniel D'Esposito, former executive director of HURIDOCS.
+The website at [thepowerofdocumentation.org](https://thepowerofdocumentation.org): an initiative by Daniel D'Esposito.
 
 It makes one argument. With AI tools, anyone can now build search, libraries and charts on top of a document collection in days. What can't be made up is the raw documentation: the full texts, the PDFs, the dates and case numbers. Institutions that publish their records openly and completely make all of this possible. The site thanks HURIDOCS for Uwazi, the open-source software behind two of the collections used.
 

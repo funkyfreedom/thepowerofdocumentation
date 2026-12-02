@@ -1,6 +1,6 @@
 # The Power of Documentation
 
-> An initiative by Daniel D'Esposito, former executive director of HURIDOCS. It argues that open raw documents (full texts, PDFs, basic metadata) are what make public records useful, because with AI tools anyone can now build search, libraries and charts on top of them in days. It presents three public-domain human rights sites built that way, and thanks HURIDOCS for Uwazi, the open-source documentation software behind two of their sources.
+> An initiative by Daniel D'Esposito. It argues that open raw documents (full texts, PDFs, basic metadata) are what make public records useful, because with AI tools anyone can now build search, libraries and charts on top of them in days. It presents three public-domain human rights sites built that way, and thanks HURIDOCS for Uwazi, the open-source documentation software behind two of their sources.
 
 ## Pages
 
