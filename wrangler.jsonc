@@ -1,0 +1,15 @@
+// Cloudflare Workers config. Every push to main is built and deployed by
+// Cloudflare (Workers Builds runs `npx wrangler deploy`).
+{
+  "name": "thepowerofdocumentation",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  "observability": { "enabled": true }
+}

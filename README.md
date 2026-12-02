@@ -1,0 +1,19 @@
+# The Power of Documentation
+
+The website at [thepowerofdocumentation.org](https://thepowerofdocumentation.org): an initiative by Daniel D'Esposito, former executive director of HURIDOCS.
+
+It makes one argument. With AI tools, anyone can now build search, libraries and charts on top of a document collection in days. What can't be made up is the raw documentation: the full texts, the PDFs, the dates and case numbers. Institutions that publish their records openly and completely make all of this possible. The site thanks HURIDOCS for Uwazi, the open-source software behind two of the collections used.
+
+It's the home page for three public-domain sites built that way:
+
+| Site | Code | Sources |
+|---|---|---|
+| [African Standards](https://africanstandards.org) | [africanstandards](https://github.com/funkyfreedom/africanstandards) | [achpr-sources](https://github.com/funkyfreedom/achpr-sources) |
+| [Africamericas](https://africamericas.org) | [africamericas](https://github.com/funkyfreedom/africamericas) | [interamerican-sources](https://github.com/funkyfreedom/interamerican-sources) |
+| [Security Council Record](https://securitycouncilrecord.org) | [unsc](https://github.com/funkyfreedom/unsc) | [unsc-sources](https://github.com/funkyfreedom/unsc-sources) |
+
+## How it's built
+
+Static HTML in `public/`, no build step. `worker.js` serves it and sends www to the bare domain. Every push to `main` is deployed by Cloudflare (Workers Builds runs `npx wrangler deploy`). The contact form posts to Web3Forms.
+
+The text is public domain ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). Made by Daniel D'Esposito, with Claude.

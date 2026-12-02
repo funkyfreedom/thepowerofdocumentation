@@ -1,0 +1,14 @@
+# The Power of Documentation
+
+> An initiative by Daniel D'Esposito, former executive director of HURIDOCS. It argues that open raw documents (full texts, PDFs, basic metadata) are what make public records useful, because with AI tools anyone can now build search, libraries and charts on top of them in days. It presents three public-domain human rights sites built that way, and thanks HURIDOCS for Uwazi, the open-source documentation software behind two of their sources.
+
+## Pages
+
+- [Home](https://thepowerofdocumentation.org/): the argument, the three sites, and the thanks to HURIDOCS and Uwazi.
+- [Contact](https://thepowerofdocumentation.org/contact/): write to Daniel D'Esposito.
+
+## The three sites
+
+- [African Standards](https://africanstandards.org/): the human rights standards of the African Commission on Human and Peoples' Rights.
+- [Africamericas](https://africamericas.org/): the African and Inter-American human rights systems compared.
+- [Security Council Record](https://securitycouncilrecord.org/): every UN Security Council resolution, vote and veto since 1946.

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | The Power of Documentation</title>
+<meta name="description" content="Write to Daniel D'Esposito about The Power of Documentation: a site you built from open documents, a collection to open up, or a problem on this site.">
+<link rel="canonical" href="https://thepowerofdocumentation.org/contact/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Power of Documentation">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thepowerofdocumentation.org/contact/">
+<meta property="og:title" content="The Power of Documentation">
+<meta property="og:description" content="Open raw documents are a treasure. Three human rights websites built from them in a few weeks, and the case for publishing everything.">
+<meta property="og:image" content="https://thepowerofdocumentation.org/og.jpg">
+<meta property="og:image:secure_url" content="https://thepowerofdocumentation.org/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Power of Documentation: three human rights websites built from open documents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Power of Documentation">
+<meta name="twitter:description" content="Open raw documents are a treasure. Three human rights websites built from them in a few weeks, and the case for publishing everything.">
+<meta name="twitter:image" content="https://thepowerofdocumentation.org/og.jpg">
+<meta name="twitter:image:alt" content="The Power of Documentation: three human rights websites built from open documents">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1d2433">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt=""><span>The Power of Documentation</span></a>
+    <nav aria-label="Main"><a href="#sites">The sites</a><a href="#why">Why</a><a href="#uwazi">Uwazi</a><a href="#yours">Build yours</a></nav>
+  </div>
+</header>
+
+<main id="main"><section><div class="wrap narrow"><p class="kicker">Contact</p><h1>Tell me.</h1>
+<p class="lede">Built something from open documents, hold a collection you'd like to open up, or found a problem on this site? Write here. Messages go to me and are not published.</p>
+<form class="form" id="f"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label for="n">Name (optional)</label><input id="n" name="name" autocomplete="name">
+<label for="e">Email, if you'd like a reply (optional)</label><input id="e" name="email" type="email" autocomplete="email">
+<label for="m">Message</label><textarea id="m" name="message" required></textarea>
+<button class="btn" type="submit">Send</button><p id="s" role="status" aria-live="polite"></p></form></div></section>
+<script>
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,s=document.getElementById('s'),d=new FormData(f);
+d.append('access_key','0cb697bf-313d-40d3-b626-92957b841922');d.append('subject','The Power of Documentation: message from the contact form');d.append('from_name','The Power of Documentation');s.textContent='Sending…';
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:d});const j=await r.json();if(j.success){f.reset();s.textContent='Thank you. Your message is on its way.'}else{s.textContent='That did not go through. Please try again in a minute.'}}catch(x){s.textContent='That did not go through. Please check your connection and try again.'}});
+</script></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>The Power of Documentation is an initiative by Daniel D'Esposito, former executive director of HURIDOCS, made with Claude. The documents belong to the institutions that published them. The text of this site is public domain (CC0). Site files: <a href="https://github.com/funkyfreedom/thepowerofdocumentation">github.com/funkyfreedom/thepowerofdocumentation</a>.</p>
+    <p>The sites: <a href="https://africanstandards.org">African Standards</a> · <a href="https://africamericas.org">Africamericas</a> · <a href="https://securitycouncilrecord.org">Security Council Record</a> · <a href="/contact/">Contact</a></p>
+    <p><strong>Accessibility.</strong> I built this site to work with a keyboard, screen readers, phone screens and 200% zoom, with high-contrast text, and I aim for WCAG 2.2 AA. If anything gets in your way, <a href="/contact/">tell me</a> and I'll fix it.</p>
+  </div>
+</footer>
+</body>
+</html>
