@@ -4,7 +4,7 @@
 
 ## Pages
 
-- [Home](https://thepowerofdocumentation.org/): the argument, the three sites, and the thanks to HURIDOCS and Uwazi.
+- [Home](https://thepowerofdocumentation.org/): the argument, the three sites, the three layers that make them possible (human imagination, AI, cheap storage), the tools used (Claude Fable, Claude Opus, Firecrawl, Apify), the thanks to HURIDOCS and Uwazi, and a contact form.
 - [Contact](https://thepowerofdocumentation.org/contact/): write to Daniel D'Esposito.
 
 ## The three sites

@@ -36,7 +36,7 @@
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt=""><span>The Power of Documentation</span></a>
-    <nav aria-label="Main"><a href="#sites">The sites</a><a href="#why">Why</a><a href="#uwazi">Uwazi</a><a href="#yours">Build yours</a></nav>
+    <nav aria-label="Main"><a href="/#sites">The sites</a><a href="/#layers">Three layers</a><a href="/#why">Why</a><a href="/#uwazi">Uwazi</a><a href="/#yours">Build yours</a></nav>
   </div>
 </header>
 
@@ -47,11 +47,7 @@
 <label for="e">Email, if you'd like a reply (optional)</label><input id="e" name="email" type="email" autocomplete="email">
 <label for="m">Message</label><textarea id="m" name="message" required></textarea>
 <button class="btn" type="submit">Send</button><p id="s" role="status" aria-live="polite"></p></form></div></section>
-<script>
-document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,s=document.getElementById('s'),d=new FormData(f);
-d.append('access_key','0cb697bf-313d-40d3-b626-92957b841922');d.append('subject','The Power of Documentation: message from the contact form');d.append('from_name','The Power of Documentation');s.textContent='Sending…';
-try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:d});const j=await r.json();if(j.success){f.reset();s.textContent='Thank you. Your message is on its way.'}else{s.textContent='That did not go through. Please try again in a minute.'}}catch(x){s.textContent='That did not go through. Please check your connection and try again.'}});
-</script></main>
+<script src="/form.js" defer></script></main>
 
 <footer class="foot">
   <div class="wrap">

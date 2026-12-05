@@ -48,12 +48,23 @@ section{padding:64px 0}
 .uwazi{background:var(--paper)}
 .yours{background:#fff;border-top:1px solid var(--line)}
 .foot{background:var(--ink);color:#d9dde6;padding:36px 0;font-size:15px}
-.foot a{color:#fff}
+.foot a{color:#fff;overflow-wrap:anywhere}
 .foot p{margin:0 0 12px;max-width:80ch}
 .form label{display:block;font-weight:600;margin:16px 0 6px}
 .form input,.form textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #8a8f9c;border-radius:8px;background:#fff;color:var(--ink)}
 .form textarea{min-height:160px}
 .form button{margin-top:18px;border:0;cursor:pointer;font:inherit}
 .hp{position:absolute;left:-9999px}
-@media (max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.hero{padding:44px 0 36px}section{padding:44px 0}.top nav{gap:14px;font-size:15px}}
+.next{margin:24px 0 0;color:var(--muted)}
+.next b{color:var(--ink)}
+.layers{border-top:1px solid var(--line)}
+.stack{list-style:none;padding:0;margin:0 0 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.stack li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.stack .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700}
+.stack h3{margin:12px 0 6px}
+.stack p{margin:0;color:var(--muted)}
+.tools{padding-left:22px;margin:0}
+.tools li{margin:0 0 10px}
+.yours .form{margin-top:4px}
+@media (max-width:900px){.cards,.stack{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.hero{padding:44px 0 36px}section{padding:44px 0}.top nav{gap:11px;font-size:15px}}

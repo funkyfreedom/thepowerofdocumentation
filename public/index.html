@@ -46,7 +46,7 @@
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt=""><span>The Power of Documentation</span></a>
-    <nav aria-label="Main"><a href="#sites">The sites</a><a href="#why">Why</a><a href="#uwazi">Uwazi</a><a href="#yours">Build yours</a></nav>
+    <nav aria-label="Main"><a href="#sites">The sites</a><a href="#layers">Three layers</a><a href="#why">Why</a><a href="#uwazi">Uwazi</a><a href="#yours">Build yours</a></nav>
   </div>
 </header>
 
@@ -94,6 +94,39 @@
         </div>
       </article>
     </div>
+    <p class="next"><b>Coming soon:</b> a fourth site, on slavery law.</p>
+  </div>
+</section>
+
+<section id="layers" class="layers">
+  <div class="wrap">
+    <h2>Three layers make this possible</h2>
+    <p class="sub">I think a revolution is coming in how documentation gets used. It's incredible what you can do today when you put technology and documentation together.</p>
+    <ol class="stack">
+      <li>
+        <span class="n" aria-hidden="true">1</span>
+        <h3>Human imagination</h3>
+        <p>Someone has to see what a collection could become: how to organise the information and how to show it. That part is still ours.</p>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">2</span>
+        <h3>AI that does the crunching</h3>
+        <p>Indexing, cataloguing, abstracting, building a taxonomy. That used to take months, sometimes years. With today's tools it takes about half a day. A collection of 6,000 pages is no problem. Neither is 50,000.</p>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">3</span>
+        <h3>Storage that costs very little</h3>
+        <p>Services like <a href="https://github.com">GitHub</a> and <a href="https://www.cloudflare.com">Cloudflare</a> hold the documents and serve the site for very little money. So a full repository can go online very quickly.</p>
+      </li>
+    </ol>
+    <div class="narrow">
+      <h3>The tools behind these sites</h3>
+      <ul class="tools">
+        <li><b>Claude Fable</b> for the scoping, the research and the concept.</li>
+        <li><b>Claude Opus</b> for all the crunching.</li>
+        <li><b><a href="https://www.firecrawl.dev">Firecrawl</a> and <a href="https://apify.com">Apify</a></b>, connected directly to Claude Opus, to look for the documents, scrape them, turn PDFs into text and read web pages very fast.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -103,6 +136,7 @@
     <p>A few years ago, a site like Africamericas would have needed a research team and a grant. Reading 900 decisions, coding the rights in each, matching them across two treaties, drawing the charts: that's months of work.</p>
     <p>With Claude it took days. And I think that's now true for anyone with a question and some patience. Libraries, timelines, maps, comparisons, search across every word. The only limit is imagination.</p>
     <p><strong>But none of it works without the raw documents.</strong> The PDFs, the full texts, the dates and case numbers. You can't build on a record that was never published, or that sits behind a login, or that was summarised and the original thrown away.</p>
+    <p>It's a bit like accounting. The books are only as good as the receipts underneath.</p>
     <p>So the value has moved. The hard, slow, precious part is the documentation itself: collected, kept and published in full. Everything built on top is quick by comparison.</p>
     <h3>What I'd ask of any institution with a public record</h3>
     <ol class="asks">
@@ -119,6 +153,7 @@
     <h2>Thank you, HURIDOCS and Uwazi</h2>
     <p>Two of these three sites stand on collections built with <a href="https://uwazi.io">Uwazi</a>: <a href="https://summa.cejil.org">SUMMA</a>, CEJIL's database of Inter-American decisions, and the African Commission's own Digital Library. SUMMA's open API let me pull all 4,937 of its records and 6,113 PDFs in one go, with clean metadata attached. The Digital Library gave African Standards its decision outcomes.</p>
     <p>Uwazi is open-source database software for documentation work, built by <a href="https://huridocs.org">HURIDOCS</a> in Geneva. The name means openness in Swahili. It's released under the MIT licence and used by more than 350 organisations.</p>
+    <p>That's the key. Collections like SUMMA and the African Commission's library make the source documents available. With the source documents, you can do anything.</p>
     <p>Speaking as someone building on the data: the years HURIDOCS spent helping human rights groups organise and open their records are paying off in ways few people imagined. Kudos to the team for that far-sighted work.</p>
   </div>
 </section>
@@ -127,10 +162,17 @@
   <div class="wrap narrow">
     <h2>Build yours</h2>
     <p>All the code and data behind the three sites are on GitHub, in the public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). Take them, copy the method, point it at another collection. A national human rights commission, a truth commission, a court, a UN treaty body.</p>
-    <p>If you build something, or if you hold a collection and want help opening it up, <a href="/contact/">tell me</a>. I'd love to hear about it.</p>
+    <h3 id="contact">Have an idea for a documentation project?</h3>
+    <p>Please reach out. The same goes if you've built something, or if you hold a collection and want help opening it up. I'd love to hear about it. Messages go to me and are not published.</p>
+    <form class="form" id="f"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label for="n">Name (optional)</label><input id="n" name="name" autocomplete="name">
+    <label for="e">Email, if you'd like a reply (optional)</label><input id="e" name="email" type="email" autocomplete="email">
+    <label for="m">Message</label><textarea id="m" name="message" required></textarea>
+    <button class="btn" type="submit">Send</button><p id="s" role="status" aria-live="polite"></p></form>
   </div>
 </section>
 </main>
+<script src="/form.js" defer></script>
 
 <footer class="foot">
   <div class="wrap">
