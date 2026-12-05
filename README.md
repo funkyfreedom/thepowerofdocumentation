@@ -12,6 +12,8 @@ It's the home page for three public-domain sites built that way:
 | [Africamericas](https://africamericas.org) | [africamericas](https://github.com/funkyfreedom/africamericas) | [interamerican-sources](https://github.com/funkyfreedom/interamerican-sources) |
 | [Security Council Record](https://securitycouncilrecord.org) | [unsc](https://github.com/funkyfreedom/unsc) | [unsc-sources](https://github.com/funkyfreedom/unsc-sources) |
 
+The [Power tools](https://thepowerofdocumentation.org/power-tools/) page shows 17 research tools from the three sites, with how to use each one. Its screenshots are in `public/img/tools/`.
+
 ## How it's built
 
 Static HTML in `public/`, no build step. `worker.js` serves it and sends www to the bare domain. Every push to `main` is deployed by Cloudflare (Workers Builds runs `npx wrangler deploy`). The contact form posts to Web3Forms.
