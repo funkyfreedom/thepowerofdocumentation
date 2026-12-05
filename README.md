@@ -12,7 +12,7 @@ It's the home page for three public-domain sites built that way:
 | [Africamericas](https://africamericas.org) | [africamericas](https://github.com/funkyfreedom/africamericas) | [interamerican-sources](https://github.com/funkyfreedom/interamerican-sources) |
 | [Security Council Record](https://securitycouncilrecord.org) | [unsc](https://github.com/funkyfreedom/unsc) | [unsc-sources](https://github.com/funkyfreedom/unsc-sources) |
 
-The [Power tools](https://thepowerofdocumentation.org/power-tools/) page shows 17 research tools from the three sites, with how to use each one. Its screenshots are in `public/img/tools/`.
+The site is one page. The 17 power tools are a section of the home page (`#tools`), with screenshots in `public/img/tools/`. The old `/power-tools/` and `/contact/` addresses are redirected by `worker.js`.
 
 `public/how-we-made-it/` is a method page that is live but unlisted for now: it has `noindex`, and it is not in the menu or the sitemap. To release it, remove the `noindex` line, add it to `sitemap.xml` and link it.
 
