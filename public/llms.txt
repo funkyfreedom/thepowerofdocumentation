@@ -1,13 +1,14 @@
 # The Power of Documentation
 
-> An initiative by Daniel D'Esposito. It argues that open raw documents (full texts, PDFs, basic metadata) are what make public records useful, because with AI tools anyone can now build search, libraries and charts on top of them in days. It presents three public-domain human rights sites built that way, and thanks HURIDOCS for Uwazi, the open-source documentation software behind two of their sources.
+> An initiative by Daniel D'Esposito. It argues that open raw documents (full texts, PDFs, basic metadata) are what make public records useful, because with AI tools anyone can now build search, libraries and charts on top of them very quickly. It presents four human rights and UN documentation sites built that way, and thanks HURIDOCS for Uwazi, the open-source documentation software behind two of their sources.
 
 ## Pages
 
-- [Home](https://thepowerofdocumentation.org/): one page with the argument, four projects (three live, one on slavery law coming), 17 power tools with how to use each, the three layers that make them possible, and a project form.
+- [Home](https://thepowerofdocumentation.org/): one page with the argument, four live projects, 24 power tools with how to use each, the three layers that make them possible, and a project form.
 
-## The three sites
+## The four sites
 
 - [African Standards](https://africanstandards.org/): the human rights standards of the African Commission on Human and Peoples' Rights.
 - [Africamericas](https://africamericas.org/): the African and Inter-American human rights systems compared.
 - [Security Council Record](https://securitycouncilrecord.org/): every UN Security Council resolution, vote and veto since 1946.
+- [Anti-Slavery Law Library](https://antislaverycaselaw.org/): treaties, judgments and UN documents on slavery, servitude and forced labour, tagged and linked for people who litigate.
