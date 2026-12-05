@@ -177,13 +177,24 @@
   <div class="wrap narrow">
     <h2>Build yours</h2>
     <p>All the code and data behind the three sites are on GitHub, in the public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). Take them, copy the method, point it at another collection. A national human rights commission, a truth commission, a court, a UN treaty body.</p>
-    <h3 id="contact">Have an idea for a documentation project?</h3>
-    <p>Please reach out. The same goes if you've built something, or if you hold a collection and want help opening it up. I'd love to hear about it. Messages go to me and are not published.</p>
+    <h3 id="contact">Have a documentation project in mind?</h3>
+    <p>Would you like help with your own documentation project? It might involve national law, case law, domestic legislation or a particular theme. Please reach out.</p>
     <form class="form" id="f"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label for="n">Name (optional)</label><input id="n" name="name" autocomplete="name">
-    <label for="e">Email, if you'd like a reply (optional)</label><input id="e" name="email" type="email" autocomplete="email">
-    <label for="m">Message</label><textarea id="m" name="message" required></textarea>
-    <button class="btn" type="submit">Send</button><p id="s" role="status" aria-live="polite"></p></form>
+    <label for="m">What's the project, and what do you want to achieve?</label>
+    <p class="hint" id="mh">The scope, who it's for, and what you'd like people to be able to do with it.</p>
+    <textarea id="m" name="project" required aria-describedby="mh"></textarea>
+    <label for="src">What sources do you have?</label>
+    <p class="hint" id="sh">Describe them or paste links. Roughly how many documents helps too.</p>
+    <textarea id="src" name="sources" class="short" aria-describedby="sh"></textarea>
+    <fieldset class="chks">
+      <legend>Which power tools interest you most?</legend>
+      <p class="hint">Tick any that fit. <a href="/power-tools/">See what each one does</a>.</p>
+      <div class="chkgrid"><label class="chk"><input type="checkbox" name="tool" value="The growth chart"> <span>The growth chart</span></label><label class="chk"><input type="checkbox" name="tool" value="Topic track record"> <span>Topic track record</span></label><label class="chk"><input type="checkbox" name="tool" value="Rights side by side"> <span>Rights side by side</span></label><label class="chk"><input type="checkbox" name="tool" value="Case origin maps"> <span>Case origin maps</span></label><label class="chk"><input type="checkbox" name="tool" value="Compliance tracker"> <span>Compliance tracker</span></label><label class="chk"><input type="checkbox" name="tool" value="Resolution compare"> <span>Resolution compare</span></label><label class="chk"><input type="checkbox" name="tool" value="Language lab"> <span>Language lab</span></label><label class="chk"><input type="checkbox" name="tool" value="Document reader"> <span>Document reader</span></label><label class="chk"><input type="checkbox" name="tool" value="Super search"> <span>Super search</span></label><label class="chk"><input type="checkbox" name="tool" value="Claim checker"> <span>Claim checker</span></label><label class="chk"><input type="checkbox" name="tool" value="Abstention tables"> <span>Abstention tables</span></label><label class="chk"><input type="checkbox" name="tool" value="Country record"> <span>Country record</span></label><label class="chk"><input type="checkbox" name="tool" value="Year in review"> <span>Year in review</span></label><label class="chk"><input type="checkbox" name="tool" value="Copy, cite, download"> <span>Copy, cite, download</span></label><label class="chk"><input type="checkbox" name="tool" value="Citation map"> <span>Citation map</span></label><label class="chk"><input type="checkbox" name="tool" value="Most cited provisions"> <span>Most cited provisions</span></label><label class="chk"><input type="checkbox" name="tool" value="Who cites whom"> <span>Who cites whom</span></label></div>
+    </fieldset>
+    <label for="n">Your name</label><input id="n" name="name" autocomplete="name">
+    <label for="e">Your email</label><input id="e" name="email" type="email" autocomplete="email" required>
+    <button class="btn" type="submit">Send</button><p id="s" role="status" aria-live="polite"></p>
+    <p class="hint">Your message goes to me, Daniel D'Esposito. I'll reply within 2 business days to set up a discussion. Nothing you send is published.</p></form>
   </div>
 </section>
 </main>

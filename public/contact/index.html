@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact | The Power of Documentation</title>
-<meta name="description" content="Write to Daniel D'Esposito about The Power of Documentation: a site you built from open documents, a collection to open up, or a problem on this site.">
+<meta name="description" content="Tell Daniel D'Esposito about your documentation project: its scope, your sources and the power tools you'd like. He replies within 2 business days.">
 <link rel="canonical" href="https://thepowerofdocumentation.org/contact/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -41,13 +41,24 @@
   </div>
 </header>
 
-<main id="main"><section><div class="wrap narrow"><p class="kicker">Contact</p><h1>Tell me.</h1>
-<p class="lede">Built something from open documents, hold a collection you'd like to open up, or found a problem on this site? Write here. Messages go to me and are not published.</p>
+<main id="main"><section><div class="wrap narrow"><p class="kicker">Contact</p><h1>Tell me about your project.</h1>
+<p class="lede">Would you like help with your own documentation project? It might involve national law, case law, domestic legislation or a particular theme. Found a problem on this site? You can tell me that here too.</p>
 <form class="form" id="f"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label for="n">Name (optional)</label><input id="n" name="name" autocomplete="name">
-<label for="e">Email, if you'd like a reply (optional)</label><input id="e" name="email" type="email" autocomplete="email">
-<label for="m">Message</label><textarea id="m" name="message" required></textarea>
-<button class="btn" type="submit">Send</button><p id="s" role="status" aria-live="polite"></p></form></div></section>
+    <label for="m">What's the project, and what do you want to achieve?</label>
+    <p class="hint" id="mh">The scope, who it's for, and what you'd like people to be able to do with it.</p>
+    <textarea id="m" name="project" required aria-describedby="mh"></textarea>
+    <label for="src">What sources do you have?</label>
+    <p class="hint" id="sh">Describe them or paste links. Roughly how many documents helps too.</p>
+    <textarea id="src" name="sources" class="short" aria-describedby="sh"></textarea>
+    <fieldset class="chks">
+      <legend>Which power tools interest you most?</legend>
+      <p class="hint">Tick any that fit. <a href="/power-tools/">See what each one does</a>.</p>
+      <div class="chkgrid"><label class="chk"><input type="checkbox" name="tool" value="The growth chart"> <span>The growth chart</span></label><label class="chk"><input type="checkbox" name="tool" value="Topic track record"> <span>Topic track record</span></label><label class="chk"><input type="checkbox" name="tool" value="Rights side by side"> <span>Rights side by side</span></label><label class="chk"><input type="checkbox" name="tool" value="Case origin maps"> <span>Case origin maps</span></label><label class="chk"><input type="checkbox" name="tool" value="Compliance tracker"> <span>Compliance tracker</span></label><label class="chk"><input type="checkbox" name="tool" value="Resolution compare"> <span>Resolution compare</span></label><label class="chk"><input type="checkbox" name="tool" value="Language lab"> <span>Language lab</span></label><label class="chk"><input type="checkbox" name="tool" value="Document reader"> <span>Document reader</span></label><label class="chk"><input type="checkbox" name="tool" value="Super search"> <span>Super search</span></label><label class="chk"><input type="checkbox" name="tool" value="Claim checker"> <span>Claim checker</span></label><label class="chk"><input type="checkbox" name="tool" value="Abstention tables"> <span>Abstention tables</span></label><label class="chk"><input type="checkbox" name="tool" value="Country record"> <span>Country record</span></label><label class="chk"><input type="checkbox" name="tool" value="Year in review"> <span>Year in review</span></label><label class="chk"><input type="checkbox" name="tool" value="Copy, cite, download"> <span>Copy, cite, download</span></label><label class="chk"><input type="checkbox" name="tool" value="Citation map"> <span>Citation map</span></label><label class="chk"><input type="checkbox" name="tool" value="Most cited provisions"> <span>Most cited provisions</span></label><label class="chk"><input type="checkbox" name="tool" value="Who cites whom"> <span>Who cites whom</span></label></div>
+    </fieldset>
+    <label for="n">Your name</label><input id="n" name="name" autocomplete="name">
+    <label for="e">Your email</label><input id="e" name="email" type="email" autocomplete="email" required>
+    <button class="btn" type="submit">Send</button><p id="s" role="status" aria-live="polite"></p>
+    <p class="hint">Your message goes to me, Daniel D'Esposito. I'll reply within 2 business days to set up a discussion. Nothing you send is published.</p></form></div></section>
 <script src="/form.js" defer></script></main>
 
 <footer class="foot">
