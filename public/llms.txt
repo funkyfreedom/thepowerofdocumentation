@@ -11,4 +11,4 @@
 - [African Standards](https://africanstandards.org/): the human rights standards of the African Commission on Human and Peoples' Rights.
 - [Africamericas](https://africamericas.org/): the African and Inter-American human rights systems compared.
 - [Security Council Record](https://securitycouncilrecord.org/): every UN Security Council resolution, vote and veto since 1946.
-- [Anti-Slavery Law Library](https://antislaverycaselaw.org/): treaties, judgments and UN documents on slavery, servitude and forced labour, tagged and linked for people who litigate.
+- [Anti-Slavery Case Law](https://antislaverycaselaw.org/): treaties, judgments and UN documents on slavery, servitude and forced labour, tagged and linked for people who litigate.

@@ -11,7 +11,7 @@ It's the home page for four sites built that way (the first three are public dom
 | [African Standards](https://africanstandards.org) | [africanstandards](https://github.com/funkyfreedom/africanstandards) | [achpr-sources](https://github.com/funkyfreedom/achpr-sources) |
 | [Africamericas](https://africamericas.org) | [africamericas](https://github.com/funkyfreedom/africamericas) | [interamerican-sources](https://github.com/funkyfreedom/interamerican-sources) |
 | [Security Council Record](https://securitycouncilrecord.org) | [unsc](https://github.com/funkyfreedom/unsc) | [unsc-sources](https://github.com/funkyfreedom/unsc-sources) |
-| [Anti-Slavery Law Library](https://antislaverycaselaw.org) | | |
+| [Anti-Slavery Case Law](https://antislaverycaselaw.org) | | |
 
 The site is one page. The 24 power tools are a section of the home page (`#tools`), with screenshots in `public/img/tools/`. The old `/power-tools/` and `/contact/` addresses are redirected by `worker.js`.
 
