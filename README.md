@@ -14,6 +14,10 @@ It's the home page for three public-domain sites built that way:
 
 The [Power tools](https://thepowerofdocumentation.org/power-tools/) page shows 17 research tools from the three sites, with how to use each one. Its screenshots are in `public/img/tools/`.
 
+`public/how-we-made-it/` is a method page that is live but unlisted for now: it has `noindex`, and it is not in the menu or the sitemap. To release it, remove the `noindex` line, add it to `sitemap.xml` and link it.
+
+`public/site.js` runs the phone menu and the sticky call to action.
+
 ## How it's built
 
 Static HTML in `public/`, no build step. `worker.js` serves it and sends www to the bare domain. Every push to `main` is deployed by Cloudflare (Workers Builds runs `npx wrangler deploy`). The contact form posts to Web3Forms.

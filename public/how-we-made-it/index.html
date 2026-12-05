@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we made it: from source documents to research tools | The Power of Documentation</title>
+<meta name="description" content="How three human rights and UN document sites were built with AI: collecting sources by API and scraping, indexing with Claude, integrity checks, and static publishing on GitHub and Cloudflare.">
+<link rel="canonical" href="https://thepowerofdocumentation.org/how-we-made-it/">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Power of Documentation">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thepowerofdocumentation.org/how-we-made-it/">
+<meta property="og:title" content="How we made it: from source documents to research tools">
+<meta property="og:description" content="How three human rights and UN document sites were built with AI: collecting sources by API and scraping, indexing with Claude, integrity checks, and static publishing on GitHub and Cloudflare.">
+<meta property="og:image" content="https://thepowerofdocumentation.org/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Power of Documentation: three human rights websites built from open documents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How we made it: from source documents to research tools">
+<meta name="twitter:description" content="How three human rights and UN document sites were built with AI: collecting sources by API and scraping, indexing with Claude, integrity checks, and static publishing on GitHub and Cloudflare.">
+<meta name="twitter:image" content="https://thepowerofdocumentation.org/og.jpg">
+<meta name="twitter:image:alt" content="The Power of Documentation: three human rights websites built from open documents">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1d2433">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt=""><span>The Power of Documentation</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" hidden><span class="bars" aria-hidden="true"></span><span class="vh">Menu</span></button>
+    <nav id="nav" aria-label="Main"><a href="/#sites">Sites</a><a href="/power-tools/">Power tools</a><a href="/#layers">Layers</a><a href="/#why">Why</a><a href="/#uwazi">Uwazi</a><a href="/#yours">Build yours</a></nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Method</p>
+    <h1>How we made it.</h1>
+    <p class="lede">Three sites, one method, five steps. Each step is written up here with the tools we used and the numbers that came out. All the code and data are public, so you can check any of it.</p>
+    <ul class="jump"><li><a href="#question">1. The question</a></li><li><a href="#collect">2. Collect</a></li><li><a href="#read">3. Read and index</a></li><li><a href="#check">4. Check</a></li><li><a href="#publish">5. Publish</a></li><li><a href="#kit">The kit</a></li></ul>
+  </div>
+</section>
+
+<section id="question" class="why">
+  <div class="wrap narrow">
+    <h2>1. Start with a question</h2>
+    <p>Every site began as a conversation with <b>Claude Fable</b>. What does this institution's record hold? What already exists, so we don't build it twice? What would a lawyer, a diplomat or a researcher want to ask it?</p>
+    <p>Fable did the scoping, the research and the concept. That gave us a plan before any document was touched: the sources, the taxonomy, the pages and the tools.</p>
+    <p>The questions were plain ones. How did the African Commission's standards grow? Do two human rights systems find the same violations? How has the Security Council's language changed in 80 years?</p>
+  </div>
+</section>
+
+<section id="collect">
+  <div class="wrap narrow">
+    <h2>2. Collect the source documents</h2>
+    <p>This is the API and file work, and it's where <b>Claude Opus</b> takes over. It ran the calls, saved the files and counted what came back.</p>
+    <h3>Africamericas: one clean pull from an open API</h3>
+    <p><a href="https://summa.cejil.org">SUMMA</a>, CEJIL's database of Inter-American decisions, runs on <a href="https://uwazi.io">Uwazi</a> and has a public API. On 1 December 2026 we pulled all of it: 4,937 records of 13 types, with 6,113 attached files (3,844 in Spanish, 1,996 in English, 257 in Portuguese).</p>
+    <p>The count for each type matched SUMMA's own total. The PDFs came to 1.92 GB and 125,300 pages, and every file matched the size SUMMA records for it. They're kept in Cloudflare R2 storage.</p>
+    <p>The text was extracted with pdftotext. 6,102 files have a text layer. 11 are scans that still need OCR, and they're listed as such.</p>
+    <h3>African Standards: a website with no API</h3>
+    <p>The Commission's site, achpr.au.int, has no bulk download. So the pages and listings were scraped with <a href="https://apify.com">Apify</a>, and the full text was taken from every PDF.</p>
+    <p>Records from the ACHPR Digital Library (also built on Uwazi) were matched against them, and documents missing from the main site were added. The result is an index of 4,194 documents.</p>
+    <h3>Security Council Record: three open datasets</h3>
+    <p>No scraping was needed here, because others had already done the hard part and published it:</p>
+    <ul class="tools">
+      <li>The <a href="https://doi.org/10.5281/zenodo.7319780">CR-UNSC corpus</a> by Seán Fobbe, Lorenzo Gasbarri and Niccolò Ridi (CC0): texts, metadata and the citation network of resolutions 1 to 2815.</li>
+      <li>The <a href="https://github.com/AtelierCartographie/bd-unsc">UNSC votes since 1946 database</a> by Benoît Martin at Sciences Po (CC BY 4.0): every recorded vote, including vetoed and failed drafts.</li>
+      <li>The United Nations' own <a href="https://github.com/UNxml/SCresolutions">machine-readable resolutions</a>, for texts adopted after January 2026.</li>
+    </ul>
+    <p>The resolution texts are the UN's own words. None has been summarised or rewritten by AI.</p>
+  </div>
+</section>
+
+<section id="read" class="why">
+  <div class="wrap narrow">
+    <h2>3. Read and index</h2>
+    <p>This used to be the slow part: abstracting, indexing, cataloguing, building a taxonomy. Claude Opus wrote and ran the scripts that do it, document by document.</p>
+    <ul class="tools">
+      <li><b>Tagging from the full text.</b> On African Standards, a tagger finds the states a document concerns, the venue and the themes, and keeps the evidence for each tag. It separates the state where a meeting was held from the states the document is about.</li>
+      <li><b>Extracting recommendations.</b> Who is asked to do what, and which standards they cite: 4,394 recommendations from 813 documents.</li>
+      <li><b>Mapping case law.</b> The 411 decisions on communications were split into numbered paragraphs. The scripts find each citation of another decision (down to the paragraph) and of African instruments, and read the violations found in each operative part.</li>
+      <li><b>Merging datasets.</b> On Security Council Record, the three sources are merged into one table of 2,835 resolutions, with 46,393 individual votes and 16,197 citations between resolutions.</li>
+      <li><b>Reading outcomes.</b> On Africamericas, findings come from the operative paragraphs of each decision and from the Court's compliance orders.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="check">
+  <div class="wrap narrow">
+    <h2>4. Check everything</h2>
+    <p>AI makes mistakes, and so do source websites. So each site has its own checks, and the results are published, including what failed.</p>
+    <ul class="tools">
+      <li><b>Word for word.</b> All 4,394 recommendations on African Standards were checked against their source document. Each one appears there word for word. Quotations in the case law section get the same test.</li>
+      <li><b>Duplicates.</b> 99 were removed: the same text in two documents, such as a resolution and the press release quoting it.</li>
+      <li><b>Dates.</b> Dates on a source site are sometimes upload dates. A year is taken from the best evidence, by written rules. On 37 documents the year shown differs from the source site's date, and the page says so.</li>
+      <li><b>Tags.</b> 1,936 country tags were checked against the text. Two were wrong and were removed.</li>
+      <li><b>An independent recount.</b> Security Council Record has a script that recounts every figure from the raw sources and compares it with the pages: 52 checks. It also reports one known gap in a source file.</li>
+      <li><b>Links.</b> Every internal link is tested, and the layout is opened at phone and desktop widths.</li>
+    </ul>
+    <p>Claude Fable does the quality assurance and tests the code. Claude Opus runs the integrity checks on the documentation.</p>
+    <p><b>We publish the limits too.</b> A hand-checked sample of the recommendations found about 85% real and correctly attributed before the filters were tightened, and some misfiled items will remain. SUMMA is CEJIL's selection of cases and doesn't cover the Commission's full output. Both are stated on the sites.</p>
+  </div>
+</section>
+
+<section id="publish" class="why">
+  <div class="wrap narrow">
+    <h2>5. Build and publish</h2>
+    <p>The sites are plain static files. There's no database and no server to maintain, which is why they cost very little to run.</p>
+    <ul class="tools">
+      <li><b>One page per thing.</b> Every resolution, decision, state, year and theme has its own address, so search engines and people can link to it. Africamericas alone has 6,151 files.</li>
+      <li><b>Search in the browser.</b> Security Council Record's Super search runs on <a href="https://pagefind.app">Pagefind</a>, with our filters on top.</li>
+      <li><b>GitHub holds everything.</b> Each site has a public repository for its code and pages, and a second one for its sources, so the data survives and anyone can rebuild it.</li>
+      <li><b>Cloudflare serves it.</b> Every push to GitHub is deployed by Cloudflare Workers, usually within two minutes.</li>
+      <li><b>Open licences.</b> African Standards and Africamericas are public domain (CC0). Security Council Record is CC BY 4.0 for the analysis and MIT for the code.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="kit">
+  <div class="wrap narrow">
+    <h2>The kit</h2>
+    <ul class="tools">
+      <li><b>Claude Fable:</b> scoping, research, concept, quality assurance and code testing.</li>
+      <li><b>Claude Opus:</b> abstracting, indexing and cataloguing, the API calls and file operations, and the integrity checks.</li>
+      <li><b><a href="https://www.firecrawl.dev">Firecrawl</a> and <a href="https://apify.com">Apify</a>,</b> connected directly to Claude Opus: finding documents, scraping them, turning PDFs into text, reading web pages very fast.</li>
+      <li><b><a href="https://github.com">GitHub</a>:</b> code, pages and source snapshots.</li>
+      <li><b><a href="https://www.cloudflare.com">Cloudflare</a>:</b> Workers for hosting, R2 for the original PDFs.</li>
+      <li><b>pdftotext and Pagefind:</b> two small open-source tools, for extracting text and for search.</li>
+    </ul>
+    <h3>The repositories</h3>
+    <ul class="tools">
+      <li>African Standards: <a href="https://github.com/funkyfreedom/africanstandards">code and pages</a>, <a href="https://github.com/funkyfreedom/achpr-sources">sources</a></li>
+      <li>Africamericas: <a href="https://github.com/funkyfreedom/africamericas">pages</a>, <a href="https://github.com/funkyfreedom/interamerican-sources">sources, figures and build code</a></li>
+      <li>Security Council Record: <a href="https://github.com/funkyfreedom/unsc">code, pages and data</a>, <a href="https://github.com/funkyfreedom/unsc-sources">sources</a></li>
+    </ul>
+    <p>See what came out of it on the <a href="/power-tools/">power tools page</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>The Power of Documentation is an initiative by Daniel D'Esposito, made with Claude. The documents belong to the institutions that published them. The text of this site is public domain (CC0). Site files: <a href="https://github.com/funkyfreedom/thepowerofdocumentation">github.com/funkyfreedom/thepowerofdocumentation</a>.</p>
+    <p>The sites: <a href="https://africanstandards.org">African Standards</a> · <a href="https://africamericas.org">Africamericas</a> · <a href="https://securitycouncilrecord.org">Security Council Record</a> · <a href="/power-tools/">Power tools</a> · <a href="/contact/">Contact</a></p>
+    <p><strong>Accessibility.</strong> I built this site to work with a keyboard, screen readers, phone screens and 200% zoom, with high-contrast text, and I aim for WCAG 2.2 AA. If anything gets in your way, <a href="/contact/">tell me</a> and I'll fix it.</p>
+  </div>
+</footer>
+<aside class="stickycta" aria-label="Get in touch">
+  <div class="wrap">
+    <p>Have a documentation idea, or a project you'd like to work on?</p>
+    <a class="btn" href="/#contact">Reach out</a>
+  </div>
+</aside>
+<script src="/site.js" defer></script>
+</body>
+</html>

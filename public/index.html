@@ -46,7 +46,8 @@
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt=""><span>The Power of Documentation</span></a>
-    <nav aria-label="Main"><a href="#sites">Sites</a><a href="/power-tools/">Power tools</a><a href="#layers">Layers</a><a href="#why">Why</a><a href="#uwazi">Uwazi</a><a href="#yours">Build yours</a></nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" hidden><span class="bars" aria-hidden="true"></span><span class="vh">Menu</span></button>
+    <nav id="nav" aria-label="Main"><a href="#sites">Sites</a><a href="/power-tools/">Power tools</a><a href="#layers">Layers</a><a href="#why">Why</a><a href="#uwazi">Uwazi</a><a href="#yours">Build yours</a></nav>
   </div>
 </header>
 
@@ -195,5 +196,12 @@
     <p><strong>Accessibility.</strong> I built this site to work with a keyboard, screen readers, phone screens and 200% zoom, with high-contrast text, and I aim for WCAG 2.2 AA. If anything gets in your way, <a href="/contact/">tell me</a> and I'll fix it.</p>
   </div>
 </footer>
+<aside class="stickycta" aria-label="Get in touch">
+  <div class="wrap">
+    <p>Have a documentation idea, or a project you'd like to work on?</p>
+    <a class="btn" href="#contact">Reach out</a>
+  </div>
+</aside>
+<script src="/site.js" defer></script>
 </body>
 </html>
