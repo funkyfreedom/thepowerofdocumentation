@@ -24,3 +24,8 @@ The site is one page. The 25 power tools are a section of the home page (`#tools
 Static HTML in `public/`, no build step. `worker.js` serves it and sends www to the bare domain. Every push to `main` is deployed by Cloudflare (Workers Builds runs `npx wrangler deploy`). The contact form posts to Web3Forms.
 
 The text is public domain ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). Made by Daniel D'Esposito, with Claude.
+
+
+## Analytics
+
+`worker.js` adds Umami (insight.nonprofitbuilder.org, website `cdc643ea-2656-4866-b9cb-c5a7227ae897`) and Ahrefs Web Analytics (key `r990SmFqolPWU7kpMeGYVA`) to every HTML page as it is served.
