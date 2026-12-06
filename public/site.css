@@ -188,3 +188,5 @@ main ul.tools{margin:0 0 16px}
 .about .btn.ghost{background:transparent;color:#fff;border-color:#fff}
 .about a:focus-visible{outline-color:#fff}
 @media (max-width:760px){.who{grid-template-columns:minmax(0,1fr);gap:20px}.who img{width:140px;height:140px}.about blockquote{font-size:17.5px}}
+
+.film{margin:36px 0 0;max-width:860px}.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#1d2433;box-shadow:0 14px 40px rgba(29,36,51,.14)}.film figcaption{margin-top:10px;font-size:15px;color:var(--muted)}
