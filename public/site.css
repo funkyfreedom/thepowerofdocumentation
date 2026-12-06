@@ -198,3 +198,13 @@ main ul.tools{margin:0 0 16px}
 .yours .form{margin-top:20px;background:#fbf0cf;border:1px solid #ead596;border-radius:14px;padding:clamp(16px,3vw,28px);box-shadow:0 8px 24px rgba(122,92,18,.08)}
 .yours .form>label:first-of-type{margin-top:0}
 .yours .form .chks{background:#fff;border:1px solid #ead596;border-radius:10px}
+
+/* small reminder card for a power tool in the form */
+.tcard{position:fixed;z-index:60;width:264px;background:#fff;border:1px solid var(--line);border-top:5px solid var(--c,var(--acc));border-radius:12px;padding:10px 12px 12px;box-shadow:0 14px 36px rgba(29,36,51,.22);pointer-events:none;--c:var(--acc)}
+.tcard.as{--c:var(--as)}.tcard.am{--c:var(--am)}.tcard.sc{--c:var(--sc)}.tcard.sl{--c:var(--sl)}
+.tcard[hidden]{display:none}
+.tcard img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-radius:6px;border:1px solid var(--line);background:#fff}
+.tcard p{margin:0}
+.tcard .tsite{margin-top:8px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--c)}
+.tcard .tname{font-weight:700;font-size:15px;line-height:1.25}
+.tcard .tq{font-size:13.5px;line-height:1.35;color:var(--muted);margin-top:2px}
