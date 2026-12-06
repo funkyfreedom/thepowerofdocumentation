@@ -191,3 +191,5 @@ main ul.tools{margin:0 0 16px}
 
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.hero h1{font-size:clamp(30px,4vw,46px);max-width:none;margin-bottom:18px}.hero .lede{font-size:clamp(16.5px,1.5vw,18.5px)}.hero h1 .hr{color:var(--acc)}.hero-text{min-width:0}.film{margin:0;min-width:0}.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#1d2433;box-shadow:0 14px 40px rgba(29,36,51,.14)}.film figcaption{margin-top:10px;font-size:15px;color:var(--muted)}
 @media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:28px}.film{max-width:520px}}
+
+.transcript{margin-top:12px;font-size:15.5px}.transcript summary{cursor:pointer;font-weight:600;color:var(--acc);padding:10px 0;min-height:44px}.transcript-body{padding:4px 0 4px 14px;border-left:3px solid var(--acc)}.transcript-body p{margin:0 0 10px}.transcript-body .scene{font-style:italic;color:var(--muted)}
