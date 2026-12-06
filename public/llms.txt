@@ -4,7 +4,7 @@
 
 ## Pages
 
-- [Home](https://thepowerofdocumentation.org/): one page with the argument, four live projects, 24 power tools with how to use each, the three layers that make them possible, and a project form.
+- [Home](https://thepowerofdocumentation.org/): one page with the argument, four live projects, 25 power tools with how to use each, the three layers that make them possible, and a project form.
 
 ## The four sites
 
