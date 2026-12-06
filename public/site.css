@@ -193,3 +193,8 @@ main ul.tools{margin:0 0 16px}
 @media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:28px}.film{max-width:520px}}
 
 .transcript{margin-top:12px;font-size:15.5px}.transcript summary{cursor:pointer;font-weight:600;color:var(--acc);padding:10px 0;min-height:44px}.transcript-body{padding:4px 0 4px 14px;border-left:3px solid var(--acc)}.transcript-body p{margin:0 0 10px}.transcript-body .scene{font-style:italic;color:var(--muted)}
+
+/* contact form on a warm panel, fields stay white */
+.yours .form{margin-top:20px;background:#fbf0cf;border:1px solid #ead596;border-radius:14px;padding:clamp(16px,3vw,28px);box-shadow:0 8px 24px rgba(122,92,18,.08)}
+.yours .form>label:first-of-type{margin-top:0}
+.yours .form .chks{background:#fff;border:1px solid #ead596;border-radius:10px}
