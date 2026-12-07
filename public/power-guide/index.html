@@ -70,11 +70,21 @@
     <p class="lede">You can turn a pile of public documents into a site people can search, read and question. You need Claude, four connected tools, and a clear idea of who the site is for. You don't need to write code.</p>
     <p class="lede">The four sites shown here were all built this way: African Standards, Africamericas, Security Council Record and Anti-Slavery Case Law. The work runs in nine steps. Steps 2, 3 and 4 decide whether the project works, so spend real time there. Everything after that is easier to redo.</p>
     <p class="lede">Each step comes with prompts you can copy and adapt.</p>
-    <ul class="jump"><li><a href="#tools">1. Tools</a></li><li><a href="#scope">2. Scope</a></li><li><a href="#feasibility">3. Feasibility</a></li><li><a href="#structure">4. Structure</a></li><li><a href="#collect">5. Collect</a></li><li><a href="#power-tools">6. Power tools</a></li><li><a href="#publish">7. Publish</a></li><li><a href="#built">How it is built</a></li><li><a href="#quality">8. Quality</a></li><li><a href="#fresh">9. Keep it fresh</a></li><li><a href="#open">Keep it open</a></li></ul>
+    <ul class="jump"><li><a href="#models">Which model when</a></li><li><a href="#tools">1. Tools</a></li><li><a href="#scope">2. Scope</a></li><li><a href="#feasibility">3. Feasibility</a></li><li><a href="#structure">4. Structure</a></li><li><a href="#collect">5. Collect</a></li><li><a href="#power-tools">6. Power tools</a></li><li><a href="#publish">7. Publish</a></li><li><a href="#built">How it is built</a></li><li><a href="#quality">8. Quality</a></li><li><a href="#fresh">9. Keep it fresh</a></li><li><a href="#open">Keep it open</a></li></ul>
   </div>
 </section>
 
-<section id="tools" class="why">
+<section id="models" class="why">
+  <div class="wrap gstep">
+    <div class="gmain">
+      <h2>Think with the strongest model, crunch with a lighter one</h2>
+      <p>A project like this uses two kinds of AI work. Thinking: what to build, for whom, how to organise it, what to check. Crunching: fetching, tagging, counting and comparing thousands of documents. They need different models.</p><p>Bring the strongest model (Claude Fable at the time of writing) back for a conversation at every decision point, well beyond the first day:</p><div class="tw"><table class="gt"><thead><tr><th scope="col">When</th><th scope="col">What you discuss with it</th></tr></thead><tbody><tr><th scope="row">Scoping</th><td data-l="What you discuss with it">What the collection holds, who it is for, and what they want to ask.</td></tr><tr><th scope="row">Structure</th><td data-l="What you discuss with it">The fields, the taxonomies, and what you keep of each document.</td></tr><tr><th scope="row">Power tools</th><td data-l="What you discuss with it">Which tools answer your research questions best, and which questions or user groups you have not thought of yet.</td></tr><tr><th scope="row">Quality</th><td data-l="What you discuss with it">What to check, how large a sample, and what counts as a pass.</td></tr><tr><th scope="row">Any surprise</th><td data-l="What you discuss with it">A source that changed, a result that looks wrong, a user who asks for something new.</td></tr></tbody></table></div><p>Then hand the volume to a lighter model (Claude Opus or similar). It follows the plan the strongest model wrote, and it costs far less per document.</p><p>Ask for its opinion as you go. Ask what it would do, what it would cut, and what you have missed. Many of the best ideas on these sites came out of that back-and-forth.</p><h3>Protect your credits</h3><ul class="tools"><li>Have the strongest model write the plan, then switch models before the bulk run starts.</li><li>Test on 20 documents before you run thousands.</li><li>For checks, let the strongest model design the checklist and the sample. Agree it together. Let the lighter model run it and report back.</li><li>Bring the strongest model back only for the cases the lighter one could not settle.</li></ul>
+    </div>
+    <aside class="prompts" aria-label="Prompts to try"><h3>Prompts to try</h3><ul><li><p class="pr">Before we go on: what am I missing? Which users or research questions have I not thought of?</p><button type="button" class="cp" data-p="Before we go on: what am I missing? Which users or research questions have I not thought of?">Copy<span class="vh"> this prompt</span></button></li><li><p class="pr">Write the plan for the next stage so a lighter model can carry it out without asking me questions.</p><button type="button" class="cp" data-p="Write the plan for the next stage so a lighter model can carry it out without asking me questions.">Copy<span class="vh"> this prompt</span></button></li><li><p class="pr">Which parts of this job need you, and which can a cheaper model do?</p><button type="button" class="cp" data-p="Which parts of this job need you, and which can a cheaper model do?">Copy<span class="vh"> this prompt</span></button></li></ul></aside>
+  </div>
+</section>
+
+<section id="tools">
   <div class="wrap gstep">
     <div class="gmain">
       <h2>Step 1: set up your tools</h2>
@@ -84,7 +94,7 @@
   </div>
 </section>
 
-<section id="scope">
+<section id="scope" class="why">
   <div class="wrap gstep">
     <div class="gmain">
       <h2>Step 2: scope the collection with the strongest model</h2>
@@ -94,7 +104,7 @@
   </div>
 </section>
 
-<section id="feasibility" class="why">
+<section id="feasibility">
   <div class="wrap gstep">
     <div class="gmain">
       <h2>Step 3: test feasibility on real documents</h2>
@@ -104,7 +114,7 @@
   </div>
 </section>
 
-<section id="structure">
+<section id="structure" class="why">
   <div class="wrap gstep">
     <div class="gmain">
       <h2>Step 4: design the structure before you collect</h2>
@@ -114,7 +124,7 @@
   </div>
 </section>
 
-<section id="collect" class="why">
+<section id="collect">
   <div class="wrap gstep">
     <div class="gmain">
       <h2>Step 5: collect the documents and build the super search</h2>
@@ -124,17 +134,17 @@
   </div>
 </section>
 
-<section id="power-tools">
+<section id="power-tools" class="why">
   <div class="wrap gstep">
     <div class="gmain">
       <h2>Step 6: add the power tools, one prompt at a time</h2>
-      <p>A power tool is one page that answers one question your users keep asking. Add them one at a time, look at each, then ask for the next. The prompts can be very plain.</p><div class="tw"><table class="gt"><thead><tr><th scope="col">You want</th><th scope="col">Say this</th></tr></thead><tbody><tr><th scope="row">A map to browse by country</th><td data-l="Say this">"Add a map. Clicking a country shows its documents."</td></tr><tr><th scope="row">The big picture over time</th><td data-l="Say this">"Add a chart of documents per year, with the key moments marked."</td></tr><tr><th scope="row">A reader for long documents</th><td data-l="Say this">"Add a document reader with numbered paragraphs and a link to each paragraph."</td></tr><tr><th scope="row">To follow citations</th><td data-l="Say this">"Link every citation to the document it cites, so I can read the cited paragraph and go on to the next."</td></tr><tr><th scope="row">To see which documents matter most</th><td data-l="Say this">"Add a citation map showing which documents are cited most."</td></tr><tr><th scope="row">To compare two versions</th><td data-l="Say this">"Add a compare tool that shows what changed between two documents."</td></tr><tr><th scope="row">To track a word or phrase</th><td data-l="Say this">"Add a tool that shows how often a phrase appears each year."</td></tr><tr><th scope="row">A record per country</th><td data-l="Say this">"Add a page per country with its documents, votes and key figures."</td></tr><tr><th scope="row">To reuse what they find</th><td data-l="Say this">"Add copy, cite and download buttons on every table and document."</td></tr><tr><th scope="row">To save their place</th><td data-l="Say this">"Add bookmarks, so a reader can save documents and come back to them."</td></tr></tbody></table></div><p>Three habits keep this step under control:</p><ul class="tools"><li><b>Name the user and the question.</b> "Lawyers need to see which decisions rely on this one" gets a better tool than "add a graph".</li><li><b>Ask where the numbers come from.</b> Every figure on a tool should be recounted from your table of documents.</li><li><b>Look before you keep it.</b> Ask for a preview on a computer and on a phone, and try it with a real question.</li></ul><p>All 25 tools on this site started as prompts like these. <a href="/#tools">Borrow any of them</a>.</p>
+      <p>A power tool is one page that answers one question your users keep asking. Add them one at a time, look at each, then ask for the next. The prompts can be very plain.</p><p>Start this step with a conversation with the strongest model. Go back to your research questions and ask which tools would answer them best. Ask it to imagine other users and other questions too. Then hand the building to the lighter model.</p><div class="tw"><table class="gt"><thead><tr><th scope="col">You want</th><th scope="col">Say this</th></tr></thead><tbody><tr><th scope="row">A map to browse by country</th><td data-l="Say this">"Add a map. Clicking a country shows its documents."</td></tr><tr><th scope="row">The big picture over time</th><td data-l="Say this">"Add a chart of documents per year, with the key moments marked."</td></tr><tr><th scope="row">A reader for long documents</th><td data-l="Say this">"Add a document reader with numbered paragraphs and a link to each paragraph."</td></tr><tr><th scope="row">To follow citations</th><td data-l="Say this">"Link every citation to the document it cites, so I can read the cited paragraph and go on to the next."</td></tr><tr><th scope="row">To see which documents matter most</th><td data-l="Say this">"Add a citation map showing which documents are cited most."</td></tr><tr><th scope="row">To compare two versions</th><td data-l="Say this">"Add a compare tool that shows what changed between two documents."</td></tr><tr><th scope="row">To track a word or phrase</th><td data-l="Say this">"Add a tool that shows how often a phrase appears each year."</td></tr><tr><th scope="row">A record per country</th><td data-l="Say this">"Add a page per country with its documents, votes and key figures."</td></tr><tr><th scope="row">To reuse what they find</th><td data-l="Say this">"Add copy, cite and download buttons on every table and document."</td></tr><tr><th scope="row">To save their place</th><td data-l="Say this">"Add bookmarks, so a reader can save documents and come back to them."</td></tr></tbody></table></div><p>Three habits keep this step under control:</p><ul class="tools"><li><b>Name the user and the question.</b> "Lawyers need to see which decisions rely on this one" gets a better tool than "add a graph".</li><li><b>Ask where the numbers come from.</b> Every figure on a tool should be recounted from your table of documents.</li><li><b>Look before you keep it.</b> Ask for a preview on a computer and on a phone, and try it with a real question.</li></ul><p>All 25 tools on this site started as prompts like these. <a href="/#tools">Borrow any of them</a>.</p>
     </div>
-    <aside class="prompts" aria-label="Prompts to try"><h3>Prompts to try</h3><ul><li><p class="pr">Please add the case analyser.</p><button type="button" class="cp" data-p="Please add the case analyser.">Copy<span class="vh"> this prompt</span></button></li><li><p class="pr">Which three power tools would help [my users] most, given what is in these documents?</p><button type="button" class="cp" data-p="Which three power tools would help [my users] most, given what is in these documents?">Copy<span class="vh"> this prompt</span></button></li><li><p class="pr">Show me this tool with a real example before you add it to the menu.</p><button type="button" class="cp" data-p="Show me this tool with a real example before you add it to the menu.">Copy<span class="vh"> this prompt</span></button></li></ul></aside>
+    <aside class="prompts" aria-label="Prompts to try"><h3>Prompts to try</h3><ul><li><p class="pr">Please add the case analyser.</p><button type="button" class="cp" data-p="Please add the case analyser.">Copy<span class="vh"> this prompt</span></button></li><li><p class="pr">Which three power tools would help [my users] most, given what is in these documents?</p><button type="button" class="cp" data-p="Which three power tools would help [my users] most, given what is in these documents?">Copy<span class="vh"> this prompt</span></button></li><li><p class="pr">Here are my research questions: [list]. Which power tool would answer each one? What other questions could this collection answer that I haven't asked?</p><button type="button" class="cp" data-p="Here are my research questions: [list]. Which power tool would answer each one? What other questions could this collection answer that I haven&#x27;t asked?">Copy<span class="vh"> this prompt</span></button></li><li><p class="pr">Show me this tool with a real example before you add it to the menu.</p><button type="button" class="cp" data-p="Show me this tool with a real example before you add it to the menu.">Copy<span class="vh"> this prompt</span></button></li></ul></aside>
   </div>
 </section>
 
-<section id="publish" class="why">
+<section id="publish">
   <div class="wrap gstep">
     <div class="gmain">
       <h2>Step 7: publish</h2>
@@ -144,7 +154,7 @@
   </div>
 </section>
 
-<section id="built">
+<section id="built" class="why">
   <div class="wrap gstep">
     <div class="gmain">
       <h2>How the sites are built</h2>
@@ -154,17 +164,17 @@
   </div>
 </section>
 
-<section id="quality" class="why">
+<section id="quality">
   <div class="wrap gstep">
     <div class="gmain">
       <h2>Step 8: check quality</h2>
-      <p>A documentation site lives on trust, and one wrong date or outcome can cost you a reader for good. Plan a check before launch and after every big change.</p><h3>Is the collection complete?</h3><ul class="tools"><li>Count your documents against the official source, year by year.</li><li>List every document you could not get, with the reason, and publish that list.</li><li>Look for duplicates and for the same document filed under two names.</li></ul><h3>Is each document right?</h3><ul class="tools"><li>Compare your stored text with the official text on a sample.</li><li>Check dates, parties, countries and outcomes against the source, one by one, on a sample from every period.</li><li>Hold quotes, legal findings and dates to 100%. Fix every miss you find, and then look for the pattern behind it.</li></ul><h3>Are the numbers right?</h3><ul class="tools"><li>Have Claude recount every headline figure with a fresh script, without looking at the old one.</li><li>Check that the same figure reads the same on every page where it appears.</li></ul><h3>Does the site work?</h3><ul class="tools"><li>Test every link, every filter and every tool, on a computer and on a phone.</li><li>Open the live site after each publish. A stale copy in a browser can hide a change.</li></ul><p>A second chat makes a good auditor. Give it the site and the rules, and ask it to report before it fixes anything. Write each check into a short method note, so the next audit repeats it.</p>
+      <p>A documentation site lives on trust, and one wrong date or outcome can cost you a reader for good. Plan a check before launch and after every big change.</p><h3>Is the collection complete?</h3><ul class="tools"><li>Count your documents against the official source, year by year.</li><li>List every document you could not get, with the reason, and publish that list.</li><li>Look for duplicates and for the same document filed under two names.</li></ul><h3>Is each document right?</h3><ul class="tools"><li>Compare your stored text with the official text on a sample.</li><li>Check dates, parties, countries and outcomes against the source, one by one, on a sample from every period.</li><li>Hold quotes, legal findings and dates to 100%. Fix every miss you find, and then look for the pattern behind it.</li></ul><h3>Are the numbers right?</h3><ul class="tools"><li>Have Claude recount every headline figure with a fresh script, without looking at the old one.</li><li>Check that the same figure reads the same on every page where it appears.</li></ul><h3>Does the site work?</h3><ul class="tools"><li>Test every link, every filter and every tool, on a computer and on a phone.</li><li>Open the live site after each publish. A stale copy in a browser can hide a change.</li></ul><h3>Who does the checking</h3><p>Checking thousands of documents with the strongest model burns credits fast. Split the work. The strongest model designs the audit: what to check, how large a sample, what counts as a pass. You agree the plan with it. A lighter model then does the crunching and reports back, and the strongest model looks only at what the lighter one could not settle.</p><p>A second chat makes a good auditor. Give it the site and the rules, and ask it to report before it fixes anything. Write each check into a short method note, so the next audit repeats it.</p>
     </div>
-    <aside class="prompts" aria-label="Prompts to try"><h3>Prompts to try</h3><ul><li><p class="pr">Audit this site. Report first, fix nothing. Quote the source text for every verdict.</p><button type="button" class="cp" data-p="Audit this site. Report first, fix nothing. Quote the source text for every verdict.">Copy<span class="vh"> this prompt</span></button></li><li><p class="pr">Recount every number on the home page from the data, with a new script.</p><button type="button" class="cp" data-p="Recount every number on the home page from the data, with a new script.">Copy<span class="vh"> this prompt</span></button></li><li><p class="pr">Compare our list of documents with the official list and show me what is missing.</p><button type="button" class="cp" data-p="Compare our list of documents with the official list and show me what is missing.">Copy<span class="vh"> this prompt</span></button></li><li><p class="pr">Check 30 documents from across the years against the official text: dates, parties, outcome.</p><button type="button" class="cp" data-p="Check 30 documents from across the years against the official text: dates, parties, outcome.">Copy<span class="vh"> this prompt</span></button></li></ul></aside>
+    <aside class="prompts" aria-label="Prompts to try"><h3>Prompts to try</h3><ul><li><p class="pr">Design an audit for this site: what to check, the sample size for each check, and what counts as a pass. Write it so a lighter model can run it.</p><button type="button" class="cp" data-p="Design an audit for this site: what to check, the sample size for each check, and what counts as a pass. Write it so a lighter model can run it.">Copy<span class="vh"> this prompt</span></button></li><li><p class="pr">Audit this site. Report first, fix nothing. Quote the source text for every verdict.</p><button type="button" class="cp" data-p="Audit this site. Report first, fix nothing. Quote the source text for every verdict.">Copy<span class="vh"> this prompt</span></button></li><li><p class="pr">Recount every number on the home page from the data, with a new script.</p><button type="button" class="cp" data-p="Recount every number on the home page from the data, with a new script.">Copy<span class="vh"> this prompt</span></button></li><li><p class="pr">Compare our list of documents with the official list and show me what is missing.</p><button type="button" class="cp" data-p="Compare our list of documents with the official list and show me what is missing.">Copy<span class="vh"> this prompt</span></button></li><li><p class="pr">Check 30 documents from across the years against the official text: dates, parties, outcome.</p><button type="button" class="cp" data-p="Check 30 documents from across the years against the official text: dates, parties, outcome.">Copy<span class="vh"> this prompt</span></button></li></ul></aside>
   </div>
 </section>
 
-<section id="fresh">
+<section id="fresh" class="why">
   <div class="wrap gstep">
     <div class="gmain">
       <h2>Step 9: keep it up to date</h2>
@@ -174,7 +184,7 @@
   </div>
 </section>
 
-<section id="open" class="why">
+<section id="open">
   <div class="wrap gstep">
     <div class="gmain">
       <h2>Keep it open</h2>
