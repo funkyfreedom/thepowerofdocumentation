@@ -110,15 +110,15 @@
   <div class="wrap">
     <p class="kicker">Open data scorecard · December 2026</p>
     <h1>Who lets machines read the public record?</h1>
-    <p class="lede">I checked 189 public repositories of international and US law: case law, treaties, resolutions, minutes and reports. For each one I read the terms of use and the robots.txt file, looked for an API or a bulk download, and checked what it says about AI. Then I gave it a score from 1 to 5.</p>
+    <p class="lede">We checked 189 public repositories of international and US law: case law, treaties, resolutions, minutes and reports. For each one we read the terms of use and the robots.txt file, looked for an API or a bulk download, and checked what it says about AI. Then I gave it a score from 1 to 5.</p>
     <p class="lede">The reason is simple. Everything on this site starts with documents a machine can download and read. When an institution says no, the power tools stop at the door.</p>
     <ul class="stats">
       <li><b>30</b><span>score 5: open terms and an API or bulk download</span></li>
       <li><b>39</b><span>of 189 offer an API or bulk download</span></li>
-      <li><b>63</b><span>publish no reuse terms I could find</span></li>
+      <li><b>63</b><span>publish no reuse terms we could find</span></li>
       <li><b>14</b><span>restrict AI; 4 welcome it; 171 say nothing</span></li>
     </ul>
-    <ul class="jump"><li><a href="#findings">Where open data stands</a></li><li><a href="#ai">AI</a></li><li><a href="#method">How I scored</a></li><li><a href="#list">The full list</a></li></ul>
+    <ul class="jump"><li><a href="#findings">Where open data stands</a></li><li><a href="#ai">AI</a></li><li><a href="#method">How we scored</a></li><li><a href="#list">The full list</a></li></ul>
   </div>
 </section>
 
@@ -126,11 +126,12 @@
   <div class="wrap">
     <h2>Where open data stands</h2>
     <p class="sub">The open data movement is alive in Washington and Brussels. Almost everywhere else, it stalled at the licence and never reached the plumbing.</p>
+    <p>The open data movement has already worked out what good looks like. The <a href="https://opendatacharter.org/principles/">Open Data Charter</a>, agreed in 2015 by governments, civil society and experts, asks for data that is open by default, timely and comprehensive, accessible and usable, comparable and interoperable. The <a href="https://www.go-fair.org/fair-principles/">FAIR principles</a>, published by scientists in 2016, ask for data that is findable, accessible, interoperable and reusable, by machines as well as people. And in 2017 the UN's rapporteur on freedom of expression <a href="https://digitallibrary.un.org/record/1304394">urged every international organisation</a> to adopt an access-to-information policy.</p>
     <ol>
       <li><strong>The US is still the model.</strong> US federal works have no copyright at all (<a href="https://uscode.house.gov/us/usc/t17/s105/">17 U.S.C. 105</a>), and Congress, the Government Publishing Office and the Federal Register publish bulk XML and APIs. The 37 US sources average <strong>4.5</strong> out of 5.</li>
       <li><strong>The EU comes next.</strong> EUR-Lex, Cellar, the Parliament's open data portal and TED have written reuse rules and APIs that work. The 19 EU sources average 4.0.</li>
       <li><strong>The UN core scores lowest, but mostly because of its websites.</strong> The UN's own copyright policy (<a href="https://en.wikisource.org/wiki/Administrative_Instruction_ST/AI/189/Add.9/Rev.2">ST/AI/189/Add.9/Rev.2</a>) keeps its Official Records and every document issued under a UN symbol, resolutions included, in the public domain. The websites around them are another matter. The <a href="https://www.un.org/en/about-us/terms-of-use">terms of use on un.org</a> allow personal, non-commercial use of the site's materials, "without any right to resell or redistribute them or to compile or create derivative works", and the <a href="https://digitallibrary.un.org/pages/?page=tos&amp;ln=en">UN Digital Library</a> forbids scraping and automated downloads without approval, even though it runs a search API. So the documents are free, and the UN makes them hard to collect: no bulk download, and rules on how you use its sites. The 16 core UN sources average 2.5.</li>
-      <li><strong>Most international bodies say nothing.</strong> 63 of the 189 repositories publish no reuse terms that I could find. Most human rights mechanisms sit here: the OHCHR treaty bodies, the Inter-American and African courts and commissions, the sub-regional courts. You can read everything, but the sites don't say what you may do with it, and there's no API. That's a 3: usable, with care.</li>
+      <li><strong>Most international bodies say nothing.</strong> 63 of the 189 repositories publish no reuse terms that we could find. Most human rights mechanisms sit here: the OHCHR treaty bodies, the Inter-American and African courts and commissions, the sub-regional courts. You can read everything, but the sites don't say what you may do with it, and there's no API. That's a 3: usable, with care.</li>
       <li><strong>Open on paper, closed in practice.</strong> Only 39 of 189 offer an API or bulk download. The ILO (since 2023), the OECD (since 2024), WIPO and UNESCO moved to Creative Commons licences, and you still fetch their PDFs one by one.</li>
       <li><strong>A few lock the door.</strong> The <a href="https://www.imf.org/en/about/copyright-and-terms">IMF</a> bans bulk downloads by automated technology without permission. The <a href="https://www.icc-cpi.int/disclaimer">International Criminal Court</a> forbids storing its materials in any retrieval system without written permission. WIPO's PATENTSCOPE bans bulk downloading. The IMO, ICAO, ISO and PACER sit behind a login or a fee.</li>
     </ol>
@@ -154,7 +155,7 @@
 
 <section id="method" class="why find">
   <div class="wrap">
-    <h2>How I scored</h2>
+    <h2>How we scored</h2>
     <p>Two questions decide the score. Is it open on paper: do the terms let you reuse the documents? And is it open in practice: can a machine get them through an API or a bulk download, or do you fetch PDFs page by page? An explicit ban on bulk or automated downloading, or a login or a fee, pulls the score down to 1 or 2.</p>
     <table class="rub"><caption class="vh">What each score means</caption><thead><tr><th scope="col">Score</th><th scope="col">What it means</th><th scope="col">Repositories</th></tr></thead><tbody>
     <tr><th scope="row"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="sn">5</span></th><td>Open terms (public domain, CC BY or free reuse) and an API or bulk download</td><td>30</td></tr>
@@ -164,7 +165,7 @@
     <tr><th scope="row"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="sn">1</span></th><td>Bulk or automated downloading banned with no official alternative, or a login or a fee</td><td>8</td></tr>
     </tbody></table>
     <p style="margin-top:16px">The AI column is separate and doesn't change the score. It reads the terms and the robots.txt file: <strong>Restricts AI</strong> where either limits AI training, AI crawlers or AI use; <strong>Welcomes AI</strong> where either invites it; <strong>Says nothing</strong> otherwise.</p>
-    <p>I checked everything on 10 December 2026, with Claude and Firecrawl reading the official pages, and I read the key ones myself. Each row says whether the terms were read, whether no terms were found, or whether a point is not yet confirmed. Terms change. If you spot a mistake, <a href="/#contact">tell me</a> and I'll fix it.</p>
+    <p>We checked everything on 10 December 2026, with Claude and Firecrawl reading the official pages, and we read the key ones ourselves. Each row says whether the terms were read, whether no terms were found, or whether a point is not yet confirmed. Terms change. If you spot a mistake, <a href="/#contact">tell us</a> and we'll fix it.</p>
     <p class="dl">The data is public domain (CC0): <a href="/open-data/scorecard.csv">download the CSV</a> or <a href="/open-data/scorecard.json">the JSON</a>.</p>
   </div>
 </section>
@@ -204,7 +205,7 @@
   <div class="wrap">
     <p>The Power of Documentation is an initiative by Daniel D'Esposito, made with Claude. The documents belong to the institutions that published them. The text and data of this site are public domain (CC0). Site files: <a href="https://github.com/funkyfreedom/thepowerofdocumentation">github.com/funkyfreedom/thepowerofdocumentation</a>.</p>
     <p>The sites: <a href="https://africanstandards.org">African Standards</a> · <a href="https://africamericas.org">Africamericas</a> · <a href="https://securitycouncilrecord.org">Security Council Record</a> · <a href="https://antislaverycaselaw.org">Anti-Slavery Case Law</a> · <a href="/#tools">Power tools</a> · <a href="/power-guide/">Power guide</a> · <a href="/open-data/">Open data scorecard</a> · <a href="/#contact">Contact</a></p>
-    <p><strong>Accessibility.</strong> I built this site to work with a keyboard, screen readers, phone screens and 200% zoom, with high-contrast text, and I aim for WCAG 2.2 AA. If anything gets in your way, <a href="/#contact">tell me</a> and I'll fix it.</p>
+    <p><strong>Accessibility.</strong> We built this site to work with a keyboard, screen readers, phone screens and 200% zoom, with high-contrast text, and we aim for WCAG 2.2 AA. If anything gets in your way, <a href="/#contact">tell us</a> and we'll fix it.</p>
   </div>
 </footer>
 <aside class="stickycta" aria-label="Get in touch">
