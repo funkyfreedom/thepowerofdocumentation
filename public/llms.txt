@@ -4,7 +4,7 @@
 
 ## Pages
 
-- [Home](https://thepowerofdocumentation.org/): one page with the argument, four live projects, 25 power tools with how to use each, the four layers that make them possible (imagination, AI, cheap storage and, underneath them all, complete and open documentation), and a project form.
+- [Home](https://thepowerofdocumentation.org/): one page with the argument, four live projects, 28 power tools with how to use each, the four layers that make them possible (imagination, AI, cheap storage and, underneath them all, complete and open documentation), and a project form.
 - [Power guide](https://thepowerofdocumentation.org/power-guide/): a practical nine-step guide to building your own documentation collection with Claude, Firecrawl, Apify, GitHub and Cloudflare, with prompts to copy for each step.
 
 ## The four sites
