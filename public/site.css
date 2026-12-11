@@ -1,5 +1,5 @@
 *{box-sizing:border-box;min-width:0}
-:root{--ink:#1d2433;--muted:#4a5366;--paper:#f7f4ee;--card:#fff;--line:#e2dccf;--acc:#9a3412;--as:#1f5a32;--am:#2b4c9b;--sc:#b4232a;--sl:#7a5c12}
+:root{--ink:#1d2433;--muted:#4a5366;--paper:#f7f4ee;--card:#fff;--line:#e2dccf;--acc:#9a3412;--as:#1f5a32;--am:#2b4c9b;--sc:#b4232a;--sl:#7a5c12;--sr:#1e3a5f;--wt:#0e6b6b}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip}
@@ -28,7 +28,7 @@ section{padding:64px 0}
 .sub{color:var(--muted);margin:0 0 28px}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;border-top:6px solid var(--c)}
-.card.as{--c:var(--as)}.card.am{--c:var(--am)}.card.sc{--c:var(--sc)}.card.sl{--c:var(--sl)}
+.card.as{--c:var(--as)}.card.am{--c:var(--am)}.card.sc{--c:var(--sc)}.card.sl{--c:var(--sl)}.card.sr{--c:var(--sr)}.card.wt{--c:var(--wt)}
 .shot{display:block;border-bottom:1px solid var(--line)}
 .shot img{display:block;width:100%;height:auto}
 .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
@@ -161,7 +161,7 @@ main ul.tools{margin:0 0 16px}
 .ptgroup .sub{margin:0 0 18px}
 .ptgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .pt{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;--c:var(--acc)}
-.pt.as{--c:var(--as)}.pt.am{--c:var(--am)}.pt.sc{--c:var(--sc)}.pt.sl{--c:var(--sl)}
+.pt.as{--c:var(--as)}.pt.am{--c:var(--am)}.pt.sc{--c:var(--sc)}.pt.sl{--c:var(--sl)}.pt.sr{--c:var(--sr)}.pt.wt{--c:var(--wt)}
 .pt .shot{background:#fff}
 .ptb{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
 .pt .site{margin:0 0 2px;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}

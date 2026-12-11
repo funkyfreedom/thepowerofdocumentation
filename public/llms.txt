@@ -4,13 +4,15 @@
 
 ## Pages
 
-- [Home](https://thepowerofdocumentation.org/): one page with the argument, four live projects, 28 power tools with how to use each, the four layers that make them possible (imagination, AI, cheap storage and, underneath them all, complete and open documentation), and a project form.
+- [Home](https://thepowerofdocumentation.org/): one page with the argument, six live projects, 36 power tools with how to use each, the four layers that make them possible (imagination, AI, cheap storage and, underneath them all, complete and open documentation), and a project form.
 - [Power guide](https://thepowerofdocumentation.org/power-guide/): a practical nine-step guide to building your own documentation collection with Claude, Firecrawl, Apify, GitHub and Cloudflare, with prompts to copy for each step.
 - [Open data scorecard](https://thepowerofdocumentation.org/open-data/): 189 international and US public repositories (UN, IFIs, international courts, EU, Council of Europe, OSCE, regional systems, US federal) scored 1 to 5 on reuse terms and machine access, with each one's stance on AI. Data as CSV and JSON (CC0).
 
-## The four sites
+## The six sites
 
 - [African Standards](https://africanstandards.org/): the human rights standards of the African Commission on Human and Peoples' Rights.
 - [Africamericas](https://africamericas.org/): the African and Inter-American human rights systems compared.
 - [Security Council Record](https://securitycouncilrecord.org/): every UN Security Council resolution, vote and veto since 1946.
 - [Anti-Slavery Case Law](https://antislaverycaselaw.org/): treaties, judgments and UN documents on slavery, servitude and forced labour, tagged and linked for people who litigate.
+- [Strasbourg Record](https://strasbourgrecord.org/): every judgment of the European Court of Human Rights joined to the record of its execution, by case, country and subject. Preview.
+- [World Trade Record](https://worldtraderecord.org/): the findings of WTO dispute rulings, quoted word for word, labelled and counted. Preview.

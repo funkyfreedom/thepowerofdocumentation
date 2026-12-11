@@ -4,7 +4,7 @@ The website at [thepowerofdocumentation.org](https://thepowerofdocumentation.org
 
 It makes one argument. With AI tools, anyone can now build search, libraries and charts on top of a document collection very quickly. What can't be made up is the raw documentation: the full texts, the PDFs, the dates and case numbers. Institutions that publish their records openly and completely make all of this possible. The site thanks HURIDOCS for Uwazi, the open-source software behind two of the collections used.
 
-It's the home page for four sites built that way (the first three are public domain):
+It's the home page for six sites built that way (the first three are public domain):
 
 | Site | Code | Sources |
 |---|---|---|
@@ -12,8 +12,10 @@ It's the home page for four sites built that way (the first three are public dom
 | [Africamericas](https://africamericas.org) | [africamericas](https://github.com/funkyfreedom/africamericas) | [interamerican-sources](https://github.com/funkyfreedom/interamerican-sources) |
 | [Security Council Record](https://securitycouncilrecord.org) | [unsc](https://github.com/funkyfreedom/unsc) | [unsc-sources](https://github.com/funkyfreedom/unsc-sources) |
 | [Anti-Slavery Case Law](https://antislaverycaselaw.org) | | |
+| [Strasbourg Record](https://strasbourgrecord.org) (preview) | | |
+| [World Trade Record](https://worldtraderecord.org) (preview) | | |
 
-The site is one page. The 25 power tools are a section of the home page (`#tools`), with screenshots in `public/img/tools/`. The old `/power-tools/` and `/contact/` addresses are redirected by `worker.js`.
+The site is one page. The 36 power tools are a section of the home page (`#tools`), with screenshots in `public/img/tools/`. The old `/power-tools/` and `/contact/` addresses are redirected by `worker.js`.
 
 `public/how-we-made-it/` is a method page that is live but unlisted for now: it has `noindex`, and it is not in the menu or the sitemap. To release it, remove the `noindex` line, add it to `sitemap.xml` and link it.
 
