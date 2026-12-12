@@ -19,6 +19,8 @@ The site is one page. The 36 power tools are a section of the home page (`#tools
 
 `public/how-we-made-it/` is a method page that is live but unlisted for now: it has `noindex`, and it is not in the menu or the sitemap. To release it, remove the `noindex` line, add it to `sitemap.xml` and link it.
 
+`public/open-your-documents/` is the open documents checklist for institutions: a sample open documents policy, robots.txt, sitemap and llms.txt. The open data scorecard links to it from a box under its introduction.
+
 `public/site.js` runs the phone menu and the sticky call to action.
 
 ## How it's built

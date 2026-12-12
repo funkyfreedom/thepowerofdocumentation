@@ -7,6 +7,7 @@
 - [Home](https://thepowerofdocumentation.org/): one page with the argument, six live projects, 36 power tools with how to use each, the four layers that make them possible (imagination, AI, cheap storage and, underneath them all, complete and open documentation), and a project form.
 - [Power guide](https://thepowerofdocumentation.org/power-guide/): a practical nine-step guide to building your own documentation collection with Claude, Firecrawl, Apify, GitHub and Cloudflare, with prompts to copy for each step.
 - [Open data scorecard](https://thepowerofdocumentation.org/open-data/): 189 international and US public repositories (UN, IFIs, international courts, EU, Council of Europe, OSCE, regional systems, US federal) scored 1 to 5 on reuse terms and machine access, with each one's stance on AI. Data as CSV and JSON (CC0).
+- [Open documents checklist](https://thepowerofdocumentation.org/open-your-documents/): what an institution should put on its site so people, search engines and AI tools can find and reuse its documents, with a sample open documents policy, robots.txt, sitemap and llms.txt to copy.
 
 ## The six sites
 
