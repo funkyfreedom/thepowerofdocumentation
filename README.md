@@ -21,6 +21,8 @@ The site is one page. The 36 power tools are a section of the home page (`#tools
 
 `public/open-your-documents/` is the open documents checklist for institutions: a sample open documents policy, robots.txt, sitemap and llms.txt. The open data scorecard links to it from a box under its introduction.
 
+`public/open-documents-policy/` is our own open documents policy (CC0, machines welcome). `robots.txt` carries matching content signals, and `LICENSE.md` says the same for the repository.
+
 `public/site.js` runs the phone menu and the sticky call to action.
 
 ## How it's built

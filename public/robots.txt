@@ -1,4 +1,7 @@
+# The Power of Documentation: everyone is welcome, people and machines.
+# Policy: https://thepowerofdocumentation.org/open-documents-policy/
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://thepowerofdocumentation.org/sitemap.xml
