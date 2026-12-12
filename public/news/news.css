@@ -37,6 +37,7 @@
 .learn h2{margin:0 0 10px;font-size:22px}
 .learn ul,.learn ol{margin:0}
 .learn li{font-size:17px}
+.aboutme{float:right;width:200px;margin:6px 0 16px 24px}.aboutme img{border-radius:50%;width:200px;height:200px;object-fit:cover}@media(max-width:560px){.aboutme{float:none;margin:0 0 16px;width:140px}.aboutme img{width:140px;height:140px}}
 .byline{display:flex;gap:14px;align-items:center;border-top:1px solid var(--line);padding-top:22px;margin-top:36px;font-size:15.5px;color:var(--muted)}
 .byline img{width:52px;height:52px;border-radius:50%;object-fit:cover}
 .share{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;font-size:15px}
