@@ -8,8 +8,8 @@ It's the home page for six sites built that way. All six are free to read, quote
 
 | Site | Code | Sources |
 |---|---|---|
-| [African Standards](https://africanstandards.org) | [africanstandards](https://github.com/funkyfreedom/africanstandards) | [achpr-sources](https://github.com/funkyfreedom/achpr-sources) |
-| [Africamericas](https://africamericas.org) | [africamericas](https://github.com/funkyfreedom/africamericas) | [interamerican-sources](https://github.com/funkyfreedom/interamerican-sources) |
+| [African Standards](https://africanstandards.org) | private | [achpr-sources](https://github.com/funkyfreedom/achpr-sources) |
+| [Africamericas](https://africamericas.org) | private | [interamerican-sources](https://github.com/funkyfreedom/interamerican-sources) |
 | [Security Council Record](https://securitycouncilrecord.org) | private | [unsc-sources](https://github.com/funkyfreedom/unsc-sources) |
 | [Anti-Slavery Case Law](https://antislaverycaselaw.org) | | |
 | [Strasbourg Record](https://strasbourgrecord.org) (preview) | | |
