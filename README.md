@@ -4,13 +4,13 @@ The website at [thepowerofdocumentation.org](https://thepowerofdocumentation.org
 
 It makes one argument. With AI tools, anyone can now build search, libraries and charts on top of a document collection very quickly. What can't be made up is the raw documentation: the full texts, the PDFs, the dates and case numbers. Institutions that publish their records openly and completely make all of this possible. The site thanks HURIDOCS for Uwazi, the open-source software behind two of the collections used.
 
-It's the home page for six sites built that way (the first three are public domain):
+It's the home page for six sites built that way. All six are free to read, quote and link to; none is offered for wholesale copying. Their source documents belong to the institutions that published them.
 
 | Site | Code | Sources |
 |---|---|---|
 | [African Standards](https://africanstandards.org) | [africanstandards](https://github.com/funkyfreedom/africanstandards) | [achpr-sources](https://github.com/funkyfreedom/achpr-sources) |
 | [Africamericas](https://africamericas.org) | [africamericas](https://github.com/funkyfreedom/africamericas) | [interamerican-sources](https://github.com/funkyfreedom/interamerican-sources) |
-| [Security Council Record](https://securitycouncilrecord.org) | [unsc](https://github.com/funkyfreedom/unsc) | [unsc-sources](https://github.com/funkyfreedom/unsc-sources) |
+| [Security Council Record](https://securitycouncilrecord.org) | private | [unsc-sources](https://github.com/funkyfreedom/unsc-sources) |
 | [Anti-Slavery Case Law](https://antislaverycaselaw.org) | | |
 | [Strasbourg Record](https://strasbourgrecord.org) (preview) | | |
 | [World Trade Record](https://worldtraderecord.org) (preview) | | |
