@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Open Files: a sample police and state records archive design</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/records-archive/">
+<link rel="icon" href="https://thepowerofdocumentation.org/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600&family=Karla:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+.idl-ribbon{font:15px/1.4 system-ui,sans-serif;background:#1d2433;color:#fff;padding:10px 20px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.idl-ribbon a{color:#ffd76a}
+
+body{margin:0}
+
+.r{width:1440px;background:#EFEDE6;color:#26241E;font-family:Karla,sans-serif;font-size:16px;line-height:1.55}
+.r h1,.r h2,.r h3{font-family:'Crimson Pro',serif;font-weight:600;margin:0}
+.r .bar{display:flex;align-items:center;gap:28px;padding:0 64px;height:72px;background:#26241E;color:#E9E5D9;font-size:15px}
+.r .bar b{margin-right:auto;font-family:'Crimson Pro',serif;font-size:23px;color:#fff}
+.r .hero{display:grid;grid-template-columns:1fr 560px}
+.r .hero .x{padding:64px}
+.r .hero h1{font-size:56px;line-height:1.02}
+.r .hero p{font-size:18px;color:#4D4A40;margin:18px 0 26px;max-width:620px}
+.r .hero img{width:560px;height:520px;object-fit:cover;display:block;filter:sepia(.25)}
+.r .s{background:#fff;border:1px solid #CBC6B6;display:flex;padding:6px 6px 6px 16px;align-items:center}
+.r .s span{flex:1;color:#6E6A5E}.r .s b{background:#6B3A2A;color:#fff;padding:11px 18px}
+.r .note{font-size:13.5px;color:#6E6A5E;margin-top:10px}
+.r .wrap{padding:0 64px}
+.r h2{font-size:34px}.r .sub{color:#6E6A5E;margin:4px 0 22px}
+.r .tree{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.r .lvl{background:#fff;border:1px solid #D8D3C4;padding:22px 24px}
+.r .lvl div{padding:9px 0;border-bottom:1px solid #ECE8DD;font-size:15px;display:flex;justify-content:space-between}
+.r .lvl div.l1{font-weight:600}.r .lvl div.l2{padding-left:22px}.r .lvl div.l3{padding-left:44px;color:#4D4A40}.r .lvl div.l4{padding-left:66px;color:#6B3A2A;font-weight:600}
+.r .lvl em{font-style:normal;color:#8A8577}
+.r .fam{background:#6B3A2A;color:#F3ECE2;padding:28px}
+.r .fam h3{font-size:28px;margin-bottom:10px}
+.r .fam p{color:#E2D3C2;margin:0 0 16px}
+.r .fam li{margin:8px 0;font-size:15px}
+.r .fam span{display:inline-block;margin-top:14px;background:#F3ECE2;color:#6B3A2A;font-weight:600;padding:10px 16px}
+.r .stories{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.r .st img{width:100%;height:220px;object-fit:cover;display:block;filter:sepia(.3) grayscale(.2)}
+.r .st h3{font-size:23px;margin:12px 0 4px}
+.r .st p{margin:0;color:#4D4A40;font-size:15px}
+.r .tax{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.r .tax h3{font-size:21px;margin-bottom:8px}
+.r .tax li{list-style:none;padding:6px 0;border-bottom:1px solid #D8D3C4;font-size:15px}
+.r .tax ul{margin:0;padding:0}
+.r .rec{margin-top:64px;display:grid;grid-template-columns:420px 1fr;gap:40px;background:#fff;border:1px solid #D8D3C4;padding:32px}
+.r .scan{background:#F6F1E4;border:1px solid #D8D3C4;height:330px;padding:26px;font-family:'Crimson Pro',serif;font-size:15px;color:#4D4A40;line-height:1.8}
+.r .scan i{display:inline-block;background:#26241E;height:13px;width:110px;vertical-align:middle}
+.r .rec h3{font-size:30px;margin:4px 0 12px}
+.r .rec dl{display:grid;grid-template-columns:140px 1fr;gap:7px 14px;margin:0 0 14px;font-size:14.5px}
+.r .rec dt{color:#8A8577}
+.r .foot{margin-top:64px;padding:24px 64px;background:#26241E;color:#BDB7A6;display:flex;gap:24px;font-size:13.5px}
+.r .foot span:first-child{margin-right:auto}
+
+
+</style>
+</head>
+<body>
+<div class="idl-ribbon"><span>A sample design from <a href="https://thepowerofdocumentation.org/imagine-your-digital-library/">Imagine your digital library</a>. Names, figures and photos are samples (photos from Unsplash). Free to reuse (CC0).</span><a href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/records-archive/">About this template</a></div>
+
+<div class="r">
+<div class="bar"><b>Open Files</b><span>The archive</span><span>Search names</span><span>Stories</span><span>For families</span><span>About</span></div>
+<div class="hero"><div class="x"><h1>The files of the old security police, open for truth and justice</h1><p>Daily reports, registers, letters and photographs from 1975 to 1990, found in a warehouse in 2005, scanned and described box by box.</p>
+<div class="s"><span>A name, a place or a date</span><b>Search the files</b></div><div class="note">Some names are masked where the law protects victims and witnesses. Families can ask for full access.</div></div>
+<img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/boxes.jpg" alt="Archive boxes on shelves"></div>
+<div class="wrap">
+<div class="tree"><div><h2>The archive, as it was found</h2><p class="sub">Every document keeps its place: fonds, series, box, file</p>
+<div class="lvl"><div class="l1">Fonds 1: National police headquarters<em>3.1 million pages</em></div><div class="l2">Series 4: Daily reports from districts<em>820,000</em></div><div class="l3">Box 112: Northern district, May 1979<em>2,300</em></div><div class="l4">File 7: Report of 14 May 1979<em>12 pages</em></div><div class="l2">Series 9: Registers of detainees<em>140,000</em></div><div class="l1">Fonds 2: Truth commission records<em>410,000 pages</em></div><div class="l1">Fonds 3: Donated family papers<em>18,000 pages</em></div></div></div>
+<div class="fam"><h3>Looking for a relative?</h3><p>Our archivists search the files for you, in confidence, and help you read what they find.</p><ul><li>Write with the name and the years you know</li><li>We search registers, reports and photographs</li><li>We meet you, with a counsellor if you wish</li></ul><span>Ask for a search</span></div></div>
+<div class="stories"><div class="st"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/chest.jpg" alt=""><h3>A list found in a drawer</h3><p>How 340 names on one typed list were matched to families.</p></div>
+<div class="st"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/boxes.jpg" alt=""><h3>Saved from the flood</h3><p>The warehouse, the water, and the volunteers who dried 9,000 pages.</p></div>
+<div class="st"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/album.jpg" alt=""><h3>Photographs of the detained</h3><p>Identity photographs from the registers, and the families who claimed them.</p></div></div>
+<div class="tax"><div><h3>Series</h3><ul><li>Daily reports</li><li>Registers of detainees</li><li>Correspondence</li><li>Identity photographs</li><li>Truth commission hearings</li></ul></div>
+<div><h3>Place</h3><ul><li>Headquarters</li><li>Northern district</li><li>Detention centres, by name</li><li>Memory sites</li></ul></div>
+<div><h3>Period</h3><ul><li>1975 to 1979</li><li>1980 to 1985</li><li>1986 to 1990</li><li>After 1990</li></ul></div>
+<div><h3>Access</h3><ul><li>Open</li><li>Names masked</li><li>Open to families</li><li>Closed until 2030</li></ul></div></div>
+<div class="rec"><div class="scan">NORTHERN DISTRICT POLICE, DAILY REPORT<br>14 May 1979<br><br>At 06.30 officers entered the textile factory and detained <i></i>, <i></i> and four workers named below, for distributing leaflets. They were taken to <i></i> station...<br><br><span style="font-family:Karla;font-size:13px;color:#8A8577">Transcription of page 1 of 12. Two names masked.</span></div>
+<div><span style="font-size:13px;color:#8A8577">How one file looks in the library</span><h3>Daily report, 14 May 1979</h3>
+<dl><dt>Reference</dt><dd>Fonds 1, Series 4, Box 112, File 7</dd><dt>Date</dt><dd>14 May 1979</dd><dt>Created by</dt><dd>Northern district police</dd><dt>Pages</dt><dd>12 scans, with transcription</dd><dt>Names</dt><dd>6 indexed, 2 masked</dd><dt>Access</dt><dd>Open; masked names on request by families</dd></dl>
+<p style="font-size:14.5px;color:#4D4A40;margin:0">Scans and transcription side by side. The file always shows where it sits in the archive.</p></div></div>
+</div>
+<div class="foot"><span>Open Files, a template for police and state records archives. Text and photos are samples.</span><span>Access and privacy rules</span><span>Accessibility</span><span>Contact the archivists</span></div>
+</div>
+
+</body>
+</html>

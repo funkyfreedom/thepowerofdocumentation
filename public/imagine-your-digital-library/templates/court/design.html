@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Judgments Open: a sample court or tribunal design</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/court/">
+<link rel="icon" href="https://thepowerofdocumentation.org/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+.idl-ribbon{font:15px/1.4 system-ui,sans-serif;background:#1d2433;color:#fff;padding:10px 20px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.idl-ribbon a{color:#ffd76a}
+
+body{margin:0}
+
+.c{width:1440px;background:#F3F5F8;color:#172238;font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.5}
+.c h1,.c h2,.c h3{font-family:Spectral,serif;font-weight:600;margin:0;letter-spacing:-.005em}
+.c .bar{display:flex;align-items:center;gap:30px;padding:0 64px;height:76px;background:#172238;color:#E8ECF3;font-size:15px}
+.c .seal{width:42px;height:42px;border-radius:50%;border:2px solid #C9A55A;display:flex;align-items:center;justify-content:center;font-family:Spectral,serif;font-weight:700;color:#C9A55A;font-size:15px}
+.c .brand{display:flex;align-items:center;gap:14px;margin-right:auto;font-family:Spectral,serif;font-size:21px;color:#fff}
+.c .brand small{display:block;font-family:'IBM Plex Sans',sans-serif;font-size:12.5px;color:#AEB8CA}
+.c .hero{display:grid;grid-template-columns:1fr 520px;background:#172238;color:#fff}
+.c .hero .txt{padding:64px 64px 56px}
+.c .hero h1{font-size:58px;line-height:1.04;max-width:640px}
+.c .hero p{font-size:18px;color:#C9D1DF;max-width:560px;margin:18px 0 30px}
+.c .hero img{width:520px;height:100%;object-fit:cover;display:block;filter:grayscale(.35) contrast(1.05)}
+.c .find{background:#fff;border-radius:10px;padding:18px;color:#172238;max-width:680px}
+.c .find .row{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}
+.c .f{border:1px solid #CBD3E0;border-radius:6px;padding:11px 13px;font-size:14.5px;color:#56627A}
+.c .f b{display:block;font-size:12px;font-weight:600;color:#172238}
+.c .go{margin-top:12px;display:flex;gap:12px;align-items:center}
+.c .go span.btn{background:#9E2B25;color:#fff;font-weight:600;padding:12px 22px;border-radius:6px}
+.c .go small{color:#56627A;font-size:13.5px}
+.c .wrap{padding:0 64px}
+.c .counts{display:flex;gap:0;margin:-1px 0 0;background:#fff;border-bottom:1px solid #DCE2EB}
+.c .counts div{flex:1;padding:22px 26px;border-right:1px solid #DCE2EB}
+.c .counts b{display:block;font-family:Spectral,serif;font-size:34px;font-weight:600;color:#172238;line-height:1.1}
+.c .counts span{font-size:14px;color:#56627A}
+.c .two{display:grid;grid-template-columns:1.45fr 1fr;gap:40px;margin-top:56px}
+.c h2{font-size:30px;margin-bottom:6px}
+.c .sub{color:#56627A;margin:0 0 20px;font-size:15px}
+.c .j{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 0;border-top:1px solid #D3DAE5}
+.c .j .no{font-size:13px;color:#56627A;line-height:1.35}
+.c .j .no b{display:block;font-size:15px;color:#172238;font-weight:600}
+.c .j h3{font-size:21px;line-height:1.25;margin-bottom:6px}
+.c .j p{margin:0 0 10px;color:#35415A;font-size:15px}
+.c .tags span{display:inline-block;font-size:12.5px;background:#E7ECF4;color:#22355A;border-radius:4px;padding:3px 9px;margin-right:6px}
+.c .tags span.v{background:#F6E5E3;color:#8A231E}
+.c .docket{background:#fff;border:1px solid #D3DAE5;border-radius:10px;overflow:hidden}
+.c .docket .hd{padding:20px 22px 6px}
+.c .docket table{width:100%;border-collapse:collapse;font-size:14.5px}
+.c .docket td{padding:13px 22px;border-top:1px solid #E3E8EF;vertical-align:top}
+.c .docket td.d{width:86px;font-weight:600;color:#9E2B25;white-space:nowrap}
+.c .docket td small{display:block;color:#56627A;font-size:13px}
+.c .ask{margin-top:24px;background:#172238;color:#fff;border-radius:10px;padding:22px}
+.c .ask h3{font-size:22px;margin-bottom:12px}
+.c .q{background:#2A3A5C;border-radius:8px;padding:11px 14px;font-size:14.5px;margin-bottom:10px}
+.c .a{background:#fff;color:#172238;border-radius:8px;padding:12px 14px;font-size:14.5px}
+.c .a u{text-decoration-color:#C9A55A;text-underline-offset:3px}
+.c .browse{margin-top:64px}
+.c .states{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#D3DAE5;border:1px solid #D3DAE5;border-radius:10px;overflow:hidden;margin-top:18px}
+.c .states div{background:#fff;padding:14px 16px;font-size:15px;display:flex;justify-content:space-between}
+.c .states em{font-style:normal;color:#56627A}
+.c .facets{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:30px}
+.c .facets h3{font-size:19px;margin-bottom:10px}
+.c .facets li{list-style:none;display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #CBD3E0;font-size:15px}
+.c .facets ul{margin:0;padding:0}
+.c .rec{margin-top:64px;display:grid;grid-template-columns:1fr 360px;gap:40px;background:#fff;border:1px solid #D3DAE5;border-radius:10px;padding:34px}
+.c .rec h3{font-size:28px;line-height:1.2;margin:6px 0 14px}
+.c .rec .lbl{font-size:13px;color:#56627A}
+.c .rec dl{display:grid;grid-template-columns:140px 1fr;gap:8px 16px;margin:0;font-size:14.5px}
+.c .rec dt{color:#56627A}
+.c .files a{display:block;border:1px solid #CBD3E0;border-radius:8px;padding:12px 14px;margin-bottom:10px;color:#172238;text-decoration:none;font-size:14.5px}
+.c .files a b{display:block}
+.c .files a.p{background:#172238;color:#fff;border-color:#172238}
+.c .keep{margin:64px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:40px 64px;background:#E7ECF4}
+.c .keep h3{font-size:24px;margin-bottom:8px}
+.c .foot{padding:22px 64px;font-size:13.5px;color:#56627A;display:flex;gap:26px}
+.c .foot span:first-child{margin-right:auto}
+
+
+</style>
+</head>
+<body>
+<div class="idl-ribbon"><span>A sample design from <a href="https://thepowerofdocumentation.org/imagine-your-digital-library/">Imagine your digital library</a>. Names, figures and photos are samples (photos from Unsplash). Free to reuse (CC0).</span><a href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/court/">About this template</a></div>
+
+<div class="c">
+<div class="bar"><div class="brand"><div class="seal">RCJ</div><div>Judgments Open<small>The library of the Regional Court of Justice</small></div></div><span>Judgments</span><span>Cases before the Court</span><span>Hearings</span><span>Texts and rules</span><span>About the library</span></div>
+<div class="hero"><div class="txt">
+<h1>Every judgment of the Court, in full and free</h1>
+<p>Kept by the Court's registry for lawyers, students and the people who bring cases. Search by case number, state, right or year, in English, French or Portuguese.</p>
+<div class="find"><div class="row"><div class="f"><b>Words or case number</b>freedom of movement</div><div class="f"><b>State</b>All 15 states</div><div class="f"><b>Year</b>2015 to 2026</div></div>
+<div class="go"><span class="btn">Search judgments</span><small>Try RCJ/APP/29/25, or "journalist detention"</small></div></div>
+</div><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/columns.jpg" alt="The court building"></div>
+<div class="counts"><div><b>412</b><span>judgments and rulings</span></div><div><b>96</b><span>cases pending</span></div><div><b>15</b><span>member states</span></div><div><b>1,180</b><span>hearing records</span></div><div><b>3</b><span>working languages</span></div></div>
+<div class="wrap">
+<div class="two"><div>
+<h2>Latest judgments</h2><p class="sub">Delivered by the Court in the last weeks, with the full text and the signed original</p>
+<div class="j"><div class="no"><b>22 June 2026</b>JUD/14/26</div><div><h3>A journalist against a member state: arrest while covering a protest</h3><p>The Court found that his arrest and four days of detention violated his freedom of expression and liberty, and ordered compensation.</p><div class="tags"><span class="v">Violation found</span><span>Expression</span><span>Liberty</span><span>English, French</span></div></div></div>
+<div class="j"><div class="no"><b>22 June 2026</b>RUL/09/26</div><div><h3>Challenge to an amended electoral code</h3><p>The application was dismissed: the applicants had not shown how the new code affected them directly.</p><div class="tags"><span>Dismissed</span><span>Elections</span><span>French</span></div></div></div>
+<div class="j"><div class="no"><b>19 June 2026</b>JUD/13/26</div><div><h3>Passport renewal refused to a citizen living abroad</h3><p>Refusing a passport without reasons violated the right to freedom of movement within the Community.</p><div class="tags"><span class="v">Violation found</span><span>Movement</span><span>English, Portuguese</span></div></div></div>
+</div><div>
+<div class="docket"><div class="hd"><h2>This week at the Court</h2><p class="sub" style="margin-bottom:10px">The cause list, updated by the registry</p></div><table>
+<tr><td class="d">Mon 14</td><td>Hearing on the merits<small>APP/31/25, right to a fair trial</small></td></tr>
+<tr><td class="d">Tue 15</td><td>Judgment to be delivered<small>APP/08/24, land and community consultation</small></td></tr>
+<tr><td class="d">Thu 17</td><td>Hearing on compliance<small>APP/02/21, an earlier judgment not yet carried out</small></td></tr>
+<tr><td class="d">Fri 18</td><td>Ruling on provisional measures<small>APP/40/26, detention without charge</small></td></tr>
+</table></div>
+<div class="ask"><h3>Ask about the Court's case law</h3><div class="q">Has the Court ever ordered a state to release a journalist?</div><div class="a">Yes, in at least four judgments since 2018. The clearest is <u>JUD/07/20</u>, where release was ordered within 30 days. See also <u>JUD/14/26</u> and <u>JUD/03/23</u>.</div></div>
+</div></div>
+<div class="browse"><h2>Ways to browse</h2><p class="sub">Every judgment is described the same way, so these lists add up</p>
+<div class="states"><div>Nigeria <em>118</em></div><div>Ghana <em>41</em></div><div>Senegal <em>33</em></div><div>Côte d'Ivoire <em>29</em></div><div>Mali <em>24</em></div><div>Togo <em>22</em></div><div>Guinea <em>19</em></div><div>Sierra Leone <em>18</em></div><div>Burkina Faso <em>16</em></div><div>Niger <em>15</em></div></div>
+<div class="facets"><div><h3>By right or subject</h3><ul><li>Fair trial <em>96</em></li><li>Liberty and detention <em>88</em></li><li>Expression and the press <em>51</em></li><li>Property and land <em>37</em></li><li>Free movement <em>22</em></li></ul></div>
+<div><h3>By kind of decision</h3><ul><li>Judgment on the merits <em>244</em></li><li>Ruling on admissibility <em>102</em></li><li>Order <em>48</em></li><li>Advisory opinion <em>6</em></li><li>Revision or interpretation <em>12</em></li></ul></div>
+<div><h3>By outcome</h3><ul><li>Violation found <em>158</em></li><li>No violation <em>61</em></li><li>Dismissed <em>143</em></li><li>Struck out or settled <em>50</em></li></ul></div></div></div>
+<div class="rec"><div><span class="lbl">How one judgment looks in the library</span><h3>A journalist against a member state</h3>
+<dl><dt>Application</dt><dd>RCJ/APP/29/25</dd><dt>Judgment</dt><dd>RCJ/JUD/14/26, 22 June 2026</dd><dt>Parties</dt><dd>A journalist (applicant); a member state (respondent)</dd><dt>Judges</dt><dd>Three judges of the Court, named</dd><dt>Rights at stake</dt><dd>Articles 6 and 9 of the African Charter</dd><dt>Outcome</dt><dd>Violation found; compensation ordered</dd><dt>Cites</dt><dd>4 earlier judgments, each linked</dd></dl>
+<p style="margin:18px 0 0;color:#35415A">Summary, then the full text on the page, so search engines and readers find every word. The signed original is attached, never the only copy.</p></div>
+<div class="files"><a class="p" href="#"><b>Read the full judgment</b>On this page, 9,400 words</a><a href="#"><b>Signed original, English</b>PDF, 24 pages</a><a href="#"><b>Signed original, French</b>PDF, 26 pages</a><a href="#"><b>Cite this judgment</b>Copy a ready citation</a></div></div>
+</div>
+<div class="keep"><div><h3>About this library</h3><p style="margin:0;color:#35415A">The registry publishes every judgment the day it is delivered. One documentalist describes each one, links the cases it cites and checks the translations.</p></div><div><h3>Using the judgments</h3><p style="margin:0;color:#35415A">Judgments are public. Read them, quote them and share them. Found an error or a missing judgment? Write to the library and we will correct it.</p></div></div>
+<div class="foot"><span>Judgments Open, a template for court libraries. Photo and names are samples.</span><span>Open documents policy</span><span>Accessibility</span><span>Contact the registry</span></div>
+</div>
+
+</body>
+</html>

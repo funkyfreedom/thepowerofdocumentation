@@ -5,7 +5,10 @@
 ## Pages
 
 - [Home](https://thepowerofdocumentation.org/): one page with the argument, six live projects, 36 power tools with how to use each, the four layers that make them possible (imagination, AI, cheap storage and, underneath them all, complete and open documentation), and a project form.
-- [Power guide](https://thepowerofdocumentation.org/power-guide/): a practical nine-step guide to building your own documentation collection with Claude, Firecrawl, Apify, GitHub and Cloudflare, with prompts to copy for each step.
+- [Imagine your digital library](https://thepowerofdocumentation.org/imagine-your-digital-library/): build a digital library one or two documentalists can run, with twelve templates, a Claude app that writes the build plan, ten rules, technical guidelines on preservation and hosting, and the tool setup (Claude, GitHub, Cloudflare, Firecrawl, Apify).
+- [Ten rules for a digital library](https://thepowerofdocumentation.org/imagine-your-digital-library/ten-rules/)
+- [Technical guidelines](https://thepowerofdocumentation.org/imagine-your-digital-library/technical-guidelines/)
+- [Tool setup](https://thepowerofdocumentation.org/imagine-your-digital-library/tool-setup/)
 - [Open data scorecard](https://thepowerofdocumentation.org/open-data/): 189 international and US public repositories (UN, IFIs, international courts, EU, Council of Europe, OSCE, regional systems, US federal) scored 1 to 5 on reuse terms and machine access, with each one's stance on AI. Data as CSV and JSON (CC0).
 - [Open documents checklist](https://thepowerofdocumentation.org/open-your-documents/): what an institution should put on its site so people, search engines and AI tools can find and reuse its documents, with a sample open documents policy, robots.txt, sitemap and llms.txt to copy.
 - [Open documents policy](https://thepowerofdocumentation.org/open-documents-policy/): the text, data and code of this site are public domain (CC0); search engines, researchers and AI tools may collect, quote and train on it.

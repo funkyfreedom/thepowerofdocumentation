@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>The Members&#x27; Library: a sample network guidance library design</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/network-library/">
+<link rel="icon" href="https://thepowerofdocumentation.org/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+.idl-ribbon{font:15px/1.4 system-ui,sans-serif;background:#1d2433;color:#fff;padding:10px 20px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.idl-ribbon a{color:#ffd76a}
+
+body{margin:0}
+
+.w{width:1440px;background:#FFFCF2;color:#1E1B14;font-family:Inter,sans-serif;font-size:16px;line-height:1.55}
+.w h1,.w h2,.w h3{font-family:Sora,sans-serif;font-weight:700;margin:0;letter-spacing:-.01em}
+.w .bar{display:flex;align-items:center;gap:28px;padding:0 64px;height:72px;font-size:15px}
+.w .bar b{margin-right:auto;font-family:Sora,sans-serif;font-size:20px}
+.w .hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:40px 64px 0;align-items:center}
+.w h1{font-size:54px;line-height:1.04}
+.w .hero p{font-size:18px;color:#4B463A;margin:16px 0 0}
+.w .hero img{width:100%;height:400px;object-fit:cover;border-radius:24px;display:block}
+.w .wrap{padding:0 64px}
+.w .task{margin-top:56px}
+.w .task h2{font-size:30px}
+.w .tasks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.w .tasks div{background:#F7C948;border-radius:18px;padding:22px 24px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between}
+.w .tasks div:nth-child(2){background:#1E1B14;color:#FFFCF2}
+.w .tasks div:nth-child(3){background:#E9E2CF}
+.w .tasks div:nth-child(4){background:#E9E2CF}
+.w .tasks div:nth-child(5){background:#F7C948}
+.w .tasks div:nth-child(6){background:#1E1B14;color:#FFFCF2}
+.w .tasks h3{font-size:21px;line-height:1.2}
+.w .tasks small{font-size:14px;opacity:.85}
+.w .two{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;margin-top:64px}
+.w h2{font-size:30px}.w .sub{color:#6B6556;margin:4px 0 20px}
+.w .g{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-top:1px solid #E5DECA}
+.w .g .k{font-size:13px;font-weight:600;background:#fff;border:1px solid #E5DECA;border-radius:8px;padding:6px 8px;text-align:center;align-self:start}
+.w .g h3{font-size:19px;line-height:1.3}
+.w .g p{margin:3px 0 0;font-size:14.5px;color:#6B6556}
+.w .course{background:#1E1B14;color:#FFFCF2;border-radius:18px;padding:26px}
+.w .course h3{font-size:22px;margin-bottom:6px}
+.w .mod{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #3A352A;font-size:15px}
+.w .mod em{font-style:normal;color:#C9C0A8}
+.w .ask{margin-top:16px;background:#fff;border:1px solid #E5DECA;border-radius:18px;padding:22px}
+.w .ask h3{font-size:20px;margin-bottom:10px}
+.w .q{background:#FFF4CF;border-radius:10px;padding:10px 13px;font-size:14.5px}
+.w .a{font-size:14.5px;padding-top:10px}
+.w .tax{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.w .tax h3{font-size:18px;margin-bottom:10px}
+.w .tax span{display:inline-block;background:#fff;border:1px solid #E5DECA;border-radius:999px;padding:5px 12px;font-size:14px;margin:0 6px 8px 0}
+.w .rec{margin-top:64px;display:grid;grid-template-columns:1fr 360px;gap:40px;background:#fff;border:1px solid #E5DECA;border-radius:24px;padding:34px}
+.w .rec h3{font-size:28px;margin:4px 0 12px;line-height:1.15}
+.w .rec dl{display:grid;grid-template-columns:140px 1fr;gap:7px 14px;margin:0;font-size:14.5px}
+.w .rec dt{color:#6B6556}
+.w .btn a{display:block;border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:14.5px;text-decoration:none;color:#1E1B14;background:#F4EFE0}
+.w .btn a.p{background:#F7C948}
+.w .foot{margin-top:64px;padding:24px 64px;display:flex;gap:24px;font-size:13.5px;color:#6B6556;border-top:1px solid #E5DECA}
+.w .foot span:first-child{margin-right:auto}
+
+
+</style>
+</head>
+<body>
+<div class="idl-ribbon"><span>A sample design from <a href="https://thepowerofdocumentation.org/imagine-your-digital-library/">Imagine your digital library</a>. Names, figures and photos are samples (photos from Unsplash). Free to reuse (CC0).</span><a href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/network-library/">About this template</a></div>
+
+<div class="w">
+<div class="bar"><b>The Members' Library</b><span>Guidance</span><span>Training</span><span>Meetings</span><span>Members</span><span>About</span></div>
+<div class="hero"><div><h1>What 46 national institutions have learnt, in one place</h1><p>Manuals, guidelines, training and meeting papers of a network of national human rights institutions, kept by the secretariat for members and anyone who needs them.</p></div><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/workshop.jpg" alt="A workshop around a table"></div>
+<div class="wrap">
+<div class="task"><h2>Start with what you need to do</h2>
+<div class="tasks"><div><h3>Visit a prison or police cell</h3><small>A guide, checklists and 12 country examples</small></div><div><h3>Handle a complaint from start to finish</h3><small>The manual, templates and a short course</small></div><div><h3>Write your annual report</h3><small>A template and the best reports of 2026</small></div><div><h3>Prepare for accreditation</h3><small>The Paris Principles, explained step by step</small></div><div><h3>Monitor an election</h3><small>A toolkit and lessons from 9 members</small></div><div><h3>Work with business</h3><small>Guidance and a course in four languages</small></div></div></div>
+<div class="two"><div><h2>New guidance</h2><p class="sub">Adopted or published by the network</p>
+<div class="g"><span class="k">Guideline</span><div><h3>Monitoring places of detention: a practical guide</h3><p>November 2026, English and French, 64 pages</p></div></div>
+<div class="g"><span class="k">Resolution</span><div><h3>Annual meeting 2026: climate change and the work of national institutions</h3><p>October 2026</p></div></div>
+<div class="g"><span class="k">Toolkit</span><div><h3>Developing a gender strategy for your institution</h3><p>July 2026, with editable templates</p></div></div>
+<div class="g"><span class="k">Report</span><div><h3>The state of national institutions in the region</h3><p>June 2026</p></div></div></div>
+<div><div class="course"><h3>Course: handling complaints</h3><p style="color:#C9C0A8;margin:0 0 8px;font-size:14.5px">Six short modules, at your own pace</p>
+<div class="mod">Receiving a complaint<em>20 min</em></div><div class="mod">Deciding if it is in your mandate<em>25 min</em></div><div class="mod">Investigating<em>40 min</em></div><div class="mod">Mediation<em>30 min</em></div><div class="mod" style="border:0">Following up decisions<em>25 min</em></div></div>
+<div class="ask"><h3>Ask the library</h3><div class="q">How do other members protect the identity of people who complain?</div><div class="a">Seven members describe their rules in the complaints manual, chapter 3. The guide links each one, with the template letter they use.</div></div></div></div>
+<div class="tax"><div><h3>Task</h3><span>Monitoring</span><span>Complaints</span><span>Reporting</span><span>Advice to government</span><span>Education</span></div>
+<div><h3>Topic</h3><span>Detention</span><span>Business</span><span>Climate</span><span>Elections</span><span>Gender</span></div>
+<div><h3>Kind of document</h3><span>Guideline</span><span>Manual</span><span>Toolkit</span><span>Resolution</span><span>Training module</span><span>Meeting paper</span></div>
+<div><h3>Language</h3><span>English</span><span>French</span><span>Arabic</span><span>Portuguese</span></div></div>
+<div class="rec"><div><span style="font-size:13px;color:#6B6556">How one guide looks in the library</span><h3>Monitoring places of detention: a practical guide</h3>
+<dl><dt>Kind</dt><dd>Guideline, adopted by the network</dd><dt>Adopted</dt><dd>November 2026</dd><dt>Task</dt><dd>Monitoring</dd><dt>Topics</dt><dd>Detention, prevention of torture</dd><dt>Languages</dt><dd>English, French</dd><dt>Licence</dt><dd>Free to adapt, with credit</dd></dl></div>
+<div class="btn"><a class="p" href="#">Read online, by chapter</a><a href="#">PDF in English, 64 pages</a><a href="#">PDF in French</a><a href="#">Checklists to edit</a></div></div>
+</div>
+<div class="foot"><span>The Members' Library, a template for network secretariats. Names and photo are samples.</span><span>Open documents policy</span><span>Accessibility</span><span>Contact the secretariat</span></div>
+</div>
+
+</body>
+</html>

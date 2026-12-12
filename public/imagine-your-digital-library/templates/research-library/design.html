@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Briefs and Findings: a sample research and policy library design</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/research-library/">
+<link rel="icon" href="https://thepowerofdocumentation.org/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+.idl-ribbon{font:15px/1.4 system-ui,sans-serif;background:#1d2433;color:#fff;padding:10px 20px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.idl-ribbon a{color:#ffd76a}
+
+body{margin:0}
+
+.y{width:1440px;background:#fff;color:#111827;font-family:'Inter Tight',sans-serif;font-size:16px;line-height:1.55}
+.y h1,.y h2,.y h3{font-family:'Instrument Serif',serif;font-weight:400;margin:0}
+.y .bar{display:flex;align-items:center;gap:28px;padding:0 64px;height:72px;font-size:15px;border-bottom:1px solid #E5E7EB}
+.y .bar b{margin-right:auto;font-family:'Instrument Serif',serif;font-weight:400;font-size:26px}
+.y .feat{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;padding:56px 64px 0}
+.y .feat small{color:#1D4ED8;font-weight:600}
+.y .feat h1{font-size:64px;line-height:1.0;margin:10px 0 16px}
+.y .feat p{font-size:18px;color:#374151;margin:0 0 22px}
+.y .find{font-family:'Instrument Serif',serif;font-size:30px;line-height:1.2;border-left:3px solid #1D4ED8;padding-left:20px;margin:26px 0}
+.y .meta{font-size:14px;color:#6B7280}
+.y .feat img{width:100%;height:470px;object-fit:cover;display:block}
+.y .wrap{padding:0 64px}
+.y .s{margin-top:56px;display:flex;align-items:center;gap:14px;border-top:1px solid #111827;border-bottom:1px solid #111827;padding:16px 0}
+.y .s span{flex:1;font-size:18px;color:#6B7280}.y .s b{background:#111827;color:#fff;padding:11px 20px;font-weight:600}
+.y .s em{font-style:normal;font-size:14px;color:#6B7280}
+.y .series{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.y .series div{border-top:3px solid #111827;padding-top:14px}
+.y .series div:nth-child(1){border-color:#1D4ED8}
+.y .series h3{font-size:26px}
+.y .series p{margin:6px 0 0;font-size:14.5px;color:#4B5563}
+.y .series b{display:block;font-size:13px;color:#6B7280;margin-top:8px;font-weight:500}
+.y .two{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;margin-top:64px}
+.y h2{font-size:38px}.y .sub{color:#6B7280;margin:2px 0 18px}
+.y .it{padding:16px 0;border-top:1px solid #E5E7EB;display:grid;grid-template-columns:110px 1fr;gap:18px}
+.y .it small{font-size:13px;color:#6B7280}
+.y .it h3{font-size:24px;line-height:1.15}
+.y .it p{margin:4px 0 0;font-size:14.5px;color:#4B5563}
+.y .who{background:#F3F4F6;padding:26px}
+.y .who h3{font-size:28px;margin-bottom:12px}
+.y .per{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #E5E7EB}
+.y .per img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.y .per b{display:block;font-weight:600}
+.y .per span{font-size:14px;color:#6B7280}
+.y .ask{margin-top:16px;border:1px solid #111827;padding:22px}
+.y .ask h3{font-size:26px;margin-bottom:10px}
+.y .q{background:#EEF2FF;padding:10px 13px;font-size:14.5px}
+.y .a{font-size:14.5px;padding-top:10px}
+.y .tax{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.y .tax h3{font-size:24px;margin-bottom:8px}
+.y .tax li{list-style:none;display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #E5E7EB;font-size:15px}
+.y .tax ul{margin:0;padding:0}.y .tax em{font-style:normal;color:#6B7280}
+.y .rec{margin-top:64px;display:grid;grid-template-columns:1fr 340px;gap:44px;border-top:1px solid #111827;padding-top:30px}
+.y .rec h3{font-size:36px;line-height:1.05;margin:4px 0 12px}
+.y .rec dl{display:grid;grid-template-columns:140px 1fr;gap:7px 14px;margin:0;font-size:14.5px}
+.y .rec dt{color:#6B7280}
+.y .cite{background:#F3F4F6;padding:18px;font-size:14px;font-family:'Inter Tight',sans-serif;color:#374151}
+.y .cite b{display:block;margin-bottom:6px}
+.y .foot{margin-top:64px;padding:24px 64px;border-top:1px solid #E5E7EB;display:flex;gap:24px;font-size:13.5px;color:#6B7280}
+.y .foot span:first-child{margin-right:auto}
+
+
+</style>
+</head>
+<body>
+<div class="idl-ribbon"><span>A sample design from <a href="https://thepowerofdocumentation.org/imagine-your-digital-library/">Imagine your digital library</a>. Names, figures and photos are samples (photos from Unsplash). Free to reuse (CC0).</span><a href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/research-library/">About this template</a></div>
+
+<div class="y">
+<div class="bar"><b>Briefs and Findings</b><span>Research</span><span>Policy briefs</span><span>Data</span><span>Authors</span><span>About</span></div>
+<div class="feat"><div><small>New research, December 2026</small><h1>What happens to families after a forced eviction</h1><p>A three-year study of 1,200 households in four cities, by the centre's research team.</p>
+<div class="find">"Two years on, children in evicted families were three times more likely to have left school."</div><div class="meta">Research report, 86 pages, with the survey data and a four-page brief</div></div>
+<img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/bowl.jpg" alt="Children sharing a meal"></div>
+<div class="wrap">
+<div class="s"><span>Research on violence against women since 2015</span><em>Search titles, summaries and full text</em><b>Search</b></div>
+<div class="series"><div><h3>Research reports</h3><p>Long studies with their data and methods</p><b>148 reports since 1998</b></div><div><h3>Policy briefs</h3><p>Four pages: the finding, and what to change</p><b>312 briefs</b></div><div><h3>Working papers</h3><p>Early findings, open for comment</p><b>96 papers</b></div><div><h3>Data</h3><p>The surveys behind the reports, cleaned</p><b>41 datasets</b></div></div>
+<div class="two"><div><h2>Recent work</h2><p class="sub">The latest reports, briefs and papers</p>
+<div class="it"><small>Policy brief<br>Nov 2026</small><div><h3>Climate justice through transitional justice</h3><p>How truth commissions could address harm from climate change.</p></div></div>
+<div class="it"><small>Working paper<br>Oct 2026</small><div><h3>Community healing after mass violence: what helps</h3><p>Findings from 40 group sessions in three provinces.</p></div></div>
+<div class="it"><small>Research report<br>Sep 2026</small><div><h3>Torture in police custody: ten years of complaints</h3><p>An analysis of 2,400 complaints, with the full dataset.</p></div></div></div>
+<div><div class="who"><h3>The researchers</h3><div class="per"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/leader.jpg" alt=""><div><b>A senior researcher</b><span>Transitional justice, 34 publications</span></div></div><div class="per"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/sisters.jpg" alt=""><div><b>A research fellow</b><span>Gender and violence, 19 publications</span></div></div><div class="per" style="border:0"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/grandmother.jpg" alt=""><div><b>A field researcher</b><span>Community healing, 11 publications</span></div></div></div>
+<div class="ask"><h3>Ask the research</h3><div class="q">What did we find on reparations for survivors?</div><div class="a">Six reports and nine briefs since 2004. The main finding repeats: reparations that come with an apology are valued more than money alone. Start with the 2019 report.</div></div></div></div>
+<div class="tax"><div><h3>Theme</h3><ul><li>Transitional justice<em>182</em></li><li>Violence against women<em>141</em></li><li>Policing<em>96</em></li><li>Healing<em>88</em></li></ul></div>
+<div><h3>Kind of work</h3><ul><li>Research report<em>148</em></li><li>Policy brief<em>312</em></li><li>Working paper<em>96</em></li><li>Dataset<em>41</em></li></ul></div>
+<div><h3>Country</h3><ul><li>South Africa<em>301</em></li><li>Zimbabwe<em>64</em></li><li>Kenya<em>52</em></li><li>Africa-wide<em>119</em></li></ul></div>
+<div><h3>Method</h3><ul><li>Survey<em>88</em></li><li>Interviews<em>210</em></li><li>Case analysis<em>134</em></li><li>Review<em>71</em></li></ul></div></div>
+<div class="rec"><div><span style="font-size:13px;color:#6B7280">How one report looks in the library</span><h3>What happens to families after a forced eviction</h3>
+<dl><dt>Kind</dt><dd>Research report, with policy brief and data</dd><dt>Published</dt><dd>December 2026</dd><dt>Authors</dt><dd>Three researchers of the centre, named</dd><dt>Method</dt><dd>Household survey, 1,200 families, 2023 to 2026</dd><dt>Countries</dt><dd>South Africa, Kenya</dd><dt>Licence</dt><dd>Free to share, with credit</dd></dl></div>
+<div><div class="cite"><b>Cite this report</b>Centre for Research (2026). What happens to families after a forced eviction. Research report 149.</div><p style="font-size:14px;color:#4B5563">Summary and key findings on the page; report, brief and dataset attached.</p></div></div>
+</div>
+<div class="foot"><span>Briefs and Findings, a template for research and policy libraries. Names, figures and photos are samples.</span><span>Open documents policy</span><span>Accessibility</span><span>Contact the library</span></div>
+</div>
+
+</body>
+</html>

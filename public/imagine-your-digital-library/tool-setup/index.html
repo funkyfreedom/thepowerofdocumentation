@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tool setup for your digital library | The Power of Documentation</title>
+<meta name="description" content="The ideal technical setup to build and run a small digital library: Claude (Opus to build, Fable to review), GitHub for files and history, Cloudflare for hosting, Firecrawl and Apify for collecting documents. What each one does and when you need it.">
+<link rel="canonical" href="https://thepowerofdocumentation.org/imagine-your-digital-library/tool-setup/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Power of Documentation">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thepowerofdocumentation.org/imagine-your-digital-library/tool-setup/">
+<meta property="og:title" content="The tool setup for your digital library">
+<meta property="og:description" content="The ideal technical setup to build and run a small digital library: Claude (Opus to build, Fable to review), GitHub for files and history, Cloudflare for hosting, Firecrawl and Apify for collecting documents. What each one does and when you need it.">
+<meta property="og:image" content="https://thepowerofdocumentation.org/imagine-your-digital-library/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The tool setup for your digital library">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The tool setup for your digital library">
+<meta name="twitter:description" content="The ideal technical setup to build and run a small digital library: Claude (Opus to build, Fable to review), GitHub for files and history, Cloudflare for hosting, Firecrawl and Apify for collecting documents. What each one does and when you need it.">
+<meta name="twitter:image" content="https://thepowerofdocumentation.org/imagine-your-digital-library/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1d2433">
+<link rel="stylesheet" href="/site.css?v=20261206c">
+<link rel="stylesheet" href="/imagine-your-digital-library/idl.css?v=20261212a">
+<style>.gt{border-collapse:collapse;width:100%;font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:10px}.gt th,.gt td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}.gt thead th{font-size:14px;color:var(--muted);background:var(--paper)}.gt tbody th{min-width:7.5em}.gt td:nth-child(2){min-width:9em}@media (max-width:700px){.gt,.gt tbody,.gt tr,.gt th,.gt td{display:block}.gt thead{position:absolute;left:-9999px}.gt td::before{content:attr(data-l) ": ";font-weight:700}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt=""><span>The Power of Documentation</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" hidden><span class="bars" aria-hidden="true"></span><span class="vh">Menu</span></button>
+    <nav id="nav" aria-label="Main"><a href="/#sites">Projects</a><a href="/#tools">Power tools</a><a href="/#layers">Four layers</a><a href="/imagine-your-digital-library/">Your digital library</a><a href="/open-data/">Open data scorecard</a><a href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker"><a href="/imagine-your-digital-library/">Imagine your digital library</a></p>
+    <h1>The tool setup</h1>
+    <p class="lede">Five tools are enough to build and run a digital library with one or two people. Claude does the work; the others give it hands: somewhere to keep the files, somewhere to publish, and ways to collect documents. You connect them once, in Claude's settings, before you start.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div style="overflow-x:auto"><table class="gt"><thead><tr><th scope="col">Tool</th><th scope="col">When you need it</th><th scope="col">What it does for you</th></tr></thead><tbody><tr><th scope="row">Claude</th><td data-l="When">Always</td><td data-l="What it does">Plans with you, reads your documents, writes and builds the site, and checks its own work. Use it in its cloud workspace (or Claude Code), which can run code and keep files. Two models do different jobs: <strong>Claude Opus</strong> does the everyday work, building the site and processing thousands of documents, and has good ideas of its own; <strong>Claude Fable</strong>, the strongest, joins for ideas at the start, for the big decisions, and for review and quality checks before you publish.</td></tr><tr><th scope="row">GitHub</th><td data-l="When">Always</td><td data-l="What it does">Keeps every file of your site and your catalogue, with the full history of changes, so nothing is lost and any mistake can be undone. It is also a second copy of your catalogue. Large originals (scans, recordings) go in Cloudflare R2 instead, since GitHub refuses files over 100 MB and works best with repositories of a few gigabytes.</td></tr><tr><th scope="row">Cloudflare</th><td data-l="When">Always</td><td data-l="What it does">Puts the site online and republishes it each time GitHub changes. It also sells and manages your domain, and stores large files in R2. Free for a library like this: see the hosting snapshot below.</td></tr><tr><th scope="row">Firecrawl</th><td data-l="When">When you collect from the web</td><td data-l="What it does">Opens web pages and PDFs and returns clean text. It finds every document link on a site, and Claude uses it to research, to collect documents you are allowed to reuse, and to check your live site.</td></tr><tr><th scope="row">Apify</th><td data-l="When">For large or awkward sources</td><td data-l="What it does">Ready-made robots for sites that block simple reading, or that hide documents behind search forms and long lists. It can also run text recognition (OCR) on large batches of scanned PDFs.</td></tr></tbody></table></div>
+  </div>
+</section>
+<section class="why">
+  <div class="wrap appbox">
+    <div>
+      <h2>Which Claude for which job</h2>
+      <p><strong>Claude Opus does the work.</strong> It builds the pages, processes the documents in bulk, writes the summaries and runs the checks. It costs less per document, and it is a good thinking partner too: ask what it would do, what it would cut, and what you have missed.</p>
+      <p><strong>Claude Fable reviews and imagines.</strong> Bring the strongest model in at the start, to scope the collection and design the structure, at each big decision, and at the end, to review the work and design the quality checks. Then hand the volume back to Opus.</p>
+      <p>Test every step on 20 documents before you run thousands.</p>
+    </div>
+    <div class="how">
+      <h3>Prompts to try</h3>
+      <p>“Which of my connected tools can you see? Tell me what is missing for collecting documents and publishing a site.”</p>
+      <p>“Write the plan for the next stage so a lighter model can carry it out without asking me questions.”</p>
+      <p>“Review this as a demanding documentalist: what would you check, how large a sample, and what counts as a pass?”</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap"><div class="why" style="border-radius:14px;padding:22px;margin-top:10px"><h2 style="margin-top:0">Ideal hosting: Cloudflare</h2><ul>
+<li>Requests to plain pages and files are free and unlimited, with up to 20,000 files per site and 25 MiB per file on the free plan.</li>
+<li>Large files can go in Cloudflare R2 storage: 10 GB a month free, with no fees when people download them.</li>
+<li>Served from a worldwide network, with HTTPS and protection against attacks included.</li>
+<li>Connected to GitHub: each change goes online on its own, and earlier versions are kept.</li></ul>
+<p style="font-size:14px;color:var(--muted)">From Cloudflare's pricing pages, checked in December 2026. They can change.</p></div>
+<p>For the basics of organising your collection, read the <a href="/imagine-your-digital-library/ten-rules/">ten rules</a>.</p></div>
+</section>
+<section class="why">
+  <div class="wrap narrow">
+    <h2>What it costs</h2>
+    <p>A Claude plan with the cloud workspace, and a domain name. GitHub and Cloudflare are free at this size. Firecrawl and Apify have free tiers to start, then charge by use, and many libraries only need them for the first collection. Prices change, so check each tool's own page.</p>
+  </div>
+</section>
+<section class="about">
+  <div class="wrap narrow">
+    <h2>Ready to imagine yours?</h2>
+    <blockquote><p>The app plans your library with you and writes the prompts for each step. Read the <a href="/imagine-your-digital-library/ten-rules/" style="color:#fff">ten rules</a> and the <a href="/imagine-your-digital-library/technical-guidelines/" style="color:#fff">technical guidelines</a> when you want the reasons behind them.</p></blockquote>
+    <p class="cta"><a class="btn" href="https://claude.ai/artifact/3XTLqfj3mcWFcC7AJ6giqX">Open the app</a> <a class="btn ghost" href="/#contact">Talk to us</a></p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>The Power of Documentation is an initiative by Daniel D'Esposito, made with Claude. The documents belong to the institutions that published them. The text of this site is public domain (CC0). <a href="/open-documents-policy/">Reuse and AI: our open documents policy</a>. Site files: <a href="https://github.com/funkyfreedom/thepowerofdocumentation">github.com/funkyfreedom/thepowerofdocumentation</a>.</p>
+    <p>Imagine your digital library: <a href="/imagine-your-digital-library/">the app and the templates</a> · <a href="/imagine-your-digital-library/ten-rules/">Ten rules for a digital library</a> · <a href="/imagine-your-digital-library/technical-guidelines/">Technical guidelines</a> · <a href="/imagine-your-digital-library/tool-setup/">Tool setup</a> · <a href="/open-your-documents/">Open documents checklist</a> · <a href="/#contact">Contact</a></p>
+    <p><strong>Accessibility.</strong> We built this site to work with a keyboard, screen readers, phone screens and 200% zoom, with high-contrast text, and we aim for WCAG 2.2 AA. If anything gets in your way, <a href="/#contact">tell us</a> and we'll fix it.</p>
+  </div>
+</footer>
+<aside class="stickycta" aria-label="Get in touch">
+  <div class="wrap">
+    <p>Planning a digital library? We're here to help you get started.</p>
+    <a class="btn" href="/#contact">Reach out</a>
+  </div>
+</aside>
+<script src="/site.js?v=20261206c" defer></script>
+</body>
+</html>

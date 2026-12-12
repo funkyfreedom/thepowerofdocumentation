@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>The Picture Archive: a sample photo archive design</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/photo-archive/">
+<link rel="icon" href="https://thepowerofdocumentation.org/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+.idl-ribbon{font:15px/1.4 system-ui,sans-serif;background:#1d2433;color:#fff;padding:10px 20px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.idl-ribbon a{color:#ffd76a}
+
+body{margin:0}
+
+.p{width:1440px;background:#F7F6F3;color:#191919;font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.55}
+.p h1,.p h2,.p h3{font-family:'DM Serif Display',serif;font-weight:400;margin:0}
+.p .bar{display:flex;align-items:center;gap:28px;padding:0 64px;height:72px;font-size:15px}
+.p .bar b{margin-right:auto;font-family:'DM Serif Display',serif;font-weight:400;font-size:24px}
+.p .hero{position:relative;margin:0 64px;height:560px;overflow:hidden}
+.p .hero img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05)}
+.p .hero .t{position:absolute;left:0;bottom:0;background:#F7F6F3;padding:30px 40px 0 0;max-width:640px}
+.p .hero h1{font-size:62px;line-height:1.02}
+.p .wrap{padding:0 64px}
+.p .intro{display:grid;grid-template-columns:640px 1fr;gap:40px;align-items:center;margin-top:16px}
+.p .intro p{font-size:18px;color:#454545;margin:0}
+.p .s{display:flex;border-bottom:2px solid #191919;padding:8px 0;align-items:center}
+.p .s span{flex:1;color:#6B6B6B}.p .s b{font-weight:600}
+.p .dec{display:flex;gap:0;margin-top:44px;border:1px solid #D9D6CF}
+.p .dec div{flex:1;padding:14px 16px;border-right:1px solid #D9D6CF;font-size:14px}
+.p .dec div:last-child{border:0}
+.p .dec b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:26px}
+.p .dec span{color:#6B6B6B}
+.p h2{font-size:38px}.p .sub{color:#6B6B6B;margin:4px 0 24px}
+.p .wall{margin-top:64px}
+.p .grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px}
+.p .grid figure{margin:0;position:relative;overflow:hidden}
+.p .grid figure:first-child{grid-row:span 2}
+.p .grid img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.15)}
+.p .grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0));color:#fff;font-size:14px}
+.p .grid figcaption b{display:block;font-weight:600;font-size:15.5px}
+.p .two{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:64px}
+.p .help{background:#191919;color:#F2F0EB;padding:28px;display:grid;grid-template-columns:220px 1fr;gap:24px}
+.p .help img{width:220px;height:220px;object-fit:cover;filter:grayscale(1)}
+.p .help h3{font-size:28px;margin-bottom:8px}
+.p .help p{color:#BDBAB2;margin:0 0 14px;font-size:15px}
+.p .help span{display:inline-block;background:#F2F0EB;color:#191919;font-weight:600;padding:9px 16px}
+.p .new li{list-style:none;display:grid;grid-template-columns:88px 1fr;gap:16px;padding:12px 0;border-top:1px solid #D9D6CF}
+.p .new ul{margin:0;padding:0}
+.p .new img{width:88px;height:66px;object-fit:cover;filter:grayscale(.3)}
+.p .new b{display:block;font-weight:600}
+.p .new small{color:#6B6B6B;font-size:13.5px}
+.p .tax{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.p .tax h3{font-size:22px;margin-bottom:10px}
+.p .tax span{display:inline-block;border:1px solid #CFCBC2;padding:4px 11px;font-size:14px;margin:0 6px 8px 0;background:#fff}
+.p .rec{margin-top:64px;display:grid;grid-template-columns:620px 1fr;gap:44px;background:#fff;padding:32px}
+.p .rec img{width:620px;height:410px;object-fit:cover;filter:grayscale(1)}
+.p .rec h3{font-size:32px;margin:4px 0 12px;line-height:1.1}
+.p .rec dl{display:grid;grid-template-columns:130px 1fr;gap:7px 14px;margin:0 0 14px;font-size:14.5px}
+.p .rec dt{color:#6B6B6B}
+.p .foot{margin-top:64px;padding:24px 64px;border-top:1px solid #D9D6CF;display:flex;gap:24px;font-size:13.5px;color:#6B6B6B}
+.p .foot span:first-child{margin-right:auto}
+
+
+</style>
+</head>
+<body>
+<div class="idl-ribbon"><span>A sample design from <a href="https://thepowerofdocumentation.org/imagine-your-digital-library/">Imagine your digital library</a>. Names, figures and photos are samples (photos from Unsplash). Free to reuse (CC0).</span><a href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/photo-archive/">About this template</a></div>
+
+<div class="p">
+<div class="bar"><b>The Picture Archive</b><span>Browse by decade</span><span>Places</span><span>Photographers</span><span>Help identify</span><span>About</span></div>
+<div class="hero"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/album.jpg" alt="Hands opening an album of black and white photographs"><div class="t"><h1>Forty years of a country, in photographs</h1></div></div>
+<div class="wrap">
+<div class="intro"><p>Press photographs, family albums and the negatives of three photographers, scanned, captioned and dated by a small archive team.</p><div class="s"><span>Market day in the old town, 1970s</span><b>Search the captions</b></div></div>
+<div class="dec"><div><b>1950s</b><span>840 photographs</span></div><div><b>1960s</b><span>2,310</span></div><div><b>1970s</b><span>4,050</span></div><div><b>1980s</b><span>6,720</span></div><div><b>1990s</b><span>5,190</span></div><div><b>Since 2000</b><span>2,880</span></div></div>
+<div class="wall"><h2>From the archive</h2><p class="sub">A picture, and under it what we know: who, where, when</p>
+<div class="grid"><figure><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/chest.jpg" alt=""><figcaption><b>A photographer's box of prints</b>Donated by his family, 2024. 1,200 prints, 1958 to 1981</figcaption></figure>
+<figure><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/sisters.jpg" alt=""><figcaption><b>Two sisters at a wedding</b>Family album, about 1985</figcaption></figure>
+<figure><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/grandmother.jpg" alt=""><figcaption><b>Sunday lunch</b>Family album, 1990s</figcaption></figure>
+<figure><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/street.jpg" alt=""><figcaption><b>A shop front in the old town</b>Press photograph, 1979</figcaption></figure>
+<figure><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/bowl.jpg" alt=""><figcaption><b>Children sharing a meal</b>Field photograph, 2012</figcaption></figure></div></div>
+<div class="two"><div class="help"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/leader.jpg" alt=""><div><h3>Do you know who this is?</h3><p>About 3,400 photographs still have no name, place or date. If you recognise someone, tell us and we will add it to the caption with your name.</p><span>Help identify photographs</span></div></div>
+<div class="new"><h2 style="font-size:30px">Newly captioned</h2><p class="sub" style="margin-bottom:8px">Added this month</p><ul>
+<li><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/sisters.jpg" alt=""><div><b>A wedding album, 1984 to 1986</b><small>64 photographs, captioned with the family</small></div></li>
+<li><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/chest.jpg" alt=""><div><b>Negatives of a press photographer, 1979</b><small>212 frames scanned</small></div></li>
+<li><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/bowl.jpg" alt=""><div><b>School feeding programme, 2012</b><small>40 photographs, with consent forms</small></div></li></ul></div></div>
+<div class="tax"><div><h3>Decade and year</h3><span>1950s</span><span>1960s</span><span>1970s</span><span>1980s</span><span>1990s</span><span>Undated</span></div>
+<div><h3>Place</h3><span>The capital</span><span>The old town</span><span>Northern villages</span><span>The coast</span></div>
+<div><h3>What is shown</h3><span>Daily life</span><span>Work</span><span>Protest</span><span>Family</span><span>Ceremonies</span><span>Buildings</span></div>
+<div><h3>Collection</h3><span>Press photographs</span><span>Family albums</span><span>Photographers' negatives</span><span>Field photographs</span></div></div>
+<div class="rec"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/street.jpg" alt=""><div><span style="font-size:13px;color:#6B6B6B">How one photograph looks in the library</span><h3>A shop front in the old town</h3>
+<dl><dt>Date</dt><dd>1979 (from the negative sleeve)</dd><dt>Place</dt><dd>The old town, near the market</dd><dt>Photographer</dt><dd>A press photographer, named</dd><dt>People</dt><dd>Not identified. Do you know them?</dd><dt>Collection</dt><dd>Press photographs, box 14, sleeve 3</dd><dt>Rights</dt><dd>Free to view and share for non-commercial use, with credit</dd></dl>
+<p style="font-size:14.5px;color:#454545;margin:0">Full-size scan on the page, with the back of the print. Download in two sizes.</p></div></div>
+</div>
+<div class="foot"><span>The Picture Archive, a template for photo archives. Photos are samples from Unsplash.</span><span>Rights and reuse</span><span>Accessibility</span><span>Donate photographs</span></div>
+</div>
+
+</body>
+</html>

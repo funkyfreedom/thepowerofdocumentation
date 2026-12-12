@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical guidelines for a digital library | The Power of Documentation</title>
+<meta name="description" content="Preservation and hosting for a small digital library: master and access copies, checksums, three copies, BagIt, open formats, permanent identifiers, a static site on Cloudflare, protecting restricted files, and a succession plan.">
+<link rel="canonical" href="https://thepowerofdocumentation.org/imagine-your-digital-library/technical-guidelines/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Power of Documentation">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thepowerofdocumentation.org/imagine-your-digital-library/technical-guidelines/">
+<meta property="og:title" content="Technical guidelines for a digital library">
+<meta property="og:description" content="Preservation and hosting for a small digital library: master and access copies, checksums, three copies, BagIt, open formats, permanent identifiers, a static site on Cloudflare, protecting restricted files, and a succession plan.">
+<meta property="og:image" content="https://thepowerofdocumentation.org/imagine-your-digital-library/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Technical guidelines for a digital library">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Technical guidelines for a digital library">
+<meta name="twitter:description" content="Preservation and hosting for a small digital library: master and access copies, checksums, three copies, BagIt, open formats, permanent identifiers, a static site on Cloudflare, protecting restricted files, and a succession plan.">
+<meta name="twitter:image" content="https://thepowerofdocumentation.org/imagine-your-digital-library/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1d2433">
+<link rel="stylesheet" href="/site.css?v=20261206c">
+<link rel="stylesheet" href="/imagine-your-digital-library/idl.css?v=20261212a">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt=""><span>The Power of Documentation</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" hidden><span class="bars" aria-hidden="true"></span><span class="vh">Menu</span></button>
+    <nav id="nav" aria-label="Main"><a href="/#sites">Projects</a><a href="/#tools">Power tools</a><a href="/#layers">Four layers</a><a href="/imagine-your-digital-library/">Your digital library</a><a href="/open-data/">Open data scorecard</a><a href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker"><a href="/imagine-your-digital-library/">Imagine your digital library</a></p>
+    <h1>Technical guidelines: preservation and hosting</h1>
+    <p class="lede">How to keep a digital collection safe for decades with one person and a small budget. Physical preservation of paper and objects is a craft of its own; these guidelines cover the digital side.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap"><ol class="rules"><li><h2>Keep a master copy, an access copy and the text</h2><p>The master is the best version you have and is never edited: PDF/A or the original for documents, TIFF for scans and photographs, WAV for audio, the original or FFV1 for video. The site serves lighter access copies. The text, extracted or read by OCR, is kept as plain text.</p></li><li><h2>Check every file</h2><p>Give every master a checksum (SHA-256) when it arrives, and check them all on a schedule, say monthly. A changed checksum means a damaged file: restore it from another copy.</p></li><li><h2>Three copies, two kinds of storage, one far away</h2><p>For example: a cloud bucket such as Cloudflare R2, a second copy with another provider, and a third with a partner institution or the Internet Archive.</p></li><li><h2>Package what you keep</h2><p>Store each item as a folder of its files and a small description, packed with BagIt, so any archive can take it in and check it.</p></li><li><h2>Keep the catalogue in open files</h2><p>The descriptions live in JSON or CSV files under version control (GitHub), never only inside a database. Base the fields on Dublin Core, and record where each item came from, its rights, and when it was scanned, checked or moved.</p></li><li><h2>Identifiers that outlive the website</h2><p>Each item keeps a permanent address or identifier (an ARK or a DOI for important collections), never reused. Keep a map of redirects, and hold the domain in an organisation account, renewed for ten years.</p></li><li><h2>A light, boring setup</h2><p>A static site generated from the catalogue, hosted on Cloudflare from GitHub: no database, no plugins, nothing to update, almost nothing to attack. It keeps working if nobody touches it for a year.</p></li><li><h2>Formats that will still open</h2><p>Prefer open formats: PDF/A, TIFF, PNG, WAV, FLAC, MKV, UTF-8 text, CSV, JSON. Keep a list of the formats you hold, and when one fades, convert it, keeping the old file too.</p></li><li><h2>Protect what must be protected</h2><p>Restricted files live in separate private storage, with masked public copies. Encrypt sensitive masters, record who opens them, and write down the date each restriction ends.</p></li><li><h2>A plan for when you leave</h2><p>One page: who holds the domain, the storage and the passwords, where the copies are, how to rebuild the site, and which institution takes the collection if the organisation closes. Ask the Internet Archive to capture the site regularly.</p></li></ol><div class="why" style="border-radius:14px;padding:22px;margin-top:10px"><h2 style="margin-top:0">Ideal hosting: Cloudflare</h2><ul>
+<li>Requests to plain pages and files are free and unlimited, with up to 20,000 files per site and 25 MiB per file on the free plan.</li>
+<li>Large files can go in Cloudflare R2 storage: 10 GB a month free, with no fees when people download them.</li>
+<li>Served from a worldwide network, with HTTPS and protection against attacks included.</li>
+<li>Connected to GitHub: each change goes online on its own, and earlier versions are kept.</li></ul>
+<p style="font-size:14px;color:var(--muted)">From Cloudflare's pricing pages, checked in December 2026. They can change.</p></div>
+<p>For the basics of organising your collection, read the <a href="/imagine-your-digital-library/ten-rules/">ten rules</a>.</p></div>
+</section>
+<section class="about">
+  <div class="wrap narrow">
+    <h2>Put them to work</h2>
+    <blockquote><p>The app follows these rules when it plans your library, and the twelve templates show them in practice.</p></blockquote>
+    <p class="cta"><a class="btn" href="https://claude.ai/artifact/3XTLqfj3mcWFcC7AJ6giqX">Open the app</a> <a class="btn ghost" href="/imagine-your-digital-library/#templates">See the templates</a></p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>The Power of Documentation is an initiative by Daniel D'Esposito, made with Claude. The documents belong to the institutions that published them. The text of this site is public domain (CC0). <a href="/open-documents-policy/">Reuse and AI: our open documents policy</a>. Site files: <a href="https://github.com/funkyfreedom/thepowerofdocumentation">github.com/funkyfreedom/thepowerofdocumentation</a>.</p>
+    <p>Imagine your digital library: <a href="/imagine-your-digital-library/">the app and the templates</a> · <a href="/imagine-your-digital-library/ten-rules/">Ten rules for a digital library</a> · <a href="/imagine-your-digital-library/technical-guidelines/">Technical guidelines</a> · <a href="/imagine-your-digital-library/tool-setup/">Tool setup</a> · <a href="/open-your-documents/">Open documents checklist</a> · <a href="/#contact">Contact</a></p>
+    <p><strong>Accessibility.</strong> We built this site to work with a keyboard, screen readers, phone screens and 200% zoom, with high-contrast text, and we aim for WCAG 2.2 AA. If anything gets in your way, <a href="/#contact">tell us</a> and we'll fix it.</p>
+  </div>
+</footer>
+<aside class="stickycta" aria-label="Get in touch">
+  <div class="wrap">
+    <p>Planning a digital library? We're here to help you get started.</p>
+    <a class="btn" href="/#contact">Reach out</a>
+  </div>
+</aside>
+<script src="/site.js?v=20261206c" defer></script>
+</body>
+</html>

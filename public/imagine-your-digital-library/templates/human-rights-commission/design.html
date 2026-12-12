@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>The Commission&#x27;s Record: a sample national human rights commission design</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/human-rights-commission/">
+<link rel="icon" href="https://thepowerofdocumentation.org/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+.idl-ribbon{font:15px/1.4 system-ui,sans-serif;background:#1d2433;color:#fff;padding:10px 20px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.idl-ribbon a{color:#ffd76a}
+
+body{margin:0}
+
+.k{width:1440px;background:#F5F7F4;color:#18302B;font-family:'Work Sans',sans-serif;font-size:16px;line-height:1.55}
+.k h1,.k h2,.k h3{font-family:Literata,serif;font-weight:600;margin:0}
+.k .bar{display:flex;align-items:center;gap:28px;padding:0 64px;height:74px;background:#fff;font-size:15px}
+.k .bar b{margin-right:auto;font-family:Literata,serif;font-size:21px}
+.k .bar .cta{background:#E8B931;color:#18302B;font-weight:600;padding:10px 16px;border-radius:6px}
+.k .hero{position:relative;height:520px}
+.k .hero img{width:100%;height:100%;object-fit:cover;display:block}
+.k .panel{position:absolute;left:64px;bottom:-60px;width:620px;background:#14524A;color:#fff;padding:40px;border-radius:4px}
+.k .panel h1{font-size:46px;line-height:1.08}
+.k .panel p{color:#D3E4DF;margin:14px 0 22px;font-size:17px}
+.k .s{background:#fff;border-radius:6px;display:flex;padding:6px 6px 6px 16px;align-items:center;color:#56706A}
+.k .s span{flex:1}.k .s b{background:#E8B931;color:#18302B;padding:11px 18px;border-radius:4px}
+.k .wrap{padding:0 64px}
+.k .pipe{margin-top:110px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border:1px solid #D7E1DD;border-radius:4px}
+.k .pipe div{padding:24px 26px;border-right:1px solid #D7E1DD}
+.k .pipe div:last-child{border:0}
+.k .pipe b{display:block;font-family:Literata,serif;font-size:38px;line-height:1.1;color:#14524A}
+.k .pipe span{font-size:14.5px;color:#4E6660}
+.k .pipe small{display:block;font-size:13px;color:#7A8F89;margin-top:4px}
+.k h2{font-size:32px}.k .sub{color:#56706A;margin:4px 0 22px}
+.k .two{display:grid;grid-template-columns:1.3fr 1fr;gap:44px;margin-top:64px}
+.k .dec{padding:18px 0;border-top:1px solid #D7E1DD;display:grid;grid-template-columns:1fr 150px;gap:20px}
+.k .dec h3{font-size:20px;line-height:1.3}
+.k .dec p{margin:4px 0 0;font-size:14.5px;color:#4E6660}
+.k .dec .o{font-size:13px;font-weight:600;color:#14524A;text-align:right}
+.k .dec .o i{display:block;font-style:normal;font-weight:400;color:#7A8F89}
+.k .reps{background:#14524A;color:#fff;border-radius:4px;padding:26px}
+.k .reps h3{font-size:24px;margin-bottom:14px}
+.k .yr{display:flex;align-items:flex-end;gap:8px;height:150px;margin:10px 0 8px}
+.k .yr i{flex:1;background:#E8B931;border-radius:2px 2px 0 0}
+.k .yr i.o{background:#5E9C91}
+.k .reps .ax{display:flex;justify-content:space-between;font-size:13px;color:#B9D2CC}
+.k .reps p{font-size:14.5px;color:#D3E4DF;margin:14px 0 0}
+.k .ask{margin-top:20px;background:#fff;border:1px solid #D7E1DD;border-radius:4px;padding:22px}
+.k .ask h3{font-size:21px;margin-bottom:10px}
+.k .q{background:#EEF3F1;border-radius:4px;padding:10px 13px;font-size:14.5px}
+.k .a{font-size:14.5px;padding-top:10px}
+.k .tax{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.k .tax h3{font-size:19px;margin-bottom:8px}
+.k .tax li{list-style:none;display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #DFE7E3;font-size:15px}
+.k .tax ul{margin:0;padding:0}.k .tax em{font-style:normal;color:#7A8F89}
+.k .rec{margin-top:64px;background:#fff;border:1px solid #D7E1DD;border-radius:4px;padding:34px;display:grid;grid-template-columns:1fr 320px;gap:40px}
+.k .rec h3{font-size:28px;margin:4px 0 14px;line-height:1.2}
+.k .rec dl{display:grid;grid-template-columns:150px 1fr;gap:7px 14px;margin:0;font-size:14.5px}
+.k .rec dt{color:#7A8F89}
+.k .steps li{list-style:none;padding:10px 0 10px 18px;border-left:2px solid #14524A;font-size:14.5px;position:relative}
+.k .steps li:before{content:"";position:absolute;left:-6px;top:15px;width:10px;height:10px;border-radius:50%;background:#14524A}
+.k .steps li.n{border-color:#D7E1DD;color:#7A8F89}.k .steps li.n:before{background:#D7E1DD}
+.k .steps ul{margin:0;padding:0}
+.k .foot{margin-top:64px;padding:26px 64px;background:#fff;display:flex;gap:24px;font-size:13.5px;color:#56706A}
+.k .foot span:first-child{margin-right:auto}
+
+
+</style>
+</head>
+<body>
+<div class="idl-ribbon"><span>A sample design from <a href="https://thepowerofdocumentation.org/imagine-your-digital-library/">Imagine your digital library</a>. Names, figures and photos are samples (photos from Unsplash). Free to reuse (CC0).</span><a href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/human-rights-commission/">About this template</a></div>
+
+<div class="k">
+<div class="bar"><b>The Commission's Record</b><span>Decisions</span><span>Inquiries</span><span>Annual reports</span><span>Advisories</span><span class="cta">How to file a complaint</span></div>
+<div class="hero"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/field.jpg" alt="People gathered in an open field"><div class="panel">
+<h1>What the Commission decided, and what happened next</h1>
+<p>Complaint decisions, public inquiries and every annual report to Parliament since 1997, kept by the Commission's documentation officer.</p>
+<div class="s"><span>Decisions on police detention in the northern region</span><b>Search</b></div></div></div>
+<div class="wrap">
+<div class="pipe"><div><b>14,200</b><span>complaints received</span><small>since 1997</small></div><div><b>3,480</b><span>decided by the tribunal</span><small>with a written decision</small></div><div><b>61</b><span>public inquiries</span><small>each with a report</small></div><div><b>58%</b><span>of awards paid</span><small>tracked year by year</small></div></div>
+<div class="two"><div><h2>Latest decisions</h2><p class="sub">Written decisions of the Commission's tribunal, newest first</p>
+<div class="dec"><div><h3>Detention beyond 48 hours without charge at a district police station</h3><p>Northern region, decided 28 November 2026</p></div><div class="o">Complaint upheld<i>Award ordered</i></div></div>
+<div class="dec"><div><h3>Refusal of medical care to a prisoner with diabetes</h3><p>Central region, decided 14 November 2026</p></div><div class="o">Complaint upheld<i>Award ordered</i></div></div>
+<div class="dec"><div><h3>Eviction of market vendors without notice</h3><p>Capital city, decided 30 October 2026</p></div><div class="o">Partly upheld<i>Mediation</i></div></div>
+<div class="dec"><div><h3>Dismissal of a teacher after union activity</h3><p>Western region, decided 9 October 2026</p></div><div class="o">Dismissed<i>Outside mandate</i></div></div></div>
+<div><div class="reps"><h3>Annual reports to Parliament</h3><div class="yr"><i style="height:40%"></i><i style="height:46%"></i><i style="height:52%"></i><i style="height:49%"></i><i style="height:61%"></i><i style="height:58%"></i><i style="height:70%"></i><i style="height:66%"></i><i style="height:79%"></i><i style="height:74%"></i><i class="o" style="height:88%"></i><i class="o" style="height:94%"></i></div><div class="ax"><span>2015</span><span>Complaints received each year</span><span>2026</span></div><p>Every report since 1997 is open in full, with its tables as data. The 2026 report was tabled on 3 October.</p></div>
+<div class="ask"><h3>Ask the Commission's library</h3><div class="q">How many torture complaints were upheld in 2025?</div><div class="a">The 2025 annual report records 212 torture complaints received and 47 upheld by the tribunal. The figures come from table 4.2, page 38.</div></div></div></div>
+<div class="tax"><div><h3>Right concerned</h3><ul><li>Liberty and detention<em>3,910</em></li><li>Torture and ill-treatment<em>2,240</em></li><li>Property and land<em>1,870</em></li><li>Labour<em>1,120</em></li><li>Children<em>840</em></li></ul></div>
+<div><h3>Respondent</h3><ul><li>Police<em>5,420</em></li><li>Prisons<em>1,310</em></li><li>Local government<em>1,180</em></li><li>Army<em>620</em></li><li>Private employers<em>940</em></li></ul></div>
+<div><h3>Region</h3><ul><li>Central<em>4,810</em></li><li>Northern<em>3,220</em></li><li>Western<em>2,690</em></li><li>Eastern<em>2,440</em></li><li>Capital city<em>1,040</em></li></ul></div>
+<div><h3>Kind of document</h3><ul><li>Tribunal decision<em>3,480</em></li><li>Inquiry report<em>61</em></li><li>Annual report<em>29</em></li><li>Advisory to Parliament<em>112</em></li><li>Statement<em>940</em></li></ul></div></div>
+<div class="rec"><div><span style="font-size:13px;color:#7A8F89">How one decision looks in the library</span><h3>Detention beyond 48 hours without charge at a district police station</h3>
+<dl><dt>Complaint number</dt><dd>C/N/0412/2024</dd><dt>Decided</dt><dd>28 November 2026, by one commissioner</dd><dt>Respondent</dt><dd>The Attorney General, for the police</dd><dt>Rights</dt><dd>Liberty, fair trial (Articles 23 and 28 of the Constitution)</dd><dt>Outcome</dt><dd>Upheld; compensation awarded</dd><dt>Award paid</dt><dd>Not yet, followed up in the next annual report</dd></dl></div>
+<div><h3 style="font-size:20px;margin:0 0 10px">What happened next</h3><div class="steps"><ul><li>Complaint received, March 2024</li><li>Investigation and hearing, 2025</li><li>Decision delivered, November 2026</li><li class="n">Award paid: still open</li></ul></div><p style="font-size:14px;color:#4E6660;margin:14px 0 0">Decision text on the page, signed PDF attached.</p></div></div>
+</div>
+<div class="foot"><span>The Commission's Record, a template for national human rights institutions. Photo and names are samples.</span><span>Open documents policy</span><span>Accessibility</span><span>Write to the documentation officer</span></div>
+</div>
+
+</body>
+</html>

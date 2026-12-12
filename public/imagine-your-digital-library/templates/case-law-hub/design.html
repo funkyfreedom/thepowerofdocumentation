@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Rights in Practice: a sample thematic case law hub design</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/case-law-hub/">
+<link rel="icon" href="https://thepowerofdocumentation.org/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+.idl-ribbon{font:15px/1.4 system-ui,sans-serif;background:#1d2433;color:#fff;padding:10px 20px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.idl-ribbon a{color:#ffd76a}
+
+body{margin:0}
+
+.e{width:1440px;background:#F3F7F7;color:#0F2A2E;font-family:Inter,sans-serif;font-size:16px;line-height:1.55}
+.e h1,.e h2,.e h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;margin:0;letter-spacing:-.01em}
+.e .bar{display:flex;align-items:center;gap:28px;padding:0 64px;height:72px;font-size:15px}
+.e .bar b{margin-right:auto;font-family:'Bricolage Grotesque',sans-serif;font-size:22px}
+.e .lang{display:flex;gap:4px}.e .lang span{border:1px solid #9FB9BB;border-radius:999px;padding:3px 10px;font-size:13px}
+.e .lang span.on{background:#0F2A2E;color:#fff;border-color:#0F2A2E}
+.e .hero{margin:0 64px;display:grid;grid-template-columns:1fr 460px;gap:0;background:#0E6E6E;color:#fff;border-radius:18px;overflow:hidden}
+.e .hero .x{padding:56px}
+.e .hero h1{font-size:54px;line-height:1.02}
+.e .hero p{color:#CBE6E4;margin:16px 0 24px;font-size:17.5px}
+.e .hero img{width:460px;height:100%;object-fit:cover;display:block}
+.e .rights{display:flex;flex-wrap:wrap;gap:8px}
+.e .rights span{background:rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;font-size:14.5px}
+.e .rights span b{font-weight:600;margin-left:6px;color:#FFC9B8}
+.e .wrap{padding:0 64px}
+.e .s{margin-top:-28px;position:relative;background:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(15,42,46,.08);display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr auto;gap:0;margin-left:56px;margin-right:56px}
+.e .s div{padding:14px 18px;border-right:1px solid #E1EAEA;font-size:15px;color:#4A6266}
+.e .s div b{display:block;font-size:12px;color:#0F2A2E}
+.e .s .go{background:#FF6B4A;color:#0F2A2E;font-weight:600;display:flex;align-items:center;border:0;border-radius:0 14px 14px 0}
+.e h2{font-size:32px}.e .sub{color:#4A6266;margin:4px 0 22px}
+.e .two{display:grid;grid-template-columns:1.3fr 1fr;gap:44px;margin-top:64px}
+.e .case{background:#fff;border-radius:14px;padding:20px 22px;margin-bottom:14px}
+.e .case .m{font-size:13px;color:#4A6266;display:flex;gap:14px}
+.e .case h3{font-size:21px;line-height:1.25;margin:6px 0}
+.e .case p{margin:0;font-size:14.5px;color:#304a4e}
+.e .case .w{display:inline-block;font-size:12.5px;font-weight:600;background:#DDF1EC;color:#0E6E6E;border-radius:999px;padding:3px 10px;margin-top:10px}
+.e .map{background:#fff;border-radius:14px;padding:22px}
+.e .map h3{font-size:22px;margin-bottom:12px}
+.e .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.e .tiles span{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.e .ask{margin-top:16px;background:#0F2A2E;color:#fff;border-radius:14px;padding:22px}
+.e .ask h3{font-size:21px;margin-bottom:10px}
+.e .q{background:#244247;border-radius:10px;padding:10px 13px;font-size:14.5px}
+.e .a{font-size:14.5px;padding-top:10px;color:#D6E8E7}
+.e .tax{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.e .tax h3{font-size:19px;margin-bottom:10px}
+.e .tax span{display:inline-block;background:#fff;border-radius:999px;padding:5px 12px;font-size:14px;margin:0 6px 8px 0}
+.e .rec{margin-top:64px;background:#fff;border-radius:18px;padding:34px;display:grid;grid-template-columns:1fr 340px;gap:40px}
+.e .rec h3{font-size:30px;margin:4px 0 12px;line-height:1.1}
+.e .rec dl{display:grid;grid-template-columns:140px 1fr;gap:7px 14px;margin:0 0 14px;font-size:14.5px}
+.e .rec dt{color:#4A6266}
+.e .btn a{display:block;border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:14.5px;text-decoration:none;color:#0F2A2E;background:#EEF4F4}
+.e .btn a.p{background:#0F2A2E;color:#fff}
+.e .foot{margin-top:64px;padding:24px 64px;display:flex;gap:24px;font-size:13.5px;color:#4A6266}
+.e .foot span:first-child{margin-right:auto}
+
+
+</style>
+</head>
+<body>
+<div class="idl-ribbon"><span>A sample design from <a href="https://thepowerofdocumentation.org/imagine-your-digital-library/">Imagine your digital library</a>. Names, figures and photos are samples (photos from Unsplash). Free to reuse (CC0).</span><a href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/case-law-hub/">About this template</a></div>
+
+<div class="e">
+<div class="bar"><b>Rights in Practice</b><span>Cases</span><span>Toolkits</span><span>Countries</span><span>Suggest a case</span><div class="lang"><span class="on">EN</span><span>ES</span><span>FR</span><span>AR</span></div></div>
+<div class="hero"><div class="x"><h1>How courts protect water, housing, food and health</h1><p>Short summaries of the decisions that changed things, written and checked by lawyers in our network, in four languages.</p>
+<div class="rights"><span>Housing<b>312</b></span><span>Health<b>241</b></span><span>Education<b>168</b></span><span>Water<b>120</b></span><span>Food<b>94</b></span><span>Work<b>88</b></span></div></div><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/tap.jpg" alt="A water tap"></div>
+<div class="s"><div><b>Words</b>stopped an eviction</div><div><b>Right</b>Housing</div><div><b>Court or body</b>Any</div><div><b>Region</b>Africa</div><div class="go">Find cases</div></div>
+<div class="wrap">
+<div class="two"><div><h2>New summaries</h2><p class="sub">Each summary tells the story in a few lines; the judgment is attached</p>
+<div class="case"><div class="m"><span>High court</span><span>South Africa</span><span>3 November 2026</span></div><h3>Water for an informal settlement within 90 days</h3><p>Residents without a tap went to court. The city must supply water and report back to the court.</p><span class="w">Right upheld</span></div>
+<div class="case"><div class="m"><span>UN treaty body</span><span>Spain</span><span>October 2026</span></div><h3>Eviction of a family with children without alternative housing</h3><p>The committee found a violation and asked for a housing plan.</p><span class="w">Violation found</span></div>
+<div class="case"><div class="m"><span>Supreme court</span><span>India</span><span>September 2026</span></div><h3>School meals during school closures</h3><p>The state must keep providing meals or their value to children at home.</p><span class="w">Right upheld</span></div></div>
+<div><div class="map"><h3>Where the cases come from</h3><div class="tiles">
+<span style="background:#0E6E6E;color:#fff">ZA</span><span style="background:#0E6E6E;color:#fff">IN</span><span style="background:#4EA3A0;color:#fff">CO</span><span style="background:#4EA3A0;color:#fff">KE</span><span style="background:#4EA3A0;color:#fff">AR</span><span style="background:#9FCFCB">BR</span><span style="background:#9FCFCB">ES</span><span style="background:#9FCFCB">NG</span><span style="background:#9FCFCB">PH</span><span style="background:#CFE6E3">UG</span><span style="background:#CFE6E3">MX</span><span style="background:#CFE6E3">FR</span><span style="background:#CFE6E3">GH</span><span style="background:#E4F0EE">PE</span><span style="background:#E4F0EE">CA</span><span style="background:#E4F0EE">NP</span><span style="background:#E4F0EE">MW</span><span style="background:#E4F0EE">CL</span></div><p style="font-size:13.5px;color:#4A6266;margin:10px 0 0">Darker means more cases. 64 countries in all.</p></div>
+<div class="ask"><h3>Ask the case law</h3><div class="q">Has a court ever ordered a government to provide water to a settlement?</div><div class="a">Yes, in at least 9 summaries since 2010, in South Africa, Kenya, India and Colombia. The latest is the November 2026 high court decision.</div></div></div></div>
+<div class="tax"><div><h3>Right</h3><span>Housing</span><span>Health</span><span>Water and sanitation</span><span>Food</span><span>Education</span><span>Work</span></div>
+<div><h3>Court or body</h3><span>National court</span><span>Regional court</span><span>UN treaty body</span><span>Commission</span></div>
+<div><h3>Group affected</h3><span>Informal settlers</span><span>Indigenous peoples</span><span>Women</span><span>Children</span><span>Migrants</span></div>
+<div><h3>Outcome</h3><span>Right upheld</span><span>Partly upheld</span><span>Not upheld</span><span>Settled</span></div></div>
+<div class="rec"><div><span style="font-size:13px;color:#4A6266">How one case looks in the library</span><h3>Water for an informal settlement within 90 days</h3>
+<dl><dt>Court</dt><dd>A high court</dd><dt>Date</dt><dd>3 November 2026</dd><dt>Country</dt><dd>South Africa</dd><dt>Rights</dt><dd>Water, dignity, children</dd><dt>Outcome</dt><dd>Right upheld; supply within 90 days, report to the court</dd><dt>Summary by</dt><dd>A member group, checked by our team</dd></dl></div>
+<div class="btn"><a class="p" href="#">Read the summary</a><a href="#">Judgment, PDF 38 pages</a><a href="#">Summary in Spanish, French, Arabic</a><a href="#">Related cases, 9</a></div></div>
+</div>
+<div class="foot"><span>Rights in Practice, a template for thematic case law hubs. Cases and photo are samples.</span><span>Open documents policy</span><span>Accessibility</span><span>Suggest a case</span></div>
+</div>
+
+</body>
+</html>

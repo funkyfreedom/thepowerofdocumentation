@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Voices Kept: a sample multimedia and oral history library design</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/multimedia/">
+<link rel="icon" href="https://thepowerofdocumentation.org/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+.idl-ribbon{font:15px/1.4 system-ui,sans-serif;background:#1d2433;color:#fff;padding:10px 20px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.idl-ribbon a{color:#ffd76a}
+
+body{margin:0}
+
+.m{width:1440px;background:#1A1613;color:#F1EBE1;font-family:Inter,sans-serif;font-size:16px;line-height:1.55}
+.m h1,.m h2,.m h3{font-family:'Source Serif 4',serif;font-weight:500;margin:0}
+.m .bar{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:28px;padding:0 64px;height:76px;font-size:15px;z-index:2}
+.m .bar b{margin-right:auto;font-family:'Source Serif 4',serif;font-weight:500;font-size:23px}
+.m .hero{position:relative;height:760px;overflow:hidden}
+.m .hero img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.m .hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,22,19,.92) 0%,rgba(26,22,19,.55) 45%,rgba(26,22,19,.05) 75%),linear-gradient(0deg,#1A1613 0%,rgba(26,22,19,0) 30%)}
+.m .hero .t{position:absolute;left:64px;bottom:80px;max-width:620px}
+.m .quote{font-family:'Source Serif 4',serif;font-size:50px;line-height:1.1}
+.m .who{margin:18px 0 28px;color:#D2C6B6;font-size:15.5px}
+.m .play{display:inline-flex;align-items:center;gap:14px;background:#E0A040;color:#1A1613;font-weight:600;border-radius:999px;padding:8px 22px 8px 8px}
+.m .play i{width:40px;height:40px;border-radius:50%;background:#1A1613;display:flex;align-items:center;justify-content:center}
+.m .play i:after{content:"";border-left:13px solid #E0A040;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.m .wrap{padding:0 64px}
+.m .lead{display:grid;grid-template-columns:1fr 640px;gap:56px;align-items:end;margin-top:8px}
+.m .lead h1{font-size:44px;line-height:1.1}
+.m .lead p{color:#BDB2A3;margin:14px 0 0;font-size:17px}
+.m .s{background:#2A241F;border:1px solid #4A4038;border-radius:12px;padding:8px 8px 8px 20px;display:flex;align-items:center}
+.m .s span{flex:1;color:#BDB2A3}
+.m .s b{background:#F1EBE1;color:#1A1613;font-weight:600;padding:12px 20px;border-radius:8px}
+.m .s+small{display:block;color:#9A8F80;font-size:13.5px;margin-top:10px}
+.m .nums{display:flex;gap:56px;margin-top:56px;padding:26px 0;border-top:1px solid #3A322B;border-bottom:1px solid #3A322B}
+.m .nums b{font-family:'Source Serif 4',serif;font-size:36px;font-weight:500;display:block;line-height:1.1;color:#E0A040}
+.m .nums span{color:#BDB2A3;font-size:14.5px}
+.m h2{font-size:34px}
+.m .sub{color:#9A8F80;margin:4px 0 26px}
+.m .stories{margin-top:72px}
+.m .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.m .card img{width:100%;height:270px;object-fit:cover;display:block;border-radius:6px}
+.m .card .ph{position:relative}
+.m .card .dur{position:absolute;right:10px;bottom:10px;background:rgba(26,22,19,.85);font-size:13px;padding:3px 9px;border-radius:4px}
+.m .card h3{font-size:23px;margin:14px 0 4px}
+.m .card p{margin:0;color:#BDB2A3;font-size:15px}
+.m .card small{display:block;color:#E0A040;font-size:13.5px;margin-top:8px}
+.m .row{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:72px}
+.m .moment{background:#2A241F;border-radius:10px;padding:26px}
+.m .moment h3{font-size:24px;margin-bottom:12px}
+.m .q{background:#3A322B;border-radius:8px;padding:11px 14px;font-size:15px}
+.m .hit{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid #3A322B;font-size:15px}
+.m .hit b{color:#E0A040;font-weight:600}
+.m .hit em{font-style:normal;color:#BDB2A3;display:block;font-size:13.5px}
+.m .day h3{font-size:24px;margin-bottom:6px}
+.m .day li{list-style:none;padding:14px 0;border-bottom:1px solid #3A322B}
+.m .day ul{margin:0;padding:0}
+.m .day li b{display:block;font-family:'Source Serif 4',serif;font-weight:500;font-size:19px}
+.m .day li span{color:#9A8F80;font-size:14px}
+.m .ways{margin-top:72px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.m .ways h3{font-size:21px;margin-bottom:10px}
+.m .ways span{display:inline-block;border:1px solid #4A4038;border-radius:999px;padding:5px 12px;font-size:14px;margin:0 6px 8px 0;color:#E5DDD1}
+.m .rec{margin-top:72px;display:grid;grid-template-columns:560px 1fr;gap:44px;background:#2A241F;border-radius:10px;padding:32px}
+.m .rec .vid{position:relative}
+.m .rec .vid img{width:560px;height:315px;object-fit:cover;border-radius:6px;display:block}
+.m .rec .bars{display:flex;gap:4px;margin-top:12px}
+.m .rec .bars i{flex:1;height:6px;border-radius:3px;background:#4A4038}
+.m .rec .bars i.on{background:#E0A040}
+.m .rec h3{font-size:30px;margin-bottom:12px}
+.m .rec dl{display:grid;grid-template-columns:120px 1fr;gap:7px 14px;margin:0 0 14px;font-size:14.5px}
+.m .rec dt{color:#9A8F80}
+.m .tr{font-size:14.5px;color:#D2C6B6;border-left:2px solid #E0A040;padding-left:14px}
+.m .tr b{color:#E0A040;font-weight:600;margin-right:8px}
+.m .keep{margin-top:72px;display:grid;grid-template-columns:120px 1fr 1fr;gap:36px;align-items:center;padding:36px 64px;background:#231E1A}
+.m .keep img{width:120px;height:120px;border-radius:50%;object-fit:cover}
+.m .keep h3{font-size:23px;margin-bottom:6px}
+.m .keep p{margin:0;color:#BDB2A3;font-size:15px}
+.m .foot{padding:22px 64px;display:flex;gap:24px;font-size:13.5px;color:#9A8F80}
+.m .foot span:first-child{margin-right:auto}
+
+
+</style>
+</head>
+<body>
+<div class="idl-ribbon"><span>A sample design from <a href="https://thepowerofdocumentation.org/imagine-your-digital-library/">Imagine your digital library</a>. Names, figures and photos are samples (photos from Unsplash). Free to reuse (CC0).</span><a href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/multimedia/">About this template</a></div>
+
+<div class="m" style="position:relative">
+<div class="bar"><b>Voices Kept</b><span>Testimonies</span><span>Films</span><span>Photographs</span><span>Places</span><span>About the archive</span></div>
+<div class="hero"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/elder.jpg" alt="An elder looking at the camera"><div class="shade"></div><div class="t">
+<div class="quote">"We hid them under the roof for three months. Nobody in the village knew."</div>
+<div class="who">A sample quote from a testimony, 42 minutes, with subtitles. The photo is a stock photo and does not show the speaker.</div>
+<span class="play"><i></i>Watch his testimony</span></div></div>
+<div class="wrap">
+<div class="lead"><div><h1>Listen to those who were there</h1><p>Video and audio testimonies, films and photographs gathered over twenty years by a small archive team, each with a transcript you can search.</p></div>
+<div><div class="s"><span>Search every word spoken, in three languages</span><b>Search</b></div><small>Try "rescue", "the roadblock at the bridge" or a place name</small></div></div>
+<div class="nums"><div><b>1,240</b><span>testimonies</span></div><div><b>3,100</b><span>hours recorded</span></div><div><b>8,900</b><span>photographs</span></div><div><b>42</b><span>films</span></div><div><b>3</b><span>languages, all transcribed</span></div></div>
+<div class="stories"><h2>Stories from the archive</h2><p class="sub">Chosen by the archive team: a picture, a title, and a few words under it</p>
+<div class="grid">
+<div class="card"><div class="ph"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/grandmother.jpg" alt=""><span class="dur">38 min</span></div><h3>A grandmother's account</h3><p>She walked for nine days with four children to reach the border.</p><small>Video testimony, subtitled</small></div>
+<div class="card"><div class="ph"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/leader.jpg" alt=""><span class="dur">12 recordings</span></div><h3>The elders speak</h3><p>Village heads remember life, land and neighbours before 1990.</p><small>Audio series</small></div>
+<div class="card"><div class="ph"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/sisters.jpg" alt=""><span class="dur">26 min</span></div><h3>Two sisters, two paths</h3><p>One stayed, one left. They tell their story side by side.</p><small>Short film</small></div>
+<div class="card"><div class="ph"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/street.jpg" alt=""><span class="dur">140 images</span></div><h3>The market, then and now</h3><p>Photographs from a family album, with the street as it is today.</p><small>Photographs with captions</small></div>
+<div class="card"><div class="ph"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/readingroom.jpg" alt=""><span class="dur">18 min</span></div><h3>Building the archive</h3><p>How the team records, transcribes and checks every testimony.</p><small>Film about the archive</small></div>
+<div class="card"><div class="ph"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/boxes.jpg" alt=""><span class="dur">2,300 pages</span></div><h3>Letters kept in a box</h3><p>A family's letters, scanned and transcribed with their permission.</p><small>Documents</small></div>
+</div></div>
+<div class="row"><div class="moment"><h3>Find a moment</h3><div class="q">Where do people talk about the bridge on the river road?</div>
+<div class="hit"><b>14:32</b><div>"The soldiers stopped everyone at the bridge, and we went round through the swamp."<em>Testimony 0412, a farmer, 2011</em></div></div>
+<div class="hit"><b>03:05</b><div>"My father worked at the bridge before the war. He knew every family who crossed."<em>Audio 1187, an elder, 2014</em></div></div>
+<div class="hit" style="border:0"><b>41:50</b><div>"When we came back in July, the bridge was the first thing we saw."<em>Testimony 0899, a teacher, 2019</em></div></div></div>
+<div class="day"><h3>On this day</h3><p class="sub" style="margin-bottom:6px">What the archive holds for 12 December</p><ul>
+<li><b>A teacher speaks about her pupils</b><span>Testimony recorded on 12 December 2009, 51 minutes</span></li>
+<li><b>Return to a village</b><span>Photograph dated 12 December 1995</span></li>
+<li><b>Twenty years on</b><span>Film first shown on 12 December 2014, 22 minutes</span></li></ul></div></div>
+<div class="ways"><div><h3>Who is speaking</h3><span>Survivors</span><span>Rescuers</span><span>Elders</span><span>Witnesses</span><span>Children then, adults now</span></div>
+<div><h3>Kind of record</h3><span>Video testimony</span><span>Audio</span><span>Photograph</span><span>Film</span><span>Letter or document</span></div>
+<div><h3>Where</h3><span>Southern province</span><span>Western province</span><span>The capital</span><span>Camps abroad</span></div>
+<div><h3>When it happened</h3><span>Before 1990</span><span>1990 to 1994</span><span>The return</span><span>Life since</span></div></div>
+<div class="rec"><div class="vid"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/street.jpg" alt=""><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><div style="font-size:13.5px;color:#9A8F80;margin-top:8px">Six chapters. You are in chapter 3: hiding the neighbours.</div></div>
+<div><span style="font-size:13px;color:#9A8F80">How one testimony looks in the library</span><h3>A rescuer remembers</h3>
+<dl><dt>Recorded</dt><dd>14 March 2011, southern province</dd><dt>Length</dt><dd>42 minutes, in 6 chapters</dd><dt>Speaker</dt><dd>A farmer who hid eleven neighbours; named with his consent</dd><dt>Language</dt><dd>The local language, with English and French subtitles</dd><dt>Use</dt><dd>Free to watch; ask the archive before reusing it</dd></dl>
+<div class="tr"><b>14:32</b>The soldiers stopped everyone at the bridge, and we went round through the swamp at night...</div></div></div>
+</div>
+<div class="keep"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/grandmother.jpg" alt=""><div><h3>Who keeps this archive</h3><p>A team of three records, transcribes and checks every testimony with the person who gave it. Nothing goes online without their consent.</p></div><div><h3>Add your story</h3><p>Families can share photographs and letters. We scan them, give them back, and describe them with you.</p></div></div>
+<div class="foot"><span>Voices Kept, a template for multimedia and oral history libraries. Photos are samples from Unsplash.</span><span>Consent and reuse</span><span>Accessibility</span><span>Contact the archive</span></div>
+</div>
+
+</body>
+</html>

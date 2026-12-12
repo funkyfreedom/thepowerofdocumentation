@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>The Reading Room: a sample specialist reading room design</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/reading-room/">
+<link rel="icon" href="https://thepowerofdocumentation.org/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Mulish:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+.idl-ribbon{font:15px/1.4 system-ui,sans-serif;background:#1d2433;color:#fff;padding:10px 20px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.idl-ribbon a{color:#ffd76a}
+
+body{margin:0}
+
+.z{width:1440px;background:#F4F2EC;color:#1E2A22;font-family:Mulish,sans-serif;font-size:16px;line-height:1.55}
+.z h1,.z h2,.z h3{font-family:'Cormorant Garamond',serif;font-weight:600;margin:0}
+.z .bar{display:flex;align-items:center;gap:28px;padding:0 64px;height:72px;background:#22382C;color:#E6E9E2;font-size:15px}
+.z .bar b{margin-right:auto;font-family:'Cormorant Garamond',serif;font-size:25px;color:#fff}
+.z .bar .open{color:#C9A55A}
+.z .hero{position:relative;height:520px}
+.z .hero img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.62)}
+.z .hero .x{position:absolute;left:0;right:0;top:80px;text-align:center;color:#fff}
+.z .hero h1{font-size:66px;line-height:1.02}
+.z .hero p{font-size:18.5px;color:#E7E4DA;margin:14px auto 30px;max-width:720px}
+.z .cat{margin:0 auto;width:900px;background:#fff;color:#1E2A22;border-radius:4px;padding:16px;text-align:left}
+.z .cat .tabs{display:flex;gap:18px;font-size:14px;margin-bottom:10px;color:#5C6B61}
+.z .cat .tabs b{color:#22382C;border-bottom:2px solid #C9A55A}
+.z .cat .row{display:flex;gap:10px}
+.z .cat .row span{flex:1;border:1px solid #CFD5CC;border-radius:3px;padding:12px 14px;color:#5C6B61}
+.z .cat .row b{background:#22382C;color:#fff;padding:12px 22px;border-radius:3px}
+.z .wrap{padding:0 64px}
+.z h2{font-size:38px}.z .sub{color:#5C6B61;margin:2px 0 22px}
+.z .acq{margin-top:64px}
+.z .books{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.z .bk div{aspect-ratio:2/3;border-radius:2px 6px 6px 2px;padding:16px 14px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 6px 0 0 rgba(0,0,0,.15)}
+.z .bk div b{font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.1;font-weight:600}
+.z .bk div span{font-size:12px;opacity:.85}
+.z .bk p{margin:10px 0 0;font-size:14px}
+.z .bk small{color:#5C6B61;font-size:13px}
+.z .two{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;margin-top:64px}
+.z .shelf{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border:1px solid #DAD6CC}
+.z .shelf div{padding:14px 18px;border-bottom:1px solid #ECE9E1;border-right:1px solid #ECE9E1;display:flex;justify-content:space-between;font-size:15px}
+.z .shelf em{font-style:normal;color:#8A8F86;font-size:13.5px}
+.z .shelf code{font-family:Mulish;font-weight:600;color:#22382C;margin-right:10px}
+.z .visit{background:#22382C;color:#E6E9E2;padding:26px;border-radius:4px}
+.z .visit h3{font-size:28px;color:#fff;margin-bottom:10px}
+.z .visit li{list-style:none;display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #35503F;font-size:15px}
+.z .visit ul{margin:0 0 14px;padding:0}
+.z .lib{display:flex;gap:14px;align-items:center;margin-top:16px}
+.z .lib img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.z .lib p{margin:0;font-size:14.5px;color:#CFD7CF}
+.z .ask{margin-top:16px;background:#fff;border:1px solid #DAD6CC;padding:22px;border-radius:4px}
+.z .ask h3{font-size:26px;margin-bottom:10px}
+.z .q{background:#F4F2EC;padding:10px 13px;font-size:14.5px}
+.z .a{font-size:14.5px;padding-top:10px}
+.z .rec{margin-top:64px;display:grid;grid-template-columns:200px 1fr 320px;gap:40px;background:#fff;border:1px solid #DAD6CC;padding:32px}
+.z .cover{aspect-ratio:2/3;background:#6B3A2A;color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:space-between;font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.1}
+.z .rec h3{font-size:34px;line-height:1.05;margin:4px 0 12px}
+.z .rec dl{display:grid;grid-template-columns:130px 1fr;gap:7px 14px;margin:0;font-size:14.5px}
+.z .rec dt{color:#8A8F86}
+.z .hold{font-size:14.5px}
+.z .hold div{padding:10px 0;border-bottom:1px solid #ECE9E1}
+.z .hold b{color:#2E7D4F}
+.z .foot{margin-top:64px;padding:24px 64px;background:#22382C;color:#AEB9AF;display:flex;gap:24px;font-size:13.5px}
+.z .foot span:first-child{margin-right:auto}
+
+
+</style>
+</head>
+<body>
+<div class="idl-ribbon"><span>A sample design from <a href="https://thepowerofdocumentation.org/imagine-your-digital-library/">Imagine your digital library</a>. Names, figures and photos are samples (photos from Unsplash). Free to reuse (CC0).</span><a href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/reading-room/">About this template</a></div>
+
+<div class="z">
+<div class="bar"><b>The Reading Room</b><span>Catalogue</span><span>New books</span><span>Journals</span><span>Visit us</span><span class="open">Open today, 9:00 to 17:00</span></div>
+<div class="hero"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/readingroom.jpg" alt="Readers in a library"><div class="x"><h1>A human rights library, open to all</h1><p>Twelve thousand books, reports and journals on human rights law, chosen and catalogued by our librarian. Read here, borrow, or read online where we can.</p>
+<div class="cat"><div class="tabs"><b>Everything</b><span>Title</span><span>Author</span><span>Subject</span><span>Call number</span></div><div class="row"><span>Refugee law in Africa</span><b>Search the catalogue</b></div></div></div></div>
+<div class="wrap">
+<div class="acq"><h2>New on the shelves</h2><p class="sub">Books and reports added in November</p>
+<div class="books"><div class="bk"><div style="background:#22382C"><b>The African Charter at forty</b><span>Commentary, 2026</span></div><p>The African Charter at forty</p><small>Book, 412 pages</small></div>
+<div class="bk"><div style="background:#6B3A2A"><b>Business and human rights in practice</b><span>Handbook</span></div><p>Business and human rights in practice</p><small>Book, 2026</small></div>
+<div class="bk"><div style="background:#2F4A6B"><b>Refugee status determination</b><span>Manual</span></div><p>Refugee status determination</p><small>Manual, 2025</small></div>
+<div class="bk"><div style="background:#9A7A2E"><b>Journal of human rights practice</b><span>Vol. 18, issue 3</span></div><p>Journal of human rights practice</p><small>Journal issue</small></div>
+<div class="bk"><div style="background:#4D5A3A"><b>Climate litigation</b><span>Report</span></div><p>Climate litigation: a global review</p><small>Report, 2026</small></div>
+<div class="bk"><div style="background:#5A2E48"><b>Women, peace and security</b><span>Collected essays</span></div><p>Women, peace and security</p><small>Book, 2025</small></div></div></div>
+<div class="two"><div><h2>Browse the shelves</h2><p class="sub">The library's own classification, as on the shelves</p>
+<div class="shelf"><div><span><code>HR 1</code>Human rights in general</span><em>1,840</em></div><div><span><code>HR 2</code>African system</span><em>1,210</em></div><div><span><code>HR 3</code>United Nations system</span><em>1,560</em></div><div><span><code>HR 4</code>Refugees and migration</span><em>980</em></div><div><span><code>HR 5</code>Women's rights</span><em>1,120</em></div><div><span><code>HR 6</code>Children</span><em>760</em></div><div><span><code>HR 7</code>Humanitarian law</span><em>890</em></div><div><span><code>HR 8</code>Business and rights</span><em>540</em></div></div></div>
+<div><div class="visit"><h3>Visit the reading room</h3><ul><li>Monday to Friday<span>9:00 to 17:00</span></li><li>Saturday<span>10:00 to 13:00</span></li><li>Borrowing<span>Students and members</span></li></ul><div class="lib"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/sisters.jpg" alt=""><p>Our librarian answers questions by email within two days, and builds reading lists on request.</p></div></div>
+<div class="ask"><h3>Ask the librarian</h3><div class="q">I am writing on statelessness in West Africa. Where do I start?</div><div class="a">Start with three books on shelf HR 4 and the 2024 regional study. I have made a reading list of 14 titles; 6 can be read online.</div></div></div></div>
+<div class="rec"><div class="cover"><span style="font-size:13px;font-family:Mulish">Book, 2026</span><b>The African Charter at forty</b><span style="font-size:13px;font-family:Mulish">HR 2.1</span></div>
+<div><span style="font-size:13px;color:#8A8F86">How one book looks in the catalogue</span><h3>The African Charter at forty: a commentary</h3>
+<dl><dt>Editors</dt><dd>Two professors of law, named</dd><dt>Published</dt><dd>2026, a university press</dd><dt>Pages</dt><dd>412</dd><dt>Subjects</dt><dd>African Charter; regional human rights systems</dd><dt>Call number</dt><dd>HR 2.1 AFR 2026</dd><dt>ISBN</dt><dd>[ISBN]</dd></dl></div>
+<div class="hold"><div><b>On the shelf</b>, reading room, HR 2.1</div><div>1 copy for loan, 1 for reference</div><div>Table of contents and introduction online</div><div>Ask to reserve it</div></div></div>
+</div>
+<div class="foot"><span>The Reading Room, a template for specialist libraries. Titles and photos are samples.</span><span>Library rules</span><span>Accessibility</span><span>Write to the librarian</span></div>
+</div>
+
+</body>
+</html>

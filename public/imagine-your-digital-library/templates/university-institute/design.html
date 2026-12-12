@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>The Centre&#x27;s Shelf: a sample university centre or institute design</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/university-institute/">
+<link rel="icon" href="https://thepowerofdocumentation.org/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+.idl-ribbon{font:15px/1.4 system-ui,sans-serif;background:#1d2433;color:#fff;padding:10px 20px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.idl-ribbon a{color:#ffd76a}
+
+body{margin:0}
+
+.u{width:1440px;background:#FBFAF7;color:#1E2A2B;font-family:'Public Sans',sans-serif;font-size:16px;line-height:1.55}
+.u h1,.u h2,.u h3{font-family:Newsreader,serif;font-weight:500;margin:0}
+.u .bar{display:flex;align-items:center;gap:28px;padding:0 64px;height:72px;font-size:15px;border-bottom:1px solid #E3E0D8}
+.u .bar .b{margin-right:auto;font-family:Newsreader,serif;font-size:22px}
+.u .bar .b small{font-family:'Public Sans',sans-serif;font-size:13px;color:#667172;margin-left:10px}
+.u .hero{display:grid;grid-template-columns:600px 1fr;min-height:560px}
+.u .hero img{width:600px;height:560px;object-fit:cover;display:block}
+.u .hero .t{padding:72px 72px 40px;display:flex;flex-direction:column;justify-content:center}
+.u .hero h1{font-size:62px;line-height:1.02;letter-spacing:-.01em}
+.u .hero p{font-size:18.5px;color:#4B5759;max-width:560px;margin:20px 0 28px}
+.u .s{display:flex;border:1.5px solid #1E2A2B;border-radius:999px;padding:6px 6px 6px 22px;align-items:center;max-width:600px;background:#fff}
+.u .s span{flex:1;color:#667172}
+.u .s b{background:#0F4C5C;color:#fff;font-weight:600;border-radius:999px;padding:11px 22px}
+.u .kinds{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.u .kinds span{font-size:14px;border:1px solid #CFCBC1;border-radius:999px;padding:5px 13px;background:#fff}
+.u .kinds span em{font-style:normal;color:#667172;margin-left:5px}
+.u .wrap{padding:0 64px}
+.u h2{font-size:36px;letter-spacing:-.01em}
+.u .sub{color:#667172;margin:4px 0 24px}
+.u .shelf{margin-top:72px}
+.u .spines{display:flex;gap:10px;align-items:flex-end;height:250px;padding:0 0 0;border-bottom:10px solid #6E4B32}
+.u .sp{width:62px;border-radius:3px 3px 0 0;color:#fff;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:12px 0 10px;font-size:12px}
+.u .sp i{font-style:normal;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Newsreader,serif;font-size:15px}
+.u .sp b{font-size:13px}
+.u .shelf .cap{display:flex;justify-content:space-between;font-size:14px;color:#667172;margin-top:10px}
+.u .grid3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:36px;margin-top:72px;align-items:start}
+.u .item{padding:16px 0;border-top:1px solid #E3E0D8}
+.u .item small{color:#0F4C5C;font-weight:600;font-size:13px}
+.u .item h3{font-size:21px;line-height:1.25;margin:4px 0}
+.u .item p{margin:0;font-size:14.5px;color:#4B5759}
+.u .pick{background:#0F4C5C;color:#EEF3F2;border-radius:6px;padding:26px}
+.u .pick .who{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.u .pick img{width:62px;height:62px;border-radius:50%;object-fit:cover}
+.u .pick h3{font-size:24px;color:#fff}
+.u .pick li{margin:12px 0;font-size:15px}
+.u .pick li b{color:#fff;font-weight:600;display:block;font-family:Newsreader,serif;font-size:19px}
+.u .ask{border:1.5px solid #1E2A2B;border-radius:6px;padding:24px;background:#fff}
+.u .ask h3{font-size:24px;margin-bottom:12px}
+.u .q{font-size:15px;background:#F1EEE6;border-radius:6px;padding:11px 14px}
+.u .a{font-size:15px;padding:12px 2px 0}
+.u .a b{font-weight:600}
+.u .tax{margin-top:72px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.u .tax h3{font-size:22px;margin-bottom:8px}
+.u .tax li{list-style:none;padding:6px 0;font-size:15px;border-bottom:1px solid #E9E6DE;display:flex;justify-content:space-between}
+.u .tax ul{margin:0;padding:0}
+.u .tax em{font-style:normal;color:#667172}
+.u .rec{margin-top:72px;display:grid;grid-template-columns:230px 1fr 300px;gap:40px;padding:36px;background:#fff;border:1px solid #E3E0D8;border-radius:6px}
+.u .cover{background:#B5543C;color:#fff;border-radius:3px;padding:22px 18px;height:290px;display:flex;flex-direction:column;justify-content:space-between;font-family:Newsreader,serif}
+.u .cover b{font-size:22px;line-height:1.15;font-weight:500}
+.u .rec h3{font-size:30px;line-height:1.15;margin-bottom:12px}
+.u .rec dl{display:grid;grid-template-columns:130px 1fr;gap:7px 14px;margin:0 0 14px;font-size:14.5px}
+.u .rec dt{color:#667172}
+.u .btns a{display:block;text-decoration:none;color:#1E2A2B;border:1px solid #CFCBC1;border-radius:6px;padding:12px 14px;margin-bottom:10px;font-size:14.5px}
+.u .btns a.p{background:#1E2A2B;color:#fff;border-color:#1E2A2B}
+.u .foot{margin-top:72px;padding:28px 64px;border-top:1px solid #E3E0D8;display:flex;gap:24px;font-size:13.5px;color:#667172}
+.u .foot span:first-child{margin-right:auto}
+
+
+</style>
+</head>
+<body>
+<div class="idl-ribbon"><span>A sample design from <a href="https://thepowerofdocumentation.org/imagine-your-digital-library/">Imagine your digital library</a>. Names, figures and photos are samples (photos from Unsplash). Free to reuse (CC0).</span><a href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/university-institute/">About this template</a></div>
+
+<div class="u">
+<div class="bar"><span class="b">The Centre's Shelf<small>Library of a centre for human rights, in a university law faculty</small></span><span>Theses</span><span>The journal</span><span>Working papers</span><span>Moot court</span><span>About</span></div>
+<div class="hero"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/reader.jpg" alt="A student reading in the library"><div class="t">
+<h1>Thirty years of research on rights in Africa</h1>
+<p>The theses, journal issues, working papers and moot court records of one university centre, gathered and described by its librarian. Free to read.</p>
+<div class="s"><span>Theses on the right to education since 2010</span><b>Search</b></div>
+<div class="kinds"><span>Theses<em>860</em></span><span>Journal articles<em>1,140</em></span><span>Working papers<em>310</em></span><span>Moot court records<em>31 years</em></span><span>Books<em>96</em></span></div>
+</div></div>
+<div class="wrap">
+<div class="shelf"><h2>The journal, issue by issue</h2><p class="sub">Every issue since the first in 2001, each one open in full</p>
+<div class="spines">
+<div class="sp" style="height:200px;background:#0F4C5C"><i>Volume 1</i><b>2001</b></div><div class="sp" style="height:212px;background:#B5543C"><i>Volume 4</i><b>2004</b></div><div class="sp" style="height:190px;background:#3E6B48"><i>Volume 7</i><b>2007</b></div><div class="sp" style="height:226px;background:#2B3A55"><i>Volume 10</i><b>2010</b></div><div class="sp" style="height:204px;background:#C28E2B"><i>Volume 12</i><b>2012</b></div><div class="sp" style="height:232px;background:#0F4C5C"><i>Volume 14</i><b>2014</b></div><div class="sp" style="height:214px;background:#7A3B4E"><i>Volume 16</i><b>2016</b></div><div class="sp" style="height:240px;background:#3E6B48"><i>Volume 18</i><b>2018</b></div><div class="sp" style="height:220px;background:#B5543C"><i>Volume 20</i><b>2020</b></div><div class="sp" style="height:236px;background:#2B3A55"><i>Volume 22</i><b>2022</b></div><div class="sp" style="height:228px;background:#C28E2B"><i>Volume 24</i><b>2024</b></div><div class="sp" style="height:244px;background:#0F4C5C"><i>Volume 26, new</i><b>2026</b></div>
+<div style="flex:1;align-self:center;padding-left:24px;font-size:15px;color:#4B5759;max-width:330px">Volume 26, issue 2 is out: fourteen articles on climate, displacement and the courts.</div>
+</div><div class="cap"><span>2001</span><span>Each spine is an issue. Open one to see its articles.</span><span>2026</span></div></div>
+<div class="grid3"><div><h2>New on the shelf</h2><p class="sub">Added this month</p>
+<div class="item"><small>Thesis, LLM 2026</small><h3>Climate displacement and the Kampala Convention</h3><p>Uganda and Mozambique, 96 pages</p></div>
+<div class="item"><small>Working paper</small><h3>Internet shutdowns and the right to information in West Africa</h3><p>October 2026, 38 pages</p></div>
+<div class="item"><small>Moot court</small><h3>The 2026 problem, the best briefs and the final judgment</h3><p>September 2026, 5 documents</p></div></div>
+<div class="pick"><div class="who"><img src="https://thepowerofdocumentation.org/imagine-your-digital-library/img/leader.jpg" alt=""><div><h3>Picked by the librarian</h3><span style="font-size:14px">Three things worth reading now</span></div></div><ul style="margin:0;padding-left:18px">
+<li><b>The very first issue, 2001</b>Where the field began, and still cited today</li>
+<li><b>A thesis on customary courts</b>The most requested thesis this year</li>
+<li><b>The 1992 moot court problem</b>Typed, scanned and now searchable</li></ul></div>
+<div class="ask"><h3>Ask the shelf</h3><div class="q">Which theses compare Kenya and South Africa on housing?</div><div class="a">I found <b>7 theses</b>, from 2009 to 2025. Two look at evictions in particular. Open the list, or narrow it to the last five years.</div></div></div>
+<div class="tax"><div><h3>Kind of work</h3><ul><li>Thesis<em>860</em></li><li>Journal article<em>1,140</em></li><li>Working paper<em>310</em></li><li>Moot court record<em>214</em></li><li>Book or chapter<em>96</em></li></ul></div>
+<div><h3>Theme</h3><ul><li>Women's rights<em>288</em></li><li>Democracy and elections<em>241</em></li><li>Children<em>176</em></li><li>Business and rights<em>132</em></li><li>Disability<em>84</em></li></ul></div>
+<div><h3>Country studied</h3><ul><li>South Africa<em>402</em></li><li>Kenya<em>233</em></li><li>Nigeria<em>219</em></li><li>Uganda<em>161</em></li><li>Africa-wide<em>355</em></li></ul></div>
+<div><h3>Programme</h3><ul><li>Master's in law<em>702</em></li><li>Doctorate<em>94</em></li><li>Short courses<em>64</em></li><li>Staff research<em>350</em></li></ul></div></div>
+<div class="rec"><div class="cover"><span style="font-size:13px">Master's thesis, 2026</span><b>Climate displacement and the Kampala Convention</b><span style="font-size:13px">Centre for Human Rights</span></div>
+<div><span style="font-size:13px;color:#667172">How one thesis looks in the library</span><h3>Climate displacement and the Kampala Convention</h3>
+<dl><dt>Author</dt><dd>A graduate of the 2026 class</dd><dt>Supervisor</dt><dd>A professor of the centre</dd><dt>Submitted</dt><dd>November 2026</dd><dt>Countries</dt><dd>Uganda, Mozambique</dd><dt>Themes</dt><dd>Displacement, climate, regional law</dd><dt>Licence</dt><dd>Free to read and share, with credit</dd></dl>
+<p style="margin:0;color:#4B5759">The abstract and table of contents sit on the page; the thesis is attached in full. Each thesis has an address that never changes, so it can be cited.</p></div>
+<div class="btns"><a class="p" href="#">Read the abstract</a><a href="#">Thesis, PDF, 96 pages</a><a href="#">Table of contents</a><a href="#">Cite this thesis</a></div></div>
+</div>
+<div class="foot"><span>The Centre's Shelf, a template for university centre libraries. Photos and names are samples.</span><span>Open documents policy</span><span>Accessibility</span><span>Write to the librarian</span></div>
+</div>
+
+</body>
+</html>
