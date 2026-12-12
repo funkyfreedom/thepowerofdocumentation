@@ -21,3 +21,9 @@
 - [Anti-Slavery Case Law](https://antislaverycaselaw.org/): treaties, judgments and UN documents on slavery, servitude and forced labour, tagged and linked for people who litigate.
 - [Strasbourg Record](https://strasbourgrecord.org/): every judgment of the European Court of Human Rights joined to the record of its execution, by case, country and subject. Preview.
 - [World Trade Record](https://worldtraderecord.org/): the findings of WTO dispute rulings, quoted word for word, labelled and counted. Preview.
+
+## News
+
+- [Who lets machines read the public record? What we found in 189 repositories](https://thepowerofdocumentation.org/news/open-data-findings/): We checked the terms, the robots.txt files and the download options of 189 repositories of international and US law. The documents are mostly free. Getting them is another matter.
+- [36 power tools for documentation, and the questions behind them](https://thepowerofdocumentation.org/news/power-tools/): A library tells you what exists. A power tool answers a question. Here is how we built 36 of them across six collections, and how to think up your own.
+- [Imagine your digital library: a Claude app for libraries run by one documentalist](https://thepowerofdocumentation.org/news/imagine-your-digital-library/): Twelve templates, ten rules, technical guidelines and a Claude app that plans a digital library with you, built for small human rights collections.
