@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>The Case Register: a sample register of cases design</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/register/">
+<link rel="icon" href="https://thepowerofdocumentation.org/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+.idl-ribbon{font:15px/1.4 system-ui,sans-serif;background:#1d2433;color:#fff;padding:10px 20px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.idl-ribbon a{color:#ffd76a}
+
+body{margin:0}
+
+.g{width:1440px;background:#F4F6F5;color:#1E2B27;font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.55}
+.g h1,.g h2,.g h3{font-family:Newsreader,serif;font-weight:600;margin:0}
+.g .bar{display:flex;align-items:center;gap:28px;padding:0 64px;height:72px;background:#1E2B27;color:#DCE5E1;font-size:15px}
+.g .bar b{margin-right:auto;font-family:Newsreader,serif;font-size:23px;color:#fff}
+.g .hero{display:grid;grid-template-columns:1fr 600px;gap:48px;padding:60px 64px 40px;align-items:center}
+.g .hero h1{font-size:54px;line-height:1.04}
+.g .hero p{font-size:18px;color:#4A5753;margin:16px 0 24px;max-width:620px}
+.g .s{background:#fff;border:1px solid #C9D3CF;border-radius:6px;display:flex;padding:6px 6px 6px 16px;align-items:center}
+.g .s span{flex:1;color:#6B7873}.g .s b{background:#2F5D50;color:#fff;padding:11px 18px;border-radius:4px}
+.g .note{font-size:13.5px;color:#6B7873;margin-top:10px}
+.g .chart{background:#fff;border:1px solid #DCE3E0;border-radius:8px;padding:22px 20px 12px}
+.g .counts{display:grid;grid-template-columns:repeat(5,1fr);margin:0 64px;background:#fff;border:1px solid #DCE3E0;border-radius:8px}
+.g .counts div{padding:20px 24px;border-right:1px solid #E2E6E3}.g .counts div:last-child{border:0}
+.g .counts b{display:block;font-family:Newsreader,serif;font-size:36px;line-height:1.1;color:#2F5D50}
+.g .counts span{font-size:14px;color:#56635E}
+.g .wrap{padding:0 64px}
+.g h2{font-size:32px}.g .sub{color:#5E6B66;margin:4px 0 20px}
+.g .sec{margin-top:60px}
+.g .browse{display:grid;grid-template-columns:300px 1fr;gap:36px;margin-top:60px}
+.g .facet{background:#fff;border:1px solid #DCE3E0;border-radius:8px;padding:18px 20px}
+.g .facet h3{font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:600;margin:14px 0 6px;color:#2F5D50}
+.g .facet h3:first-child{margin-top:0}
+.g .facet label{display:flex;justify-content:space-between;font-size:14.5px;padding:3px 0}
+.g .facet label i{font-style:normal;color:#7A8782}
+.g .facet label.on{font-weight:600}
+.g .facet label.on:before{content:"";display:inline-block;width:10px;height:10px;background:#2F5D50;border-radius:2px;margin:6px 8px 0 0}
+.g .chips{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.g .chips span{background:#E4ECE8;color:#2F5D50;font-size:13.5px;padding:5px 11px;border-radius:99px}
+.g .case{background:#fff;border:1px solid #DCE3E0;border-radius:8px;padding:16px 20px;margin-bottom:12px;display:grid;grid-template-columns:150px 1fr 140px;gap:18px}
+.g .case b{font-size:14px}.g .case small{display:block;color:#7A8782;font-size:13px}
+.g .case h3{font-family:'IBM Plex Sans',sans-serif;font-size:16.5px;font-weight:600}
+.g .case p{margin:4px 0 0;font-size:14.5px;color:#4A5753}
+.g .st{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;align-self:start;justify-self:end;background:#EEF2F0;color:#2F5D50}
+.g .st.o{background:#FFF3DA;color:#7A5A12}
+.g .two{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;margin-top:60px}
+.g .rec{background:#fff;border:1px solid #DCE3E0;border-radius:8px;padding:28px}
+.g .rec dl{display:grid;grid-template-columns:170px 1fr;gap:7px 14px;margin:12px 0;font-size:14.5px}
+.g .rec dt{color:#7A8782}
+.g .rec ol{margin:6px 0 0;padding-left:18px;font-size:14.5px}
+.g .safe{background:#1E2B27;color:#DCE5E1;border-radius:8px;padding:28px}
+.g .safe h3{color:#fff;font-size:26px;margin-bottom:10px}
+.g .safe li{margin:7px 0;font-size:15px}
+.g .ask{background:#fff;border:1px solid #DCE3E0;border-radius:8px;padding:22px;margin-top:20px}
+.g .ask h3{font-size:22px;margin-bottom:10px}
+.g .q{background:#EEF2F0;border-radius:8px;padding:10px 14px;font-size:14.5px;margin-bottom:8px}
+.g .a{border-left:3px solid #2F5D50;padding:4px 0 4px 14px;font-size:14.5px;color:#334}
+.g .foot{margin-top:64px;padding:24px 64px;background:#1E2B27;color:#B9C6C1;display:flex;gap:24px;font-size:13.5px}
+.g .foot span:first-child{margin-right:auto}
+
+
+</style>
+</head>
+<body>
+<div class="idl-ribbon"><span>A sample design from <a href="https://thepowerofdocumentation.org/imagine-your-digital-library/">Imagine your digital library</a>. Names, figures and photos are samples (photos from Unsplash). Free to reuse (CC0).</span><a href="https://thepowerofdocumentation.org/imagine-your-digital-library/templates/register/">About this template</a></div>
+
+<div class="g">
+<div class="bar"><b>The Case Register</b><span>Browse cases</span><span>Charts</span><span>Report a case</span><span>Method</span><span>About</span></div>
+<div class="hero"><div><h1>Every case we document, counted and searchable</h1><p>Detentions, threats, disappearances and evictions recorded by our monitors since 2012, each one checked against two sources. Names of victims and witnesses stay private.</p>
+<div class="s"><span>A place, a year, a type of case</span><b>Search the register</b></div><div class="note">Public pages show anonymised cases and counts. Families and lawyers can ask for the full file.</div></div>
+<div class="chart"><svg viewBox="0 0 560 230" width="560" height="230" role="img" aria-label="Cases recorded each year, 2012 to 2026" style="display:block"><rect x="20" y="156" width="26" height="34" rx="3" fill="#2F5D50"/><text x="33" y="212" text-anchor="middle" font-size="12" fill="#5E6B66">2012</text><rect x="55" y="137" width="26" height="53" rx="3" fill="#2F5D50"/><rect x="91" y="145" width="26" height="45" rx="3" fill="#2F5D50"/><text x="104" y="212" text-anchor="middle" font-size="12" fill="#5E6B66">2014</text><rect x="126" y="116" width="26" height="74" rx="3" fill="#2F5D50"/><rect x="161" y="80" width="26" height="110" rx="3" fill="#2F5D50"/><text x="174" y="212" text-anchor="middle" font-size="12" fill="#5E6B66">2016</text><rect x="196" y="99" width="26" height="91" rx="3" fill="#2F5D50"/><rect x="232" y="92" width="26" height="98" rx="3" fill="#2F5D50"/><text x="245" y="212" text-anchor="middle" font-size="12" fill="#5E6B66">2018</text><rect x="267" y="54" width="26" height="136" rx="3" fill="#2F5D50"/><rect x="302" y="39" width="26" height="151" rx="3" fill="#2F5D50"/><text x="315" y="212" text-anchor="middle" font-size="12" fill="#5E6B66">2020</text><rect x="338" y="73" width="26" height="117" rx="3" fill="#2F5D50"/><rect x="373" y="65" width="26" height="125" rx="3" fill="#2F5D50"/><text x="386" y="212" text-anchor="middle" font-size="12" fill="#5E6B66">2022</text><rect x="408" y="20" width="26" height="170" rx="3" fill="#2F5D50"/><rect x="443" y="32" width="26" height="158" rx="3" fill="#2F5D50"/><text x="456" y="212" text-anchor="middle" font-size="12" fill="#5E6B66">2024</text><rect x="479" y="51" width="26" height="139" rx="3" fill="#2F5D50"/><rect x="514" y="109" width="26" height="81" rx="3" fill="#9DB8AE"/><text x="527" y="212" text-anchor="middle" font-size="12" fill="#5E6B66">2026</text><text x="20" y="14" font-size="12.5" fill="#5E6B66">Cases recorded per year (2026 so far)</text></svg></div></div>
+<div class="counts"><div><b>721</b><span>cases recorded</span></div><div><b>1,064</b><span>people affected</span></div><div><b>188</b><span>cases still open</span></div><div><b>5</b><span>regions</span></div><div><b>2,930</b><span>sources checked</span></div></div>
+<div class="wrap">
+<div class="sec"><h2>Where and what</h2><p class="sub">Cases by region and type. Bigger circles, more cases. Click a circle to open those cases.</p><div class="chart" style="padding:26px 30px 14px"><svg viewBox="0 0 1312 330" width="100%" role="img" aria-label="Bubble chart of cases by region and type" style="display:block;height:auto"><text x="300" y="318" text-anchor="middle" font-size="14" fill="#1E2B27">North</text><text x="530" y="318" text-anchor="middle" font-size="14" fill="#1E2B27">Coast</text><text x="760" y="318" text-anchor="middle" font-size="14" fill="#1E2B27">Capital</text><text x="990" y="318" text-anchor="middle" font-size="14" fill="#1E2B27">Highlands</text><text x="1220" y="318" text-anchor="middle" font-size="14" fill="#1E2B27">East</text><text x="0" y="35" font-size="14" fill="#1E2B27">Arbitrary detention</text><line x1="210" y1="30" x2="1290" y2="30" stroke="#E2E6E3"/><circle cx="300" cy="30" r="16.2" fill="#2F5D50" fill-opacity=".8"/><text x="300" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">16</text><circle cx="530" cy="30" r="10.4" fill="#2F5D50" fill-opacity=".8"/><circle cx="760" cy="30" r="18.8" fill="#2F5D50" fill-opacity=".8"/><text x="760" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">23</text><circle cx="990" cy="30" r="7.7" fill="#2F5D50" fill-opacity=".8"/><circle cx="1220" cy="30" r="9.6" fill="#2F5D50" fill-opacity=".8"/><text x="0" y="91" font-size="14" fill="#1E2B27">Threats and harassment</text><line x1="210" y1="86" x2="1290" y2="86" stroke="#E2E6E3"/><circle cx="300" cy="86" r="25.6" fill="#2F5D50" fill-opacity=".8"/><text x="300" y="90" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">47</text><circle cx="530" cy="86" r="9.6" fill="#2F5D50" fill-opacity=".8"/><circle cx="760" cy="86" r="16.2" fill="#2F5D50" fill-opacity=".8"/><text x="760" y="90" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">16</text><circle cx="990" cy="86" r="7.7" fill="#2F5D50" fill-opacity=".8"/><circle cx="1220" cy="86" r="25.6" fill="#2F5D50" fill-opacity=".8"/><text x="1220" y="90" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">47</text><text x="0" y="147" font-size="14" fill="#1E2B27">Disappearance</text><line x1="210" y1="142" x2="1290" y2="142" stroke="#E2E6E3"/><circle cx="300" cy="142" r="12.3" fill="#2F5D50" fill-opacity=".8"/><circle cx="530" cy="142" r="7.7" fill="#2F5D50" fill-opacity=".8"/><circle cx="760" cy="142" r="9.6" fill="#2F5D50" fill-opacity=".8"/><circle cx="990" cy="142" r="18.8" fill="#2F5D50" fill-opacity=".8"/><text x="990" y="146" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">23</text><circle cx="1220" cy="142" r="18.8" fill="#2F5D50" fill-opacity=".8"/><text x="1220" y="146" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">23</text><text x="0" y="203" font-size="14" fill="#1E2B27">Forced eviction</text><line x1="210" y1="198" x2="1290" y2="198" stroke="#E2E6E3"/><circle cx="300" cy="198" r="9.6" fill="#2F5D50" fill-opacity=".8"/><circle cx="530" cy="198" r="12.3" fill="#2F5D50" fill-opacity=".8"/><circle cx="760" cy="198" r="9.6" fill="#2F5D50" fill-opacity=".8"/><circle cx="990" cy="198" r="31.0" fill="#2F5D50" fill-opacity=".8"/><text x="990" y="202" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">72</text><circle cx="1220" cy="198" r="25.6" fill="#2F5D50" fill-opacity=".8"/><text x="1220" y="202" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">47</text><text x="0" y="259" font-size="14" fill="#1E2B27">Attacks on journalists</text><line x1="210" y1="254" x2="1290" y2="254" stroke="#E2E6E3"/><circle cx="300" cy="254" r="18.8" fill="#2F5D50" fill-opacity=".8"/><text x="300" y="258" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">23</text><circle cx="530" cy="254" r="7.7" fill="#2F5D50" fill-opacity=".8"/><circle cx="760" cy="254" r="9.6" fill="#2F5D50" fill-opacity=".8"/><circle cx="990" cy="254" r="12.3" fill="#2F5D50" fill-opacity=".8"/><circle cx="1220" cy="254" r="7.7" fill="#2F5D50" fill-opacity=".8"/></svg></div></div>
+<div class="browse"><div class="facet"><h3>Type of case</h3><label class="on"><span>Arbitrary detention</span><i>214</i></label><label><span>Threats and harassment</span><i>176</i></label><label><span>Disappearance</span><i>93</i></label><label><span>Forced eviction</span><i>131</i></label><label><span>Attacks on journalists</span><i>107</i></label>
+<h3>Region</h3><label><span>North</span><i>61</i></label><label class="on"><span>Capital</span><i>58</i></label><label><span>Coast</span><i>39</i></label><label><span>Highlands</span><i>34</i></label><label><span>East</span><i>22</i></label>
+<h3>People affected</h3><label><span>Journalists</span><i>17</i></label><label><span>Human rights defenders</span><i>12</i></label><label><span>Students</span><i>9</i></label><label><span>Community leaders</span><i>8</i></label>
+<h3>Status</h3><label><span>Open</span><i>21</i></label><label><span>Released or resolved</span><i>33</i></label><label><span>Before a court</span><i>4</i></label>
+<h3>Year</h3><label><span>2026</span><i>7</i></label><label><span>2025</span><i>11</i></label><label><span>2024</span><i>9</i></label></div>
+<div><h2>58 cases match</h2><div class="chips"><span>Arbitrary detention</span><span>Capital</span><span>Clear all</span></div>
+<div class="case"><div><b>Case 2026-041</b><small>12 March 2026</small></div><div><h3>Student leader held for six days without charge</h3><p>Arrested after a campus meeting; released without charge. Two sources: a lawyer and a family member.</p></div><span class="st">Released</span></div>
+<div class="case"><div><b>Case 2025-219</b><small>3 November 2025</small></div><div><h3>Two journalists detained while filming a protest</h3><p>Equipment seized and not returned. A complaint is before the national court.</p></div><span class="st">Before a court</span></div>
+<div class="case"><div><b>Case 2025-188</b><small>19 August 2025</small></div><div><h3>Community organiser detained at a checkpoint</h3><p>Held at an unknown place for three weeks. Our monitors are following the case with the family.</p></div><span class="st o">Open</span></div>
+<div class="case"><div><b>Case 2025-142</b><small>2 June 2025</small></div><div><h3>Market traders held after a dispute over stalls</h3><p>Nine people detained overnight and released on bail the next day.</p></div><span class="st">Released</span></div></div></div>
+<div class="two"><div class="rec"><span style="font-size:13px;color:#7A8782">How one case looks in the register</span><h3 style="font-size:28px;margin-top:4px">Case 2025-219: two journalists detained while filming a protest</h3>
+<dl><dt>Date and place</dt><dd>3 November 2025, Capital region</dd><dt>Type of case</dt><dd>Arbitrary detention; attack on journalists</dd><dt>People affected</dt><dd>2 journalists (names private)</dd><dt>Alleged by</dt><dd>Police, according to both sources</dd><dt>Sources</dt><dd>2 interviews, 1 court filing (private); 1 press article (public)</dd><dt>Status</dt><dd>Before the national court since January 2026</dd></dl>
+<b style="font-size:14.5px">What happened, step by step</b><ol><li>3 Nov 2025: detained at the protest, equipment seized</li><li>5 Nov 2025: released; equipment kept</li><li>14 Jan 2026: complaint filed with the national court</li></ol></div>
+<div><div class="safe"><h3>How we protect people</h3><ul><li>Names, faces and exact addresses never go online</li><li>Every case is confirmed by two sources before it is counted</li><li>The full files stay in a private, encrypted store</li><li>Anyone named can ask us to change or remove a case</li></ul></div>
+<div class="ask"><h3>Ask the register</h3><div class="q">How many detentions of journalists in the Capital since 2023, and how many ended in court?</div><div class="a">17 cases since 2023; 4 are before a court and 11 ended in release without charge. Here are the 17 cases, newest first.</div></div></div></div>
+</div>
+<div class="foot"><span>The Case Register, a template for registers of cases and events. Cases and figures are samples.</span><span>Our method</span><span>Privacy and removal</span><span>Accessibility</span><span>Report a case</span></div>
+</div>
+
+</body>
+</html>
