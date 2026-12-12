@@ -50,7 +50,7 @@
 </section>
 <section>
   <div class="wrap">
-    <div style="overflow-x:auto"><table class="gt"><thead><tr><th scope="col">Tool</th><th scope="col">When you need it</th><th scope="col">What it does for you</th></tr></thead><tbody><tr><th scope="row">Claude</th><td data-l="When">Always</td><td data-l="What it does">Plans with you, reads your documents, writes and builds the site, and checks its own work. Use it in its cloud workspace (or Claude Code), which can run code and keep files. Two models do different jobs: <strong>Claude Opus</strong> does the everyday work, building the site and processing thousands of documents, and has good ideas of its own; <strong>Claude Fable</strong>, the strongest, joins for ideas at the start, for the big decisions, and for review and quality checks before you publish.</td></tr><tr><th scope="row">GitHub</th><td data-l="When">Always</td><td data-l="What it does">Keeps every file of your site and your catalogue, with the full history of changes, so nothing is lost and any mistake can be undone. It is also a second copy of your catalogue. Large originals (scans, recordings) go in Cloudflare R2 instead, since GitHub refuses files over 100 MB and works best with repositories of a few gigabytes.</td></tr><tr><th scope="row">Cloudflare</th><td data-l="When">Always</td><td data-l="What it does">Puts the site online and republishes it each time GitHub changes. It also sells and manages your domain, and stores large files in R2. Free for a library like this: see the hosting snapshot below.</td></tr><tr><th scope="row">Firecrawl</th><td data-l="When">When you collect from the web</td><td data-l="What it does">Opens web pages and PDFs and returns clean text. It finds every document link on a site, and Claude uses it to research, to collect documents you are allowed to reuse, and to check your live site.</td></tr><tr><th scope="row">Apify</th><td data-l="When">For large or awkward sources</td><td data-l="What it does">Ready-made robots for sites that block simple reading, or that hide documents behind search forms and long lists. It can also run text recognition (OCR) on large batches of scanned PDFs.</td></tr></tbody></table></div>
+    <div style="overflow-x:auto"><table class="gt"><thead><tr><th scope="col">Tool</th><th scope="col">When you need it</th><th scope="col">What it does for you</th></tr></thead><tbody><tr><th scope="row">Claude</th><td data-l="When">Always</td><td data-l="What it does">Plans with you, reads your documents, writes and builds the site, and checks its own work. Use it in its cloud workspace (or Claude Code), which can run code and keep files. Two models do different jobs: <strong>Claude Opus</strong> does the everyday work, building the site and processing thousands of documents, and has good ideas of its own; <strong>Claude Fable</strong>, the strongest, joins for ideas at the start, for the big decisions, and for review and quality checks before you publish.</td></tr><tr><th scope="row">GitHub</th><td data-l="When">Always</td><td data-l="What it does">Keeps every file of your site and your catalogue, with the full history of changes, so nothing is lost and any mistake can be undone. It is also a second copy of your catalogue. Large originals (scans, recordings) go in Cloudflare R2 instead, since GitHub refuses files over 100 MB and works best with repositories of a few gigabytes.</td></tr><tr><th scope="row">Cloudflare</th><td data-l="When">Always</td><td data-l="What it does">Puts the site online and republishes it each time GitHub changes. It also sells and manages your domain, and stores large files in R2. Free for a library like this: see the hosting snapshot below.</td></tr><tr><th scope="row">Firecrawl</th><td data-l="When">When you collect from the web</td><td data-l="What it does">Opens web pages and PDFs and returns clean text. It finds every document link on a site, and Claude uses it to research, to collect documents you are allowed to reuse, and to check your live site.</td></tr><tr><th scope="row">Apify</th><td data-l="When">For large or awkward sources</td><td data-l="What it does">Ready-made robots for sites that hide documents behind search forms and long lists. It can also run text recognition (OCR) on large batches of scanned PDFs.</td></tr></tbody></table></div>
   </div>
 </section>
 <section class="why">
@@ -71,17 +71,31 @@
 </section>
 <section>
   <div class="wrap"><div class="why" style="border-radius:14px;padding:22px;margin-top:10px"><h2 style="margin-top:0">Ideal hosting: Cloudflare</h2><ul>
-<li>Requests to plain pages and files are free and unlimited, with up to 20,000 files per site and 25 MiB per file on the free plan.</li>
-<li>Large files can go in Cloudflare R2 storage: 10 GB a month free, with no fees when people download them.</li>
+<li>Requests to plain pages and files are free and unlimited, with up to 20,000 files per site and 25 MiB per file on the free plan. A very large collection can pass 20,000 files; the paid plan allows more.</li>
+<li>Large files can go in Cloudflare R2 storage: 10 GB a month free, with no fees when people download them. Master files such as TIFF scans and WAV recordings fill that quickly; beyond it you pay a small amount per gigabyte.</li>
 <li>Served from a worldwide network, with HTTPS and protection against attacks included.</li>
 <li>Connected to GitHub: each change goes online on its own, and earlier versions are kept.</li></ul>
 <p style="font-size:14px;color:var(--muted)">From Cloudflare's pricing pages, checked in December 2026. They can change.</p></div>
 <p>For the basics of organising your collection, read the <a href="/imagine-your-digital-library/ten-rules/">ten rules</a>.</p></div>
 </section>
+<section class="why">
+  <div class="wrap narrow">
+    <h2>Keeping it alive, day to day</h2>
+    <p>A digital library is never finished: new reports, decisions and photos keep arriving. This routine keeps yours up to date, and you decide what goes online.</p>
+    <ul>
+      <li><strong>One folder for new documents.</strong> Drop new documents into an "Incoming" folder in Google Drive. It is online, so your computer can stay off. A folder on your own computer works too, if the computer is on when the task runs.</li>
+      <li><strong>A daily task in Claude.</strong> A scheduled task in Claude checks the folder each day. It reads what is new, drafts a description with your fields and terms, and skips anything already in the library. It publishes nothing yet.</li>
+      <li><strong>A waiting list you approve.</strong> The drafts go into a private list in your Drive, with a flag on anything that could hurt someone, such as the name of a victim or a witness. Correct what you like and mark each entry OK. On its next run, the task adds those entries to GitHub and the site updates itself.</li>
+      <li><strong>An email after every run.</strong> Connect Gmail and the task tells you what is waiting and what went online. It writes even when nothing is new, so a missing email means the task has stopped.</li>
+      <li><strong>Accounts that belong to the centre.</strong> Open the accounts with an address of your organisation, and make sure two people can sign in.</li>
+    </ul>
+    <p>Once a month, ask Claude to check the links, the copies and the counts. You can also work by hand: drag documents into a chat and say "add these to the library".</p>
+  </div>
+</section>
 <section>
   <div class="wrap narrow">
     <h2>News and updates, without a blog platform</h2>
-    <p>A library has news too: new additions to the collection, a newly digitised series, an event, a call for documents. Many people think they need a blogging platform for that. You don't. News can live in the same static site as the collection: each post is a small text file in GitHub, Claude turns it into a page, and the site lists the latest posts on the front page and in a news section with its own feed.</p>
+    <p>A library has news too: new additions to the collection, a newly digitised series, an event, a call for documents. News can live in the same static site as the collection, with no blogging platform to run: each post is a small text file in GitHub, Claude turns it into a page, and the site lists the latest posts on the front page and in a news section with its own feed.</p>
     <p>From there, share each post where your readers already are, such as LinkedIn, a newsletter or a mailing list, and link back to the post on your site. The site stays the one place where everything is kept, and nothing extra needs updating or paying for.</p>
   </div>
 </section>
