@@ -21,6 +21,7 @@
   var ORDER = ['in_place', 'quick_win', 'high_potential', 'later', 'not_checked'];
   function pill(status) { return el('span', 'cu-pill ' + status, STATUS[status] || ''); }
   function fail(msg) {
+    tsReset();
     err.textContent = msg; err.hidden = false; go.disabled = false; go.textContent = 'Run the check-up'; run.hidden = true;
   }
   function step(text, page) {
@@ -32,6 +33,16 @@
     if (page) li.appendChild(el('small', null, page));
     steps.appendChild(li);
   }
+
+  // Bot check: a small Cloudflare Turnstile box under the form.
+  var tsBox = $('ts'), tsId = null, tsToken = '';
+  function tsStart() {
+    if (!tsBox || tsId !== null || !window.turnstile) return;
+    tsId = window.turnstile.render(tsBox, { sitekey: tsBox.dataset.sitekey, callback: function (t) { tsToken = t; }, 'expired-callback': function () { tsToken = ''; }, 'error-callback': function () { tsToken = ''; } });
+  }
+  function tsReset() { tsToken = ''; if (tsId !== null && window.turnstile) window.turnstile.reset(tsId); }
+  var tsTry = setInterval(function () { tsStart(); if (tsId !== null) clearInterval(tsTry); }, 400);
+  setTimeout(function () { clearInterval(tsTry); }, 20000);
 
   var VERDICT = {
     fix_what_you_have: 'Good news: you can build on what you have',
@@ -183,6 +194,7 @@
       w.appendChild(el('p', 'cu-cost', 'Cost of this check-up. Firecrawl: ' + c.firecrawl_pages + ' pages, ' + c.firecrawl_credits + ' credits. Claude: about $' + c.claude_dollars + ' (' + parts.join('; ') + '). Time: ' + c.seconds + ' seconds.'));
     }
 
+    tsReset();
     out.hidden = false; run.hidden = true;
     go.disabled = false; go.textContent = 'Run the check-up';
     if (fresh) { try { history.replaceState(null, '', '?r=' + r.id); } catch (e) {} }
@@ -202,7 +214,7 @@
     out.hidden = true; steps.textContent = ''; run.hidden = false;
     step('Starting');
     run.scrollIntoView({ block: 'start' });
-    fetch('/api/checkup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ site: site, library: $('library').value.trim(), system: $('system').value, website: $('website').value }) })
+    fetch('/api/checkup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ site: site, library: $('library').value.trim(), system: $('system').value, website: $('website').value, token: tsToken }) })
       .then(function (res) {
         var type = res.headers.get('Content-Type') || '';
         if (type.indexOf('ndjson') < 0) return res.json().then(function (j) { if (j.id) return load(j.id, true); throw new Error(j.error || 'Something went wrong. Please try again.'); });

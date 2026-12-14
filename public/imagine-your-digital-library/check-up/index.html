@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="/site.css?v=20261212b">
 <link rel="stylesheet" href="/imagine-your-digital-library/idl.css?v=20261214a">
 
-<link rel="stylesheet" href="/imagine-your-digital-library/check-up/checkup.css?v=20261214b">
+<link rel="stylesheet" href="/imagine-your-digital-library/check-up/checkup.css?v=20261214d">
 
 </head>
 <body>
@@ -73,6 +73,7 @@
         <option value="other">Something else</option>
       </select>
       <p class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></p>
+      <div id="ts" class="cu-ts" data-sitekey="0x4AAAAAAGvy7WDEmMxvdK7V"></div>
       <button class="btn" id="go" type="submit">Run the check-up</button>
       <p class="cu-hint">It takes one to two minutes. We read up to six public pages, the same ones any visitor can open. Please only check a library you work for or know well.</p>
       <p class="cu-err" id="err" role="alert" hidden></p>
@@ -113,7 +114,8 @@
     <a class="btn" href="/#contact">Reach out</a>
   </div>
 </aside>
-<script src="/imagine-your-digital-library/check-up/checkup-page.js?v=20261214c" defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
+<script src="/imagine-your-digital-library/check-up/checkup-page.js?v=20261214d" defer></script>
 <script src="/site.js?v=20261206c" defer></script>
 </body>
 </html>

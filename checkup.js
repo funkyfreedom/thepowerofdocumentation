@@ -3,6 +3,7 @@
 // library already has.
 //
 // Needs two secrets on the Worker: FIRECRAWL_API_KEY and ANTHROPIC_API_KEY.
+// TURNSTILE_SECRET switches on the bot check.
 // Everything read from the visited site is treated as data, never as
 // instructions, and every string in the report is shown as plain text.
 
@@ -513,6 +514,20 @@ export async function handleCheckup(req, env, ctx) {
     if (!sameSite(library, site)) return json({ error: "The page that lists your documents must be on the same website as the first address." }, 400);
   }
   const input = { site, library, system: String(body.system || "") };
+
+  // Bot check (Cloudflare Turnstile), on when its secret is set.
+  if (env.TURNSTILE_SECRET) {
+    let ok = false;
+    try {
+      const form = new FormData();
+      form.append("secret", env.TURNSTILE_SECRET);
+      form.append("response", String(body.token || ""));
+      form.append("remoteip", req.headers.get("CF-Connecting-IP") || "");
+      const v = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form, signal: AbortSignal.timeout(8000) });
+      ok = !!(await v.json()).success;
+    } catch {}
+    if (!ok) return json({ error: "We couldn't confirm you're a person. Please wait for the check under the form to finish, then try again." }, 403);
+  }
 
   const siteKey = "site:" + (await hashId(site.origin + site.pathname.replace(/\/$/, "") + "|" + (library ? library.href : "")));
   const cached = body.fresh ? null : await env.CHECKUP_KV.get(siteKey);
