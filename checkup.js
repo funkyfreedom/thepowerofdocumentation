@@ -226,11 +226,13 @@ function addUsage(cost, model, usage) {
   m.output_tokens += usage.output_tokens || 0;
 }
 
-async function claudeTool(env, cost, { model, system, user, tool, max_tokens, onTick }) {
+// force: the pick model accepts a forced tool call; the report model does not
+// (it answers 400 to tool_choice "tool"), so it is asked for the tool in words.
+async function claudeTool(env, cost, { model, system, user, tool, max_tokens, onTick, force = true }) {
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "Content-Type": "application/json" },
-    body: JSON.stringify({ model, max_tokens, system, stream: true, tools: [tool], tool_choice: { type: "tool", name: tool.name }, messages: [{ role: "user", content: user }] }),
+    body: JSON.stringify({ model, max_tokens, system, stream: true, tools: [tool], tool_choice: force ? { type: "tool", name: tool.name } : { type: "auto" }, messages: [{ role: "user", content: user }] }),
     signal: AbortSignal.timeout(240000)
   });
   if (!res.ok || !res.body) {
@@ -256,6 +258,7 @@ async function claudeTool(env, cost, { model, system, user, tool, max_tokens, on
   }
   addUsage(cost, model, usage);
   if (stop === "max_tokens") throw new Error("The report was cut short before it was complete.");
+  if (!out) throw new Error("Claude answered without the report (stop: " + stop + ").");
   try { return JSON.parse(out); } catch { throw new Error("Claude's answer could not be read."); }
 }
 
@@ -439,8 +442,8 @@ async function runCheckup(input, env, emit, cost) {
 
   await emit({ step: "Writing your check-up", pages: pagesRead.length });
   const raw = await claudeTool(env, cost, {
-    model: MODEL_REPORT, max_tokens: 9000, tool: REPORT_TOOL, system: reportSystem(system.key),
-    user: "Write the check-up for this library.\n\n<site_data>\n<facts>\n" + JSON.stringify(evidence, null, 1) + "\n</facts>\n\n" + pagesText + "\n</site_data>",
+    model: MODEL_REPORT, max_tokens: 20000, tool: REPORT_TOOL, force: false, system: reportSystem(system.key),
+    user: "Write the check-up for this library. Give your whole answer by calling the write_checkup tool once, with no text before or after it.\n\n<site_data>\n<facts>\n" + JSON.stringify(evidence, null, 1) + "\n</facts>\n\n" + pagesText + "\n</site_data>",
     onTick: n => emit({ step: "Writing your check-up", progress: n })
   });
 
