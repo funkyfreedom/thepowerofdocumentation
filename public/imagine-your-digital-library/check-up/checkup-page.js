@@ -1,0 +1,233 @@
+// Library check-up page: sends the form, shows progress, draws the report.
+// Everything from the report is written with textContent, never as HTML.
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('f'), go = $('go'), err = $('err'), run = $('run'), steps = $('steps'), out = $('report');
+  if (!form) return;
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    for (var i = 3; i < arguments.length; i++) if (arguments[i]) e.appendChild(arguments[i]);
+    return e;
+  }
+  function link(href, text) {
+    var a = el('a', null, text);
+    if (/^https?:\/\//i.test(href)) { a.href = href; a.rel = 'noopener nofollow'; a.target = '_blank'; }
+    return a;
+  }
+  function meter(score) {
+    var m = el('span', 'cu-meter'); m.setAttribute('aria-hidden', 'true');
+    for (var i = 1; i <= 5; i++) m.appendChild(el('i', i <= score ? 'on' : ''));
+    return m;
+  }
+  function fail(msg) {
+    err.textContent = msg; err.hidden = false; go.disabled = false; go.textContent = 'Run the check-up'; run.hidden = true;
+  }
+  function step(text, page) {
+    var last = steps.lastElementChild;
+    if (last && last.dataset.t === text + '|' + (page || '')) return;
+    if (last) last.classList.remove('now');
+    var li = el('li', 'now', text);
+    li.dataset.t = text + '|' + (page || '');
+    if (page) li.appendChild(el('small', null, page));
+    steps.appendChild(li);
+  }
+
+  var VERDICT = {
+    fix_what_you_have: 'Our advice: fix what you have',
+    fix_now_rebuild_later: 'Our advice: fix what you have now, and plan a rebuild later',
+    rebuild: 'Our advice: a rebuild would cost you less than the fixes'
+  };
+
+  function promptFor(r) {
+    var L = [];
+    L.push('I look after the online library of ' + r.library_name + ' (' + r.site + '). It runs on ' + r.system.name + ' and we are keeping that system.');
+    L.push('A check-up against the ten rules for a digital library (https://thepowerofdocumentation.org/imagine-your-digital-library/ten-rules/) found this:');
+    r.rules.forEach(function (x) { if (x.score) L.push('- Rule ' + x.n + ', ' + x.title + ': ' + x.score + ' out of 5. ' + x.seen); });
+    var p = r.proposed || {};
+    if ((p.content_types || []).length) { L.push(''); L.push('Proposed content types:'); p.content_types.forEach(function (c) { L.push('- ' + c.name + ': ' + c.holds + ' Fields: ' + (c.fields || []).join(', ')); }); }
+    if ((p.taxonomies || []).length) { L.push(''); L.push('Proposed browse lists:'); p.taxonomies.forEach(function (t) { L.push('- ' + t.name + ': ' + (t.terms || []).join(', ')); }); }
+    var f = r.fixes || {};
+    L.push(''); L.push('Fixes planned:');
+    [['This week', f.this_week], ['This month', f.this_month], ['Later', f.bigger_step]].forEach(function (g) {
+      (g[1] || []).forEach(function (x) { L.push('- ' + g[0] + ': ' + x.title + '. ' + x.how + (x.tool ? ' Tool: ' + x.tool + '.' : '')); });
+    });
+    L.push('');
+    L.push('Please help me carry these out, one fix at a time, starting with the first fix for this week. I am not technical. Before each step, tell me which screen to open and what I should see there, and wait for me to confirm or send a screenshot. Before anything that changes addresses or moves documents, tell me how to make a backup and how to undo the change. Check the report against what I show you: it was written from a small sample and can be wrong.');
+    return L.join('\n');
+  }
+
+  function draw(r, fresh) {
+    out.textContent = '';
+    var w = el('div', 'wrap');
+    out.appendChild(w);
+
+    var head = el('div', 'cu-head');
+    var left = el('div');
+    left.appendChild(el('p', 'kicker', 'Library check-up'));
+    left.appendChild(el('h2', null, r.library_name));
+    left.appendChild(el('p', null, r.what_it_is));
+    var facts = el('dl', 'cu-facts');
+    function fact(k, v, node) { if (!v && !node) return; facts.appendChild(el('dt', null, k)); var dd = el('dd', null, v || null); if (node) dd.appendChild(node); facts.appendChild(dd); }
+    fact('Website', null, link(r.site, r.site));
+    fact('System', r.system.name + (r.system.evidence ? '. ' + r.system.evidence : ''));
+    fact('Size', r.size);
+    if (r.template) { var ta = el('a', null, r.template.name); ta.href = '/imagine-your-digital-library/templates/' + r.template.slug + '/'; fact('Closest template', null, ta); }
+    fact('Checked on', new Date(r.created).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
+    left.appendChild(facts);
+    head.appendChild(left);
+    var sc = el('div', 'cu-score');
+    sc.appendChild(el('b', null, r.overall == null ? 'n/a' : String(r.overall)));
+    sc.appendChild(el('span', null, 'out of 5, across the ' + r.rules_scored + ' rules we could check'));
+    head.appendChild(sc);
+    w.appendChild(head);
+
+    var v = r.verdict || {};
+    if (v.choice) { var vb = el('div', 'cu-verdict'); vb.appendChild(el('h3', null, VERDICT[v.choice] || 'Our advice')); vb.appendChild(el('p', null, v.why)); w.appendChild(vb); }
+
+    if ((r.strengths || []).length) {
+      var s0 = el('div', 'cu-sec'); s0.appendChild(el('h3', null, 'What already works'));
+      var ul0 = el('ul'); r.strengths.forEach(function (x) { ul0.appendChild(el('li', null, x)); }); s0.appendChild(ul0); w.appendChild(s0);
+    }
+
+    var s1 = el('div', 'cu-sec');
+    s1.appendChild(el('h3', null, 'Rule by rule'));
+    s1.appendChild(el('p', 'cu-hint', 'Five red bars means the rule is fully met. No bars means we could not check it from outside.'));
+    var ol = el('ol', 'cu-rules');
+    r.rules.forEach(function (x) {
+      var li = el('li');
+      li.appendChild(el('span', 'cu-n', String(x.n)));
+      var rt = el('div', 'cu-rt');
+      rt.appendChild(el('h4', null, x.title));
+      rt.appendChild(meter(x.score));
+      rt.appendChild(el('span', 'cu-sn', x.score ? x.score + ' out of 5' : 'Not checked'));
+      li.appendChild(rt);
+      var p1 = el('p'); p1.appendChild(el('b', null, 'What we saw: ')); p1.appendChild(document.createTextNode(x.seen));
+      if (x.where) { p1.appendChild(document.createTextNode(' ')); p1.appendChild(link(x.where, 'See the page')); }
+      li.appendChild(p1);
+      if (x.fix) { var p2 = el('p'); p2.appendChild(el('b', null, x.score === 5 ? 'Keep doing: ' : 'The fix: ')); p2.appendChild(document.createTextNode(x.fix)); li.appendChild(p2); }
+      ol.appendChild(li);
+    });
+    s1.appendChild(ol); w.appendChild(s1);
+
+    var t = r.today || {}, p = r.proposed || {};
+    var s2 = el('div', 'cu-sec');
+    s2.appendChild(el('h3', null, 'How it is organised, and how it could be'));
+    var cols = el('div', 'cu-cols');
+    var a = el('div', 'cu-box'); a.appendChild(el('h4', null, 'Today'));
+    a.appendChild(el('h5', null, 'Kinds of content'));
+    (t.content_types || []).forEach(function (c) { var d = el('div', 'cu-item'); d.appendChild(el('b', null, c.name + (c.items ? ' · ' + c.items : ''))); d.appendChild(el('span', null, c.note)); a.appendChild(d); });
+    a.appendChild(el('h5', null, 'Lists to browse by'));
+    (t.browse_lists || []).forEach(function (c) { var d = el('div', 'cu-item'); d.appendChild(el('b', null, c.name)); if ((c.terms_seen || []).length) { var ch = el('div', 'cu-chips'); c.terms_seen.forEach(function (x) { ch.appendChild(el('i', null, x)); }); d.appendChild(ch); } if (c.note) d.appendChild(el('span', null, c.note)); a.appendChild(d); });
+    if ((t.main_problems || []).length) { a.appendChild(el('h5', null, 'What gets in a reader\'s way')); var up = el('ul'); t.main_problems.forEach(function (x) { up.appendChild(el('li', null, x)); }); a.appendChild(up); }
+    cols.appendChild(a);
+    var b = el('div', 'cu-box new'); b.appendChild(el('h4', null, 'What we propose'));
+    b.appendChild(el('h5', null, 'Content types and their fields'));
+    (p.content_types || []).forEach(function (c) { var d = el('div', 'cu-item'); d.appendChild(el('b', null, c.name)); d.appendChild(el('span', null, c.holds)); var ch = el('div', 'cu-chips'); (c.fields || []).forEach(function (x) { ch.appendChild(el('i', null, x)); }); d.appendChild(ch); b.appendChild(d); });
+    b.appendChild(el('p', 'cu-hint', 'Fields marked * are filled on every item.'));
+    b.appendChild(el('h5', null, 'Separate lists to browse by'));
+    (p.taxonomies || []).forEach(function (c) { var d = el('div', 'cu-item'); d.appendChild(el('b', null, c.name)); var ch = el('div', 'cu-chips'); (c.terms || []).forEach(function (x) { ch.appendChild(el('i', null, x)); }); d.appendChild(ch); if (c.note) d.appendChild(el('span', null, c.note)); b.appendChild(d); });
+    cols.appendChild(b);
+    s2.appendChild(cols); w.appendChild(s2);
+
+    var f = r.fixes || {};
+    var s3 = el('div', 'cu-sec');
+    s3.appendChild(el('h3', null, 'Your fixes, in three steps'));
+    [['This week', 'With what you already have. No new tool.', f.this_week], ['This month', 'Reorganise the library, with a few tools.', f.this_month], ['Later', 'A bigger step, once the rest is in place.', f.bigger_step]].forEach(function (g) {
+      if (!(g[2] || []).length) return;
+      var box = el('div', 'cu-fix'); box.appendChild(el('h4', null, g[0])); box.appendChild(el('p', 'cu-hint', g[1]));
+      var l = el('ol');
+      g[2].forEach(function (x) { var li = el('li'); li.appendChild(el('b', null, x.title)); li.appendChild(document.createTextNode(x.how)); var tg = el('div'); if (x.tool) tg.appendChild(el('span', 'cu-tag', 'Tool: ' + x.tool)); if (x.rule >= 1 && x.rule <= 10) tg.appendChild(el('span', 'cu-tag', 'Rule ' + x.rule)); if (tg.childNodes.length) li.appendChild(tg); l.appendChild(li); });
+      box.appendChild(l); s3.appendChild(box);
+    });
+    w.appendChild(s3);
+
+    var named = {}; (f.this_month || []).concat(f.this_week || [], f.bigger_step || []).forEach(function (x) { if (x.tool) named[x.tool.toLowerCase()] = 1; });
+    var tools = (r.tools_allowed || []).filter(function (x) { return Object.keys(named).some(function (n) { return n.indexOf(x.name.split(' (')[0].toLowerCase()) >= 0 || x.name.toLowerCase().indexOf(n) >= 0; }); });
+    if (tools.length) {
+      var s4 = el('div', 'cu-sec'); s4.appendChild(el('h3', null, 'The tools named above'));
+      s4.appendChild(el('p', 'cu-hint', 'We checked on 14 December 2026 that each one is maintained. Check again before you install, and take a backup first.'));
+      var tw = el('div', 'cu-tablewrap'), tb = el('table', 'cu-tools'), th = el('tr');
+      ['Tool', 'Price', 'What it does'].forEach(function (h) { var c = el('th', null, h); c.scope = 'col'; th.appendChild(c); });
+      tb.appendChild(el('thead', null, null, th)); var body = el('tbody');
+      tools.forEach(function (x) { var tr = el('tr'); var c = el('th', null, x.name); c.scope = 'row'; tr.appendChild(c); tr.appendChild(el('td', null, x.price)); tr.appendChild(el('td', null, x.does)); body.appendChild(tr); });
+      tb.appendChild(body); tw.appendChild(tb); s4.appendChild(tw); w.appendChild(s4);
+    }
+
+    var s5 = el('div', 'cu-sec'); s5.appendChild(el('h3', null, 'What next'));
+    s5.appendChild(el('p', null, 'Save this report and share it with whoever looks after your website. If you use Claude, copy the plan below into a new chat and it will walk you through the fixes one at a time.'));
+    var act = el('div', 'cu-actions');
+    var bp = el('button', 'btn', 'Print or save as PDF'); bp.type = 'button'; bp.addEventListener('click', function () { window.print(); });
+    var bc = el('button', 'btn ghost', 'Copy the plan for Claude'); bc.type = 'button';
+    var bl = el('button', 'btn ghost', 'Copy the link to this report'); bl.type = 'button';
+    var talk = el('a', 'btn ghost', 'Talk to us'); talk.href = '/#contact';
+    act.appendChild(bp); act.appendChild(bc); act.appendChild(bl); act.appendChild(talk); s5.appendChild(act);
+    var said = el('p', 'cu-hint'); said.setAttribute('role', 'status'); s5.appendChild(said);
+    var pre = el('div', 'cu-prompt', promptFor(r)); pre.hidden = true; pre.tabIndex = 0; pre.setAttribute('aria-label', 'The plan for Claude'); s5.appendChild(pre);
+    function copy(text, ok) { pre.hidden = false; (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { said.textContent = ok; }, function () { said.textContent = 'Copying is blocked in this browser. Select the text and copy it by hand.'; }); }
+    bc.addEventListener('click', function () { copy(pre.textContent, 'Copied. Paste it into a new chat with Claude.'); });
+    bl.addEventListener('click', function () { var u = location.origin + location.pathname + '?r=' + r.id; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { said.textContent = 'Link copied. The report is kept for 90 days.'; }, function () { said.textContent = u; }); });
+    w.appendChild(s5);
+
+    var s6 = el('div', 'cu-sec cu-small'); s6.appendChild(el('h3', null, 'What this check-up could not see'));
+    var un = el('ul'); (r.not_checked || []).forEach(function (x) { un.appendChild(el('li', null, x)); }); s6.appendChild(un);
+    s6.appendChild(el('p', null, 'We read ' + r.pages_read.length + ' pages. A person or a longer review would see more.'));
+    var pl = el('ul'); r.pages_read.forEach(function (x) { var li = el('li', null, x.kind + ': '); li.appendChild(link(x.address, x.address)); pl.appendChild(li); }); s6.appendChild(pl);
+    s6.appendChild(el('p', null, 'This report was written by an AI model (Claude) from those pages and can contain mistakes. Check it against your own site before acting on it.'));
+    w.appendChild(s6);
+
+    var c = r.cost || {}, m = c.models || {}, parts = [];
+    Object.keys(m).forEach(function (k) { parts.push(k + ': ' + m[k].input_tokens + ' tokens in, ' + m[k].output_tokens + ' out'); });
+    w.appendChild(el('p', 'cu-cost', 'Test information, hidden at launch. Firecrawl: ' + c.firecrawl_pages + ' pages, ' + c.firecrawl_credits + ' credits. Claude: about $' + c.claude_dollars + ' (' + parts.join('; ') + '). Time: ' + c.seconds + ' seconds.'));
+
+    out.hidden = false; run.hidden = true;
+    go.disabled = false; go.textContent = 'Run the check-up';
+    if (fresh) { try { history.replaceState(null, '', '?r=' + r.id); } catch (e) {} }
+    out.focus(); out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  function load(id, fresh) {
+    return fetch('/api/checkup/report?id=' + encodeURIComponent(id)).then(function (res) { return res.json().then(function (j) { if (!res.ok) throw new Error(j.error || 'We could not load that check-up.'); draw(j, fresh); }); });
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    err.hidden = true;
+    var site = $('site').value.trim();
+    if (!site) { fail('Please give the address of your website.'); $('site').focus(); return; }
+    go.disabled = true; go.textContent = 'Reading your library…';
+    out.hidden = true; steps.textContent = ''; run.hidden = false;
+    step('Starting');
+    run.scrollIntoView({ block: 'start' });
+    fetch('/api/checkup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ site: site, library: $('library').value.trim(), system: $('system').value, website: $('website').value }) })
+      .then(function (res) {
+        var type = res.headers.get('Content-Type') || '';
+        if (type.indexOf('ndjson') < 0) return res.json().then(function (j) { if (j.id) return load(j.id, true); throw new Error(j.error || 'Something went wrong. Please try again.'); });
+        var reader = res.body.getReader(), dec = new TextDecoder(), buf = '', finished = false;
+        function handle(line) {
+          if (!line.trim()) return;
+          var m; try { m = JSON.parse(line); } catch (e) { return; }
+          if (m.error) { finished = true; throw new Error(m.error); }
+          if (m.done) { finished = true; return load(m.id, true); }
+          if (m.step) step(m.step, m.page);
+        }
+        function pump() {
+          return reader.read().then(function (x) {
+            if (x.done) { if (!finished) throw new Error('The connection dropped before the report was ready. Please try again.'); return; }
+            buf += dec.decode(x.value, { stream: true });
+            var lines = buf.split('\n'); buf = lines.pop();
+            var chain = Promise.resolve();
+            lines.forEach(function (l) { chain = chain.then(function () { return handle(l); }); });
+            return chain.then(function () { if (!finished) return pump(); });
+          });
+        }
+        return pump();
+      })
+      .catch(function (e) { fail(e && e.message ? e.message : 'Something went wrong. Please try again.'); });
+  });
+
+  var q = new URLSearchParams(location.search).get('r');
+  if (q) load(q, false).catch(function (e) { fail(e.message); });
+})();

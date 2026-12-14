@@ -1,4 +1,6 @@
 // Serves the static site in public/ and sends www to the bare domain.
+// /api/checkup is the library check-up (see checkup.js).
+import { handleCheckup } from "./checkup.js";
 
 // Analytics: add Umami and Ahrefs Web Analytics to every HTML page as it is
 // served, so the generated pages themselves never need hand edits.
@@ -15,12 +17,13 @@ function withTracking(res) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.hostname === "www.thepowerofdocumentation.org") {
       url.hostname = "thepowerofdocumentation.org";
       return Response.redirect(url.toString(), 301);
     }
+    if (url.pathname.startsWith("/api/checkup")) return handleCheckup(req, env, ctx);
     // The site is one page now: old addresses go to their section.
     const moved = { "/power-tools": "/#tools", "/power-tools/": "/#tools", "/contact": "/#contact", "/contact/": "/#contact" };
     if (moved[url.pathname]) return Response.redirect(url.origin + moved[url.pathname], 301);

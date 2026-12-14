@@ -11,5 +11,14 @@
     "not_found_handling": "404-page",
     "run_worker_first": true
   },
+  // Library check-up (checkup.js). Its two keys are secrets set in the
+  // Cloudflare dashboard: FIRECRAWL_API_KEY and ANTHROPIC_API_KEY.
+  "kv_namespaces": [{ "binding": "CHECKUP_KV", "id": "b164afa7a05d425aa10a7816a03a7a02" }],
+  "vars": {
+    "CHECKUP_ENABLED": "on",        // "off" switches the check-up off
+    "CHECKUP_DAILY_CAP": "12",      // check-ups a day, all visitors together
+    "CHECKUP_PER_VISITOR": "4"      // check-ups a day for one visitor
+  },
+  "keep_vars": true,
   "observability": { "enabled": true }
 }

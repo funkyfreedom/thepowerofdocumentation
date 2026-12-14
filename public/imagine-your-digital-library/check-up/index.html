@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library check-up | The Power of Documentation</title>
+<meta name="description" content="Give the address of your online library. We read a few of its pages and tell you how it does against the ten rules for a digital library, with fixes you can make in the system you already have.">
+<link rel="canonical" href="https://thepowerofdocumentation.org/imagine-your-digital-library/check-up/">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Power of Documentation">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thepowerofdocumentation.org/imagine-your-digital-library/check-up/">
+<meta property="og:title" content="Library check-up">
+<meta property="og:description" content="Give the address of your online library. We read a few of its pages and tell you how it does against the ten rules for a digital library, with fixes you can make in the system you already have.">
+<meta property="og:image" content="https://thepowerofdocumentation.org/imagine-your-digital-library/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Library check-up">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Library check-up">
+<meta name="twitter:description" content="Give the address of your online library. We read a few of its pages and tell you how it does against the ten rules for a digital library, with fixes you can make in the system you already have.">
+<meta name="twitter:image" content="https://thepowerofdocumentation.org/imagine-your-digital-library/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1d2433">
+<link rel="stylesheet" href="/site.css?v=20261212b">
+<link rel="stylesheet" href="/imagine-your-digital-library/idl.css?v=20261212a">
+
+<link rel="stylesheet" href="/imagine-your-digital-library/check-up/checkup.css?v=20261214a">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt=""><span>The Power of Documentation</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" hidden><span class="bars" aria-hidden="true"></span><span class="vh">Menu</span></button>
+    <nav id="nav" aria-label="Main"><a href="/#sites">Projects</a><a href="/#tools">Power tools</a><a href="/imagine-your-digital-library/">Your digital library</a><a href="/open-data/">Open data scorecard</a><a href="/news/">News</a><a href="/about/">About</a><a href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero cu-hero">
+  <div class="wrap">
+    <p class="kicker"><a href="/imagine-your-digital-library/">Imagine your digital library</a></p>
+    <h1>Library check-up</h1>
+    <p class="lede">You already have an online library, on WordPress or another system, and you're keeping it. Give us its address. We read a few of its pages and tell you how it does against the <a href="/imagine-your-digital-library/ten-rules/">ten rules for a digital library</a>, with fixes you can make in the system you have.</p>
+    <p class="cu-test" role="note"><strong>Test version.</strong> This page is not public yet. Reports can contain mistakes: check them against your own site.</p>
+  </div>
+</section>
+
+<section class="cu-form-sec" id="start">
+  <div class="wrap cu-two">
+    <form id="f" class="form cu-form" novalidate>
+      <h2>Check your library</h2>
+      <label for="site">Your website</label>
+      <input id="site" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="https://your-centre.org" required aria-describedby="site-h">
+      <p class="cu-hint" id="site-h">The public address of your organisation or library.</p>
+      <label for="library">The page that lists your documents <span class="cu-opt">(optional)</span></label>
+      <input id="library" name="library" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://your-centre.org/publications/" aria-describedby="lib-h">
+      <p class="cu-hint" id="lib-h">Your library, publications, decisions or resources page. It helps us start in the right place.</p>
+      <label for="system">The system it runs on <span class="cu-opt">(optional)</span></label>
+      <select id="system" name="system">
+        <option value="">I don't know, please find out</option>
+        <option value="wordpress">WordPress</option>
+        <option value="drupal">Drupal</option>
+        <option value="omeka">Omeka</option>
+        <option value="dspace">DSpace</option>
+        <option value="uwazi">Uwazi</option>
+        <option value="other">Something else</option>
+      </select>
+      <p class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></p>
+      <button class="btn" id="go" type="submit">Run the check-up</button>
+      <p class="cu-hint">It takes one to two minutes. We read up to six public pages, the same ones any visitor can open. Please only check a library you work for or know well.</p>
+      <p class="cu-err" id="err" role="alert" hidden></p>
+    </form>
+    <div class="cu-side">
+      <h2>What you get</h2>
+      <ol class="cu-get">
+        <li><b>A score for each of the ten rules</b>, with what we saw on your pages.</li>
+        <li><b>A cleaner way to organise it</b>: the kinds of content, the details for each document, and the lists to browse by.</li>
+        <li><b>Fixes in three steps</b>: this week, this month, and later, for the system you already have.</li>
+      </ol>
+      <p class="cu-hint">Starting from scratch instead? <a href="/imagine-your-digital-library/">Imagine your digital library</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cu-run" id="run" hidden aria-live="polite">
+  <div class="wrap narrow">
+    <h2 id="run-h">Reading your library</h2>
+    <ol class="cu-steps" id="steps"></ol>
+    <p class="cu-hint">Keep this page open. The last step, writing the report, takes the longest.</p>
+  </div>
+</section>
+
+<section class="cu-report" id="report" hidden tabindex="-1" aria-label="Your check-up"></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>The Power of Documentation is an initiative by Daniel D'Esposito, made with Claude. The documents belong to the institutions that published them. The text of this site is public domain (CC0). <a href="/open-documents-policy/">Reuse and AI: our open documents policy</a>. Site files: <a href="https://github.com/funkyfreedom/thepowerofdocumentation">github.com/funkyfreedom/thepowerofdocumentation</a>.</p>
+    <p>Imagine your digital library: <a href="/imagine-your-digital-library/">the app and the templates</a> · <a href="/imagine-your-digital-library/ten-rules/">Ten rules for a digital library</a> · <a href="/imagine-your-digital-library/technical-guidelines/">Technical guidelines</a> · <a href="/imagine-your-digital-library/tool-setup/">Tool setup</a> · <a href="/open-your-documents/">Open documents checklist</a> · <a href="/#contact">Contact</a></p>
+    <p><strong>Accessibility.</strong> We built this site to work with a keyboard, screen readers, phone screens and 200% zoom, with high-contrast text, and we aim for WCAG 2.2 AA. If anything gets in your way, <a href="/#contact">tell us</a> and we'll fix it.</p>
+  </div>
+</footer>
+<aside class="stickycta" aria-label="Get in touch">
+  <div class="wrap">
+    <p>Want a second pair of eyes on your library? We're here to help.</p>
+    <a class="btn" href="/#contact">Reach out</a>
+  </div>
+</aside>
+<script src="/imagine-your-digital-library/check-up/checkup-page.js?v=20261214a" defer></script>
+<script src="/site.js?v=20261206c" defer></script>
+</body>
+</html>
