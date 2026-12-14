@@ -244,3 +244,17 @@
   var q = new URLSearchParams(location.search).get('r');
   if (q) load(q, false).catch(function (e) { fail(e.message); });
 })();
+
+// Before and after: switches by itself every few seconds, with a pause button.
+(function () {
+  var ba = document.getElementById('ba'); if (!ba) return;
+  var btns = ba.querySelectorAll('button[data-v]'), pause = document.getElementById('ba-pause');
+  var still = matchMedia('(prefers-reduced-motion:reduce)').matches, paused = still, timer = null;
+  function show(v) { ba.dataset.v = v; btns.forEach(function (b) { var on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); }
+  function tick() { show(ba.dataset.v === 'before' ? 'after' : 'before'); }
+  function run() { clearInterval(timer); if (!paused) timer = setInterval(tick, 4000); pause.textContent = paused ? 'Play' : 'Pause'; pause.setAttribute('aria-pressed', String(paused)); }
+  btns.forEach(function (b) { b.addEventListener('click', function () { paused = true; show(b.dataset.v); run(); }); });
+  pause.addEventListener('click', function () { paused = !paused; run(); });
+  show(still ? 'after' : 'before'); run();
+})();
+
