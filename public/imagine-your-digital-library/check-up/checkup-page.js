@@ -17,11 +17,9 @@
     if (/^https?:\/\//i.test(href)) { a.href = href; a.rel = 'noopener nofollow'; a.target = '_blank'; }
     return a;
   }
-  function meter(score) {
-    var m = el('span', 'cu-meter'); m.setAttribute('aria-hidden', 'true');
-    for (var i = 1; i <= 5; i++) m.appendChild(el('i', i <= score ? 'on' : ''));
-    return m;
-  }
+  var STATUS = { in_place: 'Already in place', quick_win: 'Quick win', high_potential: 'Biggest potential', later: 'For later', not_checked: 'Not visible from outside' };
+  var ORDER = ['in_place', 'quick_win', 'high_potential', 'later', 'not_checked'];
+  function pill(status) { return el('span', 'cu-pill ' + status, STATUS[status] || ''); }
   function fail(msg) {
     err.textContent = msg; err.hidden = false; go.disabled = false; go.textContent = 'Run the check-up'; run.hidden = true;
   }
@@ -36,26 +34,26 @@
   }
 
   var VERDICT = {
-    fix_what_you_have: 'Our advice: fix what you have',
-    fix_now_rebuild_later: 'Our advice: fix what you have now, and plan a rebuild later',
-    rebuild: 'Our advice: a rebuild would cost you less than the fixes'
+    fix_what_you_have: 'Good news: you can build on what you have',
+    fix_now_rebuild_later: 'Build on what you have now, and plan a fresh start later',
+    rebuild: 'A fresh start would be less work than the steps below'
   };
 
   function promptFor(r) {
     var L = [];
     L.push('I look after the online library of ' + r.library_name + ' (' + r.site + '). It runs on ' + r.system.name + ' and we are keeping that system.');
     L.push('A check-up against the ten rules for a digital library (https://thepowerofdocumentation.org/imagine-your-digital-library/ten-rules/) found this:');
-    r.rules.forEach(function (x) { if (x.score) L.push('- Rule ' + x.n + ', ' + x.title + ': ' + x.score + ' out of 5. ' + x.seen); });
+    r.rules.forEach(function (x) { if (x.status !== 'not_checked') L.push('- Rule ' + x.n + ', ' + x.title + ' (' + STATUS[x.status].toLowerCase() + '): ' + x.seen); });
     var p = r.proposed || {};
     if ((p.content_types || []).length) { L.push(''); L.push('Proposed content types:'); p.content_types.forEach(function (c) { L.push('- ' + c.name + ': ' + c.holds + ' Fields: ' + (c.fields || []).join(', ')); }); }
     if ((p.taxonomies || []).length) { L.push(''); L.push('Proposed browse lists:'); p.taxonomies.forEach(function (t) { L.push('- ' + t.name + ': ' + (t.terms || []).join(', ')); }); }
     var f = r.fixes || {};
-    L.push(''); L.push('Fixes planned:');
-    [['This week', f.this_week], ['This month', f.this_month], ['Later', f.bigger_step]].forEach(function (g) {
+    L.push(''); L.push('Steps planned:');
+    [['Quick win', f.this_week], ['Biggest potential', f.this_month], ['For later', f.bigger_step]].forEach(function (g) {
       (g[1] || []).forEach(function (x) { L.push('- ' + g[0] + ': ' + x.title + '. ' + x.how + (x.tool ? ' Tool: ' + x.tool + '.' : '')); });
     });
     L.push('');
-    L.push('Please help me carry these out, one fix at a time, starting with the first fix for this week. I am not technical. Before each step, tell me which screen to open and what I should see there, and wait for me to confirm or send a screenshot. Before anything that changes addresses or moves documents, tell me how to make a backup and how to undo the change. Check the report against what I show you: it was written from a small sample and can be wrong.');
+    L.push('Please help me carry these out, one step at a time, starting with the first quick win. I am not technical. Before each step, tell me which screen to open and what I should see there, and wait for me to confirm or send a screenshot. Before anything that changes addresses or moves documents, tell me how to make a backup and how to undo the change. Check the report against what I show you: it was written from a small sample and can be wrong.');
     return L.join('\n');
   }
 
@@ -78,9 +76,11 @@
     fact('Checked on', new Date(r.created).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
     left.appendChild(facts);
     head.appendChild(left);
-    var sc = el('div', 'cu-score');
-    sc.appendChild(el('b', null, r.overall == null ? 'n/a' : String(r.overall)));
-    sc.appendChild(el('span', null, 'out of 5, across the ' + r.rules_scored + ' rules we could check'));
+    var c0 = r.counts || {}, sc = el('div', 'cu-score');
+    sc.appendChild(el('b', null, String(c0.quick_win || 0)));
+    sc.appendChild(el('span', 'cu-big', (c0.quick_win === 1 ? 'quick win' : 'quick wins') + ' to start with'));
+    if (c0.high_potential) sc.appendChild(el('span', null, c0.high_potential + ' with bigger potential'));
+    if (c0.in_place) sc.appendChild(el('span', null, c0.in_place + ' already in place'));
     head.appendChild(sc);
     w.appendChild(head);
 
@@ -88,42 +88,34 @@
     if (v.choice) { var vb = el('div', 'cu-verdict'); vb.appendChild(el('h3', null, VERDICT[v.choice] || 'Our advice')); vb.appendChild(el('p', null, v.why)); w.appendChild(vb); }
 
     if ((r.strengths || []).length) {
-      var s0 = el('div', 'cu-sec'); s0.appendChild(el('h3', null, 'What already works'));
+      var s0 = el('div', 'cu-sec cu-works'); s0.appendChild(el('h3', null, 'What already works'));
       var ul0 = el('ul'); r.strengths.forEach(function (x) { ul0.appendChild(el('li', null, x)); }); s0.appendChild(ul0); w.appendChild(s0);
     }
 
-    var s1 = el('div', 'cu-sec');
-    s1.appendChild(el('h3', null, 'Rule by rule'));
-    s1.appendChild(el('p', 'cu-hint', 'Five red bars means the rule is fully met. No bars means we could not check it from outside.'));
-    var ol = el('ol', 'cu-rules');
-    r.rules.forEach(function (x) {
-      var li = el('li');
-      li.appendChild(el('span', 'cu-n', String(x.n)));
-      var rt = el('div', 'cu-rt');
-      rt.appendChild(el('h4', null, x.title));
-      rt.appendChild(meter(x.score));
-      rt.appendChild(el('span', 'cu-sn', x.score ? x.score + ' out of 5' : 'Not checked'));
-      li.appendChild(rt);
-      var p1 = el('p'); p1.appendChild(el('b', null, 'What we saw: ')); p1.appendChild(document.createTextNode(x.seen));
-      if (x.where) { p1.appendChild(document.createTextNode(' ')); p1.appendChild(link(x.where, 'See the page')); }
-      li.appendChild(p1);
-      if (x.fix) { var p2 = el('p'); p2.appendChild(el('b', null, x.score === 5 ? 'Keep doing: ' : 'The fix: ')); p2.appendChild(document.createTextNode(x.fix)); li.appendChild(p2); }
-      ol.appendChild(li);
+    var f = r.fixes || {};
+    var s3 = el('div', 'cu-sec');
+    s3.appendChild(el('h3', null, 'Your wins, in three steps'));
+    [['quick_win', 'Quick wins: start here', 'Small steps with what you already have. You will see the result within days.', f.this_week], ['high_potential', 'Your biggest potential: do these next', 'These change the most for your readers. Take them one at a time.', f.this_month], ['later', 'For later', 'A bigger step, once the rest is in place.', f.bigger_step]].forEach(function (g) {
+      if (!(g[3] || []).length) return;
+      var box = el('div', 'cu-fix ' + g[0]); box.appendChild(el('h4', null, g[1])); box.appendChild(el('p', 'cu-hint', g[2]));
+      var l = el('ol');
+      g[3].forEach(function (x) { var li = el('li'); li.appendChild(el('b', null, x.title)); li.appendChild(document.createTextNode(x.how)); var tg = el('div'); if (x.tool) tg.appendChild(el('span', 'cu-tag', 'Tool: ' + x.tool)); if (x.rule >= 1 && x.rule <= 10) tg.appendChild(el('span', 'cu-tag', 'Rule ' + x.rule)); if (tg.childNodes.length) li.appendChild(tg); l.appendChild(li); });
+      box.appendChild(l); s3.appendChild(box);
     });
-    s1.appendChild(ol); w.appendChild(s1);
+    w.appendChild(s3);
 
     var t = r.today || {}, p = r.proposed || {};
     var s2 = el('div', 'cu-sec');
-    s2.appendChild(el('h3', null, 'How it is organised, and how it could be'));
+    s2.appendChild(el('h3', null, 'How it is organised today, and where it can go'));
+    if ((t.reader_gains || []).length) { s2.appendChild(el('p', null, 'Once these steps are in place, your readers will be able to:')); var ug = el('ul', 'cu-gains'); t.reader_gains.forEach(function (x) { ug.appendChild(el('li', null, x)); }); s2.appendChild(ug); }
     var cols = el('div', 'cu-cols');
     var a = el('div', 'cu-box'); a.appendChild(el('h4', null, 'Today'));
     a.appendChild(el('h5', null, 'Kinds of content'));
     (t.content_types || []).forEach(function (c) { var d = el('div', 'cu-item'); d.appendChild(el('b', null, c.name + (c.items ? ' · ' + c.items : ''))); d.appendChild(el('span', null, c.note)); a.appendChild(d); });
     a.appendChild(el('h5', null, 'Lists to browse by'));
     (t.browse_lists || []).forEach(function (c) { var d = el('div', 'cu-item'); d.appendChild(el('b', null, c.name)); if ((c.terms_seen || []).length) { var ch = el('div', 'cu-chips'); c.terms_seen.forEach(function (x) { ch.appendChild(el('i', null, x)); }); d.appendChild(ch); } if (c.note) d.appendChild(el('span', null, c.note)); a.appendChild(d); });
-    if ((t.main_problems || []).length) { a.appendChild(el('h5', null, 'What gets in a reader\'s way')); var up = el('ul'); t.main_problems.forEach(function (x) { up.appendChild(el('li', null, x)); }); a.appendChild(up); }
     cols.appendChild(a);
-    var b = el('div', 'cu-box new'); b.appendChild(el('h4', null, 'What we propose'));
+    var b = el('div', 'cu-box new'); b.appendChild(el('h4', null, 'Where it can go'));
     b.appendChild(el('h5', null, 'Content types and their fields'));
     (p.content_types || []).forEach(function (c) { var d = el('div', 'cu-item'); d.appendChild(el('b', null, c.name)); d.appendChild(el('span', null, c.holds)); var ch = el('div', 'cu-chips'); (c.fields || []).forEach(function (x) { ch.appendChild(el('i', null, x)); }); d.appendChild(ch); b.appendChild(d); });
     b.appendChild(el('p', 'cu-hint', 'Fields marked * are filled on every item.'));
@@ -132,17 +124,24 @@
     cols.appendChild(b);
     s2.appendChild(cols); w.appendChild(s2);
 
-    var f = r.fixes || {};
-    var s3 = el('div', 'cu-sec');
-    s3.appendChild(el('h3', null, 'Your fixes, in three steps'));
-    [['This week', 'With what you already have. No new tool.', f.this_week], ['This month', 'Reorganise the library, with a few tools.', f.this_month], ['Later', 'A bigger step, once the rest is in place.', f.bigger_step]].forEach(function (g) {
-      if (!(g[2] || []).length) return;
-      var box = el('div', 'cu-fix'); box.appendChild(el('h4', null, g[0])); box.appendChild(el('p', 'cu-hint', g[1]));
-      var l = el('ol');
-      g[2].forEach(function (x) { var li = el('li'); li.appendChild(el('b', null, x.title)); li.appendChild(document.createTextNode(x.how)); var tg = el('div'); if (x.tool) tg.appendChild(el('span', 'cu-tag', 'Tool: ' + x.tool)); if (x.rule >= 1 && x.rule <= 10) tg.appendChild(el('span', 'cu-tag', 'Rule ' + x.rule)); if (tg.childNodes.length) li.appendChild(tg); l.appendChild(li); });
-      box.appendChild(l); s3.appendChild(box);
+    var s1 = el('div', 'cu-sec');
+    s1.appendChild(el('h3', null, 'The ten rules, one by one'));
+    s1.appendChild(el('p', 'cu-hint', 'What we saw for each rule, starting with what is already in place.'));
+    var ol = el('ul', 'cu-rules');
+    r.rules.slice().sort(function (x, y) { return ORDER.indexOf(x.status) - ORDER.indexOf(y.status) || x.n - y.n; }).forEach(function (x) {
+      var li = el('li');
+      li.appendChild(el('span', 'cu-n', String(x.n)));
+      var rt = el('div', 'cu-rt');
+      rt.appendChild(el('h4', null, x.title));
+      rt.appendChild(pill(x.status));
+      li.appendChild(rt);
+      var p1 = el('p'); p1.appendChild(el('b', null, 'What we saw: ')); p1.appendChild(document.createTextNode(x.seen));
+      if (x.where) { p1.appendChild(document.createTextNode(' ')); p1.appendChild(link(x.where, 'See the page')); }
+      li.appendChild(p1);
+      if (x.fix) { var p2 = el('p'); p2.appendChild(el('b', null, x.status === 'in_place' ? 'Keep doing: ' : x.status === 'not_checked' ? 'Worth a look: ' : 'The win: ')); p2.appendChild(document.createTextNode(x.fix)); li.appendChild(p2); }
+      ol.appendChild(li);
     });
-    w.appendChild(s3);
+    s1.appendChild(ol); w.appendChild(s1);
 
     var named = {}; (f.this_month || []).concat(f.this_week || [], f.bigger_step || []).forEach(function (x) { if (x.tool) named[x.tool.toLowerCase()] = 1; });
     var tools = (r.tools_allowed || []).filter(function (x) { return Object.keys(named).some(function (n) { return n.indexOf(x.name.split(' (')[0].toLowerCase()) >= 0 || x.name.toLowerCase().indexOf(n) >= 0; }); });
@@ -157,7 +156,7 @@
     }
 
     var s5 = el('div', 'cu-sec'); s5.appendChild(el('h3', null, 'What next'));
-    s5.appendChild(el('p', null, 'Save this report and share it with whoever looks after your website. If you use Claude, copy the plan below into a new chat and it will walk you through the fixes one at a time.'));
+    s5.appendChild(el('p', null, 'Save this report and share it with whoever looks after your website. If you use Claude, copy the plan below into a new chat and it will walk you through the steps one at a time.'));
     var act = el('div', 'cu-actions');
     var bp = el('button', 'btn', 'Print or save as PDF'); bp.type = 'button'; bp.addEventListener('click', function () { window.print(); });
     var bc = el('button', 'btn ghost', 'Copy the plan for Claude'); bc.type = 'button';
@@ -171,7 +170,7 @@
     bl.addEventListener('click', function () { var u = location.origin + location.pathname + '?r=' + r.id; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { said.textContent = 'Link copied. The report is kept for 90 days.'; }, function () { said.textContent = u; }); });
     w.appendChild(s5);
 
-    var s6 = el('div', 'cu-sec cu-small'); s6.appendChild(el('h3', null, 'What this check-up could not see'));
+    var s6 = el('div', 'cu-sec cu-small'); s6.appendChild(el('h3', null, 'What this check-up did not look at'));
     var un = el('ul'); (r.not_checked || []).forEach(function (x) { un.appendChild(el('li', null, x)); }); s6.appendChild(un);
     s6.appendChild(el('p', null, 'We read ' + r.pages_read.length + ' pages. A person or a longer review would see more.'));
     var pl = el('ul'); r.pages_read.forEach(function (x) { var li = el('li', null, x.kind + ': '); li.appendChild(link(x.address, x.address)); pl.appendChild(li); }); s6.appendChild(pl);

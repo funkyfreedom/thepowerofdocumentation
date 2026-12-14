@@ -1,5 +1,5 @@
 // Library check-up: reads a small sample of a library's website and has Claude
-// score it against the ten rules and propose fixes that keep the system the
+// look at it through the ten rules and propose wins that keep the system the
 // library already has.
 //
 // Needs two secrets on the Worker: FIRECRAWL_API_KEY and ANTHROPIC_API_KEY.
@@ -287,22 +287,22 @@ const REPORT_TOOL = {
       size: str("What we could tell about the size of the collection, with the numbers found and where they come from. Say so if we could not tell.", 300),
       closest_template: { type: "string", enum: TEMPLATES.map(t => t[0]) },
       rules: list({
-        type: "object", required: ["n", "score", "seen", "fix"],
+        type: "object", required: ["n", "status", "seen", "fix"],
         properties: {
           n: { type: "integer", minimum: 1, maximum: 10 },
-          score: { type: "integer", minimum: 0, maximum: 5, description: "1 = not met, 5 = fully met, 0 = we could not check this from outside." },
-          seen: str("What we saw, specific to this site: page names, counts, examples. One or two sentences.", 360),
+          status: { type: "string", enum: ["in_place", "quick_win", "high_potential", "later", "not_checked"], description: "in_place = already met or nearly met. quick_win = a gain they can get in days with what they already have. high_potential = the biggest gain for readers, a few weeks of work, perhaps with a tool. later = worth doing, harder, or it depends on other steps. not_checked = cannot be seen from outside." },
+          seen: str("What we saw, specific to this site: page names, counts, examples. One or two neutral sentences that start with what is there.", 360),
           where: str("The address of the sampled page that shows it best, copied exactly from the pages read. Leave empty if none."),
-          fix: str("The one most useful fix for this rule on this site, in the system they have. One or two sentences. For a score of 5, what to keep doing.", 360)
+          fix: str("The win: the one most useful step for this rule on this site, in the system they have, and what readers gain from it. One or two sentences. For in_place, what to keep doing.", 360)
         }
       }, "Exactly ten entries, one per rule, in order.", 10),
-      strengths: list(str("", 200), "Up to three things this library already does well.", 3),
+      strengths: list(str("", 200), "Three things this library already does well, specific and earned.", 4),
       today: {
-        type: "object", required: ["content_types", "browse_lists", "main_problems"],
+        type: "object", required: ["content_types", "browse_lists", "reader_gains"],
         properties: {
           content_types: list({ type: "object", required: ["name", "note"], properties: { name: str("", 60), items: str("Count if known, with its source, else empty.", 60), note: str("What it is used for today.", 200) } }, "The kinds of content the site has today.", 8),
-          browse_lists: list({ type: "object", required: ["name", "note"], properties: { name: str("", 60), terms_seen: list(str("", 50), "", 10), note: str("What is mixed up or missing in it, if anything.", 220) } }, "The lists people can browse by today (categories, tags, menus).", 6),
-          main_problems: list(str("", 220), "The three or four problems that matter most for a reader looking for a document.", 4)
+          browse_lists: list({ type: "object", required: ["name", "note"], properties: { name: str("", 60), terms_seen: list(str("", 50), "", 10), note: str("What it holds today and what would make it clearer, in neutral words.", 220) } }, "The lists people can browse by today (categories, tags, menus).", 6),
+          reader_gains: list(str("", 220), "Three or four things a reader looking for a document will be able to do once the wins are in place, each starting with a verb.", 4)
         }
       },
       proposed: {
@@ -315,14 +315,14 @@ const REPORT_TOOL = {
       fixes: {
         type: "object", required: ["this_week", "this_month", "bigger_step"],
         properties: {
-          this_week: list({ type: "object", required: ["title", "how"], properties: { title: str("", 80), how: str("Concrete steps with what they already have, no new tool.", 320), rule: { type: "integer" } } }, "Three or four fixes that need no new tool.", 4),
-          this_month: list({ type: "object", required: ["title", "how"], properties: { title: str("", 80), how: str("Concrete steps.", 320), tool: str("A tool from the allowed list for their system, or empty.", 60), rule: { type: "integer" } } }, "Three to five fixes that reorganise the library, with tools where they help.", 5),
-          bigger_step: list({ type: "object", required: ["title", "how"], properties: { title: str("", 80), how: str("", 320) } }, "One or two larger steps for later.", 2)
+          this_week: list({ type: "object", required: ["title", "how"], properties: { title: str("", 80), how: str("Concrete steps with what they already have, no new tool.", 320), rule: { type: "integer" } } }, "Quick wins: three or four steps that need no new tool and show a result within days.", 4),
+          this_month: list({ type: "object", required: ["title", "how"], properties: { title: str("", 80), how: str("Concrete steps.", 320), tool: str("A tool from the allowed list for their system, or empty.", 60), rule: { type: "integer" } } }, "Biggest potential: three to five steps that reorganise the library, with tools where they help.", 5),
+          bigger_step: list({ type: "object", required: ["title", "how"], properties: { title: str("", 80), how: str("", 320) } }, "For later: one or two larger steps.", 2)
         }
       },
       verdict: {
         type: "object", required: ["choice", "why"],
-        properties: { choice: { type: "string", enum: ["fix_what_you_have", "fix_now_rebuild_later", "rebuild"] }, why: str("Two sentences, honest, in terms of the effort for one documentalist.", 360) }
+        properties: { choice: { type: "string", enum: ["fix_what_you_have", "fix_now_rebuild_later", "rebuild"] }, why: str("Two sentences, honest and encouraging, in terms of the effort for one documentalist.", 360) }
       },
       not_checked: list(str("", 200), "What this check-up could not see from a small sample read from outside.", 6)
     }
@@ -335,7 +335,7 @@ function reportSystem(sysKey) {
     "You are a senior documentalist reviewing the online library of a small organisation: a human rights centre, a court, a university institute, an NGO documentation centre. One or two people look after it and there is no technical team. They will keep the system they have. Your review helps them organise and show their documents better inside that system.",
     DATA_RULE,
     "",
-    "Score the library against these ten rules:",
+    "Look at the library through these ten rules:",
     ...RULES.map((r, i) => (i + 1) + ". " + r[0] + ". " + r[1]),
     "",
     "Their system: " + s.name + ".",
@@ -345,13 +345,17 @@ function reportSystem(sysKey) {
     "How to judge:",
     "- You saw a small sample: the home page, one or two list pages, up to three document pages, plus the sitemap, robots.txt and, for WordPress, what its public content API reports. Base every statement on that evidence and say which page shows it.",
     "- Use only numbers that appear in the evidence, and say where each comes from. Never estimate a count.",
-    "- Score 0 when a rule cannot be judged from outside. Rule 8 (harm) is usually 0 unless the sample shows named victims, witnesses or children; then describe the risk without repeating any name.",
-    "- A documents list that links straight to PDF files, with no page per document, scores 1 on rule 1 and at most 2 on rule 2.",
+    "- Give each rule a status, never a mark. Use not_checked when a rule cannot be judged from outside. Rule 8 (harm) is usually not_checked unless the sample shows named victims, witnesses or children. Then describe the risk without repeating any name.",
+    "- in_place has to be earned: use it only when the evidence shows the rule is met or nearly met.",
+    "- A documents list that links straight to PDF files, with no page per document, is never in_place for rules 1 and 2.",
+    "- Aim for two to four quick wins. Choose the steps with the most visible result for the least work.",
     "- Faceted browsing with counts is the standard for rule 5 and rule 6.",
     "- Propose content types and browse lists from their own documents, using terms seen in the sample. Keep it small enough for one person to maintain.",
-    "- Fixes for this week use only what they already have. Fixes for this month may use the tools listed above.",
+    "- Quick wins (this_week) use only what they already have. Biggest potential (this_month) may use the tools listed above. The status of a rule should match where its step sits.",
     "- The verdict is honest. Most libraries should fix what they have. Choose rebuild only when the fixes would cost more than starting again.",
-    "- Do not judge the organisation's work, its staff or its choice of system. Be kind and specific.",
+    "- Do not judge the organisation's work, its staff or its choice of system.",
+    "",
+    "Tone: this report must make a busy documentalist want to start. Open from what works. Describe every gap as something to gain: say what is there today, then the step, then what readers will be able to do. Never use words such as problem, fault, fails, lacks, poor, bad, wrong, weak, mess, confusing or missing. Stay truthful: do not praise what the evidence does not show, and do not hide a gap. State it plainly as the next win.",
     "",
     "How to write: plain words a non-technical documentalist understands, short sentences, British spelling, address the reader as \"you\". No dashes used as punctuation, no semicolons, no marketing words, no \"not X but Y\" constructions. Explain any technical term in a few words the first time."
   ].join("\n");
@@ -442,21 +446,22 @@ async function runCheckup(input, env, emit, cost) {
   // tidy the answer: ten rules in order, addresses only from pages we read
   const byN = {};
   for (const r of Array.isArray(raw.rules) ? raw.rules : []) if (r && r.n >= 1 && r.n <= 10 && !byN[r.n]) byN[r.n] = r;
+  const STATUS = ["in_place", "quick_win", "high_potential", "later", "not_checked"];
   const rules = RULES.map((R, i) => {
-    const r = byN[i + 1] || { score: 0, seen: "We could not check this rule.", fix: "" };
-    return { n: i + 1, title: R[0], score: Math.max(0, Math.min(5, Math.round(Number(r.score) || 0))), seen: r.seen || "", fix: r.fix || "", where: pagesRead.includes(r.where) ? r.where : "" };
+    const r = byN[i + 1] || { status: "not_checked", seen: "We could not see this from outside.", fix: "" };
+    return { n: i + 1, title: R[0], status: STATUS.includes(r.status) ? r.status : "not_checked", seen: r.seen || "", fix: r.fix || "", where: pagesRead.includes(r.where) ? r.where : "" };
   });
-  const scored = rules.filter(r => r.score > 0);
-  const overall = scored.length ? Math.round(scored.reduce((a, r) => a + r.score, 0) / scored.length * 10) / 10 : null;
+  const counts = {};
+  for (const k of STATUS) counts[k] = rules.filter(r => r.status === k).length;
   let dollars = 0;
   for (const [m, u] of Object.entries(cost.models)) { const p = PRICE[m] || [0, 0]; dollars += u.input_tokens / 1e6 * p[0] + u.output_tokens / 1e6 * p[1]; }
   const tpl = TEMPLATES.find(t => t[0] === raw.closest_template);
   return {
-    version: 1, created: new Date().toISOString(), site: site.href, host: site.hostname,
+    version: 2, created: new Date().toISOString(), site: site.href, host: site.hostname,
     system: { key: system.key, name: SYSTEMS[system.key].name, evidence: raw.system_evidence || "" },
     library_name: raw.library_name || site.hostname, what_it_is: raw.what_it_is || "", size: raw.size || "",
     template: tpl ? { slug: tpl[0], name: tpl[1] } : null,
-    overall, rules_scored: scored.length, rules,
+    counts, rules,
     strengths: raw.strengths || [], today: raw.today || {}, proposed: raw.proposed || {}, fixes: raw.fixes || {},
     verdict: raw.verdict || {}, not_checked: raw.not_checked || [],
     tools_allowed: SYSTEMS[system.key].tools.map(t => ({ name: t[0], price: t[1], does: t[2] })),

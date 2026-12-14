@@ -30,9 +30,10 @@
 .cu-facts{margin:14px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:16px;max-width:76ch}
 .cu-facts dt{color:var(--muted)}
 .cu-facts dd{margin:0}
-.cu-score{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:18px 22px;text-align:center;min-width:190px}
-.cu-score b{display:block;font-size:54px;line-height:1;letter-spacing:-.02em}
-.cu-score span{display:block;font-size:15px;color:var(--muted);margin-top:6px}
+.cu-score{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:18px 22px;text-align:center;min-width:210px}
+.cu-score b{display:block;font-size:60px;line-height:1;letter-spacing:-.02em;color:#1f5a32}
+.cu-score span{display:block;font-size:15px;color:var(--muted);margin-top:4px}
+.cu-score .cu-big{font-size:18px;font-weight:700;color:var(--ink);margin:6px 0 8px}
 .cu-verdict{margin:26px 0 0;background:var(--ink);color:#fff;border-radius:14px;padding:20px 24px}
 .cu-verdict h3{margin:0 0 6px;font-size:22px;color:#fff}
 .cu-verdict p{margin:0;max-width:76ch;color:#e6e9f0}
@@ -45,10 +46,16 @@
 .cu-n{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;grid-row:1/4}
 .cu-rt{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .cu-rt h4{margin:0;font-size:19px}
-.cu-meter{display:inline-flex;gap:3px;vertical-align:middle}
-.cu-meter i{display:block;width:11px;height:19px;border-radius:2px;background:#eadfd9;border:1px solid #d9c7bf}
-.cu-meter i.on{background:#b4232a;border-color:#b4232a}
-.cu-sn{font-weight:700;font-size:15.5px}
+.cu-pill{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:2px 12px;border:2px solid var(--ink);background:#fff;color:var(--ink)}
+.cu-pill.in_place{background:#1f5a32;border-color:#1f5a32;color:#fff}
+.cu-pill.quick_win{background:var(--ink);color:#fff}
+.cu-pill.high_potential{background:#fff3d6;border-color:#7a5c12;color:#4d3a0a}
+.cu-pill.later,.cu-pill.not_checked{border-color:#8a8f9c;color:var(--muted);font-weight:600}
+.cu-works{background:#fff;border:2px solid #1f5a32;border-radius:14px;padding:18px 24px;margin-top:26px}
+.cu-works ul,.cu-gains{margin:8px 0 0;padding-left:22px}
+.cu-works li,.cu-gains li{margin:0 0 6px}
+.cu-gains{margin-bottom:18px}
+.cu-fix.quick_win{border:2px solid var(--ink)}
 .cu-rules p{margin:4px 0 0;grid-column:2}
 .cu-rules p b{font-weight:700}
 .cu-rules a{font-size:15px;overflow-wrap:anywhere}
@@ -83,8 +90,8 @@
 .cu-cost{margin-top:28px;padding:12px 16px;border:2px dashed var(--acc);border-radius:10px;background:#fff;font-size:15px}
 @media (max-width:860px){
   .cu-two,.cu-cols,.cu-head{grid-template-columns:minmax(0,1fr)}
-  .cu-score{text-align:left;display:flex;align-items:baseline;gap:12px;min-width:0}
-  .cu-score b{font-size:40px}
+  .cu-score{text-align:left;min-width:0}
+  .cu-score{display:block}.cu-score b{font-size:44px;display:inline-block;margin-right:10px}.cu-score .cu-big{display:inline-block}
   .cu-rules>li{grid-template-columns:36px minmax(0,1fr);padding:16px 14px}
   .cu-n{width:30px;height:30px;font-size:15px}
   .cu-facts{grid-template-columns:minmax(0,1fr)}
@@ -97,5 +104,5 @@
   .cu-rules>li,.cu-item,.cu-fix li,.cu-box{break-inside:avoid}
   .cu-verdict{background:#fff;color:#000;border:2px solid #000}
   .cu-verdict h3,.cu-verdict p{color:#000}
-  .cu-meter i.on{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .cu-pill{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }

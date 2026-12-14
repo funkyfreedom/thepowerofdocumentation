@@ -32,7 +32,7 @@ export const SYSTEMS = {
     name: "WordPress",
     notes: [
       "Documents belong in their own content type (a custom post type such as Document, Report or Decision), never as Posts mixed with news, and never as bare files in the Media Library.",
-      "Each way to browse is its own custom taxonomy (Type, Theme, Country, Year, Language). One Categories list holding all of these at once is the most common fault.",
+      "Each way to browse is its own custom taxonomy (Type, Theme, Country, Year, Language). Many sites start with one Categories list holding all of these at once. Splitting it is often the biggest gain.",
       "Fields such as date of the document, author body, language and document number are custom fields on the content type, filled for every item.",
       "The permalink setting decides the addresses. Changing it later needs redirects for every old address.",
       "WordPress has had a built-in sitemap at /wp-sitemap.xml since version 5.5."
