@@ -177,9 +177,11 @@
     s6.appendChild(el('p', null, 'This report was written by an AI model (Claude) from those pages and can contain mistakes. Check it against your own site before acting on it.'));
     w.appendChild(s6);
 
-    var c = r.cost || {}, m = c.models || {}, parts = [];
-    Object.keys(m).forEach(function (k) { parts.push(k + ': ' + m[k].input_tokens + ' tokens in, ' + m[k].output_tokens + ' out'); });
-    w.appendChild(el('p', 'cu-cost', 'Test information, hidden at launch. Firecrawl: ' + c.firecrawl_pages + ' pages, ' + c.firecrawl_credits + ' credits. Claude: about $' + c.claude_dollars + ' (' + parts.join('; ') + '). Time: ' + c.seconds + ' seconds.'));
+    if (/[?&]debug=1/.test(location.search)) {
+      var c = r.cost || {}, m = c.models || {}, parts = [];
+      Object.keys(m).forEach(function (k) { parts.push(k + ': ' + m[k].input_tokens + ' tokens in, ' + m[k].output_tokens + ' out'); });
+      w.appendChild(el('p', 'cu-cost', 'Cost of this check-up. Firecrawl: ' + c.firecrawl_pages + ' pages, ' + c.firecrawl_credits + ' credits. Claude: about $' + c.claude_dollars + ' (' + parts.join('; ') + '). Time: ' + c.seconds + ' seconds.'));
+    }
 
     out.hidden = false; run.hidden = true;
     go.disabled = false; go.textContent = 'Run the check-up';

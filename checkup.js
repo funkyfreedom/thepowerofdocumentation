@@ -500,7 +500,7 @@ export async function handleCheckup(req, env, ctx) {
   if (url.pathname !== "/api/checkup" || req.method !== "POST") return json({ error: "Not found." }, 404);
   if (req.headers.get("Origin") && req.headers.get("Origin") !== url.origin) return json({ error: "Not allowed." }, 403);
   if (env.CHECKUP_ENABLED === "off") return json({ error: "The check-up is switched off for now." }, 503);
-  if (!env.FIRECRAWL_API_KEY || !env.ANTHROPIC_API_KEY || !env.CHECKUP_KV) return json({ error: "The check-up is not set up yet: its keys are missing." }, 503);
+  if (!env.FIRECRAWL_API_KEY || !env.ANTHROPIC_API_KEY || !env.CHECKUP_KV) return json({ error: "The check-up is not open yet. Please come back soon." }, 503);
 
   let body; try { body = await req.json(); } catch { return json({ error: "We couldn't read the form." }, 400); }
   if (body.website) return json({ error: "Not allowed." }, 400); // hidden field only robots fill in
