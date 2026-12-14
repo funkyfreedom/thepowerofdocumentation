@@ -4,7 +4,7 @@ The website at [thepowerofdocumentation.org](https://thepowerofdocumentation.org
 
 It makes one argument. With AI tools, anyone can now build search, libraries and charts on top of a document collection very quickly. What can't be made up is the raw documentation: the full texts, the PDFs, the dates and case numbers. Institutions that publish their records openly and completely make all of this possible. The site thanks HURIDOCS for Uwazi, the open-source software behind two of the collections used.
 
-It's the home page for six sites built that way. All six are free to read, quote and link to; none is offered for wholesale copying. Their source documents belong to the institutions that published them.
+It's the home page for eight sites built that way. All eight are free to read, quote and link to; none is offered for wholesale copying. Their source documents belong to the institutions that published them.
 
 | Site | Code | Sources |
 |---|---|---|
@@ -14,6 +14,8 @@ It's the home page for six sites built that way. All six are free to read, quote
 | [Anti-Slavery Case Law](https://antislaverycaselaw.org) | | |
 | [Strasbourg Record](https://strasbourgrecord.org) (preview) | | |
 | [World Trade Record](https://worldtraderecord.org) (preview) | | |
+| [Asia Climate Atlas](https://asiaclimateatlas.org) (with Nonprofit Builder) | | |
+| [Opening Closed Societies](https://openingclosedsocieties.org) (independent tribute; kept out of search engines, so not in llms.txt) | | |
 
 The site is one page. The 36 power tools are a section of the home page (`#tools`), with screenshots in `public/img/tools/`. The old `/power-tools/` and `/contact/` addresses are redirected by `worker.js`.
 
