@@ -106,6 +106,22 @@
     head.appendChild(sc);
     w.appendChild(head);
 
+    if ((r.shots || []).length) {
+      var board = el('div', 'cu-board' + (r.shots.length === 1 ? ' one' : ''));
+      r.shots.forEach(function (sh) {
+        var fig = el('figure', 'cu-shot');
+        var bar = el('div', 'cu-shot-bar'); bar.setAttribute('aria-hidden', 'true'); bar.appendChild(el('i')); bar.appendChild(el('i')); bar.appendChild(el('i'));
+        var host = sh.address; try { var u = new URL(sh.address); host = u.hostname + (u.pathname.length > 1 ? u.pathname : ''); } catch (e) {}
+        bar.appendChild(el('span', null, host)); fig.appendChild(bar);
+        var im = new Image(); im.src = '/api/checkup/shot?id=' + encodeURIComponent(r.id) + '&k=' + sh.k; im.alt = sh.label + ' as it looks today'; im.loading = 'lazy'; im.width = 1280; im.height = 800;
+        im.addEventListener('error', function () { fig.remove(); });
+        fig.appendChild(im);
+        var cap = el('figcaption', null, sh.label + ' today. '); cap.appendChild(link(sh.address, 'Open the page')); fig.appendChild(cap);
+        board.appendChild(fig);
+      });
+      w.appendChild(board);
+    }
+
     var v = r.verdict || {};
     if (v.choice) { var vb = el('div', 'cu-verdict'); vb.appendChild(el('h3', null, VERDICT[v.choice] || 'Our advice')); vb.appendChild(el('p', null, v.why)); w.appendChild(vb); }
 
@@ -119,7 +135,7 @@
     s3.appendChild(el('h3', null, 'Your wins, in three steps'));
     [['quick_win', 'Quick wins: start here', 'Small steps with what you already have. You will see the result within days.', f.this_week], ['high_potential', 'Your biggest potential: do these next', 'These change the most for your readers. Take them one at a time.', f.this_month], ['later', 'For later', 'A bigger step, once the rest is in place.', f.bigger_step]].forEach(function (g) {
       if (!(g[3] || []).length) return;
-      var box = el('div', 'cu-fix ' + g[0]); box.appendChild(el('h4', null, g[1])); box.appendChild(el('p', 'cu-hint', g[2]));
+      var box = el('div', 'cu-fix ' + g[0]); var hh = el('h4', null, g[1]); if (g[0] !== 'later') { var bd = el('span', 'cu-badge', g[0] === 'quick_win' ? '\u2713' : '\u2191'); bd.setAttribute('aria-hidden', 'true'); hh.insertBefore(bd, hh.firstChild); } box.appendChild(hh); box.appendChild(el('p', 'cu-hint', g[2]));
       var l = el('ol');
       g[3].forEach(function (x) { var li = el('li'); li.appendChild(el('b', null, x.title)); li.appendChild(document.createTextNode(x.how)); var tg = el('div'); if (x.tool) tg.appendChild(el('span', 'cu-tag', 'Tool: ' + x.tool)); if (x.rule >= 1 && x.rule <= 10) tg.appendChild(el('span', 'cu-tag', 'Rule ' + x.rule)); if (tg.childNodes.length) li.appendChild(tg); l.appendChild(li); });
       box.appendChild(l); s3.appendChild(box);

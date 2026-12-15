@@ -14,6 +14,7 @@ const MODEL_REPORT = "claude-opus-5-5";
 const MODEL_PICK = "claude-haiku-5-5";
 // US dollars per million tokens, from Anthropic's pricing page, December 2026.
 const PRICE = { [MODEL_REPORT]: [4, 20], [MODEL_PICK]: [0.1, 0.5] };
+const SHOT = { type: "screenshot", fullPage: false, viewport: { width: 1280, height: 800 } };
 const MAX_SCRAPES = 6; // home + up to 2 list pages + up to 3 document pages
 
 const json = (obj, status = 200) =>
@@ -78,7 +79,7 @@ async function firecrawl(env, cost, url, formats) {
   }
   const d = body.data, meta = d.metadata || {};
   cost.credits += Number(meta.creditsUsed) || 1;
-  return { ok: true, url: meta.url || meta.sourceURL || url, status: meta.statusCode || 200, title: meta.title || "", lang: meta.language || "", markdown: d.markdown || "", links: Array.isArray(d.links) ? d.links : [], html: d.rawHtml || "" };
+  return { ok: true, url: meta.url || meta.sourceURL || url, status: meta.statusCode || 200, title: meta.title || "", lang: meta.language || "", markdown: d.markdown || "", links: Array.isArray(d.links) ? d.links : [], html: d.rawHtml || "", shot: typeof d.screenshot === "string" ? d.screenshot : "" };
 }
 
 function detectSystem(html, wp) {
@@ -381,7 +382,7 @@ async function runCheckup(input, env, emit, cost) {
   const sitemap = await readSitemap(site, robotsText);
 
   await emit({ step: "Reading the home page" });
-  const home = await firecrawl(env, cost, site.href, ["markdown", "links", "rawHtml"]);
+  const home = await firecrawl(env, cost, site.href, ["markdown", "links", "rawHtml", SHOT]);
   if (!home.ok) throw new Error("We couldn't read " + site.hostname + ". The site may be down, or it may block automated readers.");
   const homeUrl = cleanUrl(home.url) || site;
   const system = detectSystem(home.html, wp);
@@ -401,7 +402,7 @@ async function runCheckup(input, env, emit, cost) {
   const lists = [];
   for (const u of listUrls) {
     await emit({ step: "Reading a list page", page: u });
-    const p = await firecrawl(env, cost, u, ["markdown", "links"]);
+    const p = await firecrawl(env, cost, u, lists.length ? ["markdown", "links"] : ["markdown", "links", SHOT]);
     if (p.ok) lists.push(p);
   }
 
@@ -416,7 +417,7 @@ async function runCheckup(input, env, emit, cost) {
   const items = [];
   for (const u of itemUrls) {
     await emit({ step: "Reading a document page", page: u });
-    const p = await firecrawl(env, cost, u, ["markdown", "links", "rawHtml"]);
+    const p = await firecrawl(env, cost, u, items.length ? ["markdown", "links", "rawHtml"] : ["markdown", "links", "rawHtml", SHOT]);
     if (p.ok) items.push(p);
   }
 
@@ -460,8 +461,11 @@ async function runCheckup(input, env, emit, cost) {
   let dollars = 0;
   for (const [m, u] of Object.entries(cost.models)) { const p = PRICE[m] || [0, 0]; dollars += u.input_tokens / 1e6 * p[0] + u.output_tokens / 1e6 * p[1]; }
   const tpl = TEMPLATES.find(t => t[0] === raw.closest_template);
+  // pictures for the top of the report: the home page, and a document page (or the list when no document page was found)
+  const second = items.find(p => p.shot) ? { p: items.find(p => p.shot), label: "One of your document pages" } : lists.find(p => p.shot) ? { p: lists.find(p => p.shot), label: "Your documents list" } : null;
+  const shotSources = [home.shot ? { k: "home", label: "Your home page", address: home.url, from: home.shot } : null, second ? { k: "doc", label: second.label, address: second.p.url, from: second.p.shot } : null].filter(Boolean);
   return {
-    version: 2, created: new Date().toISOString(), site: site.href, host: site.hostname,
+    version: 3, created: new Date().toISOString(), site: site.href, host: site.hostname,
     system: { key: system.key, name: SYSTEMS[system.key].name, evidence: raw.system_evidence || "" },
     library_name: raw.library_name || site.hostname, what_it_is: raw.what_it_is || "", size: raw.size || "",
     template: tpl ? { slug: tpl[0], name: tpl[1] } : null,
@@ -470,6 +474,7 @@ async function runCheckup(input, env, emit, cost) {
     verdict: raw.verdict || {}, not_checked: raw.not_checked || [],
     tools_allowed: SYSTEMS[system.key].tools.map(t => ({ name: t[0], price: t[1], does: t[2] })),
     pages_read: [{ kind: "Home page", address: home.url }, ...lists.map(p => ({ kind: "List page", address: p.url })), ...items.map(p => ({ kind: "Document page", address: p.url }))],
+    shotSources,
     cost: { firecrawl_pages: cost.scrapes, firecrawl_credits: cost.credits, models: cost.models, claude_dollars: Math.round(dollars * 1000) / 1000, seconds: Math.round((Date.now() - started) / 1000) }
   };
 }
@@ -500,6 +505,13 @@ export async function handleCheckup(req, env, ctx) {
     if (!/^[a-f0-9]{24}$/.test(id) || !env.CHECKUP_KV) return json({ error: "No such check-up." }, 404);
     const r = await env.CHECKUP_KV.get("r:" + id);
     return r ? new Response(r, { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "private, max-age=300", "X-Robots-Tag": "noindex" } }) : json({ error: "This check-up is no longer stored. Run it again." }, 404);
+  }
+  if (url.pathname === "/api/checkup/shot" && req.method === "GET") {
+    const id = url.searchParams.get("id") || "", k = url.searchParams.get("k") || "";
+    if (!/^[a-f0-9]{24}$/.test(id) || !/^(home|doc)$/.test(k) || !env.CHECKUP_KV) return new Response("Not found", { status: 404 });
+    const got = await env.CHECKUP_KV.getWithMetadata("s:" + id + ":" + k, { type: "arrayBuffer" });
+    if (!got || !got.value) return new Response("Not found", { status: 404 });
+    return new Response(got.value, { headers: { "Content-Type": (got.metadata && got.metadata.type) || "image/png", "Cache-Control": "public, max-age=604800", "X-Robots-Tag": "noindex", "X-Content-Type-Options": "nosniff" } });
   }
   if (url.pathname !== "/api/checkup" || req.method !== "POST") return json({ error: "Not found." }, 404);
   if (req.headers.get("Origin") && req.headers.get("Origin") !== url.origin) return json({ error: "Not allowed." }, 403);
@@ -549,6 +561,19 @@ export async function handleCheckup(req, env, ctx) {
       const report = await runCheckup(input, env, emit, cost);
       const id = await hashId(site.href + "|" + report.created + "|" + crypto.randomUUID());
       report.id = id;
+      report.shots = [];
+      for (const sh of report.shotSources || []) {
+        try {
+          const img = await fetch(sh.from, { signal: AbortSignal.timeout(15000) });
+          const type = img.headers.get("Content-Type") || "image/png";
+          const buf = await img.arrayBuffer();
+          if (img.ok && /^image\//.test(type) && buf.byteLength > 2000 && buf.byteLength < 6000000) {
+            await env.CHECKUP_KV.put("s:" + id + ":" + sh.k, buf, { expirationTtl: 60 * 60 * 24 * 90, metadata: { type } });
+            report.shots.push({ k: sh.k, label: sh.label, address: sh.address });
+          }
+        } catch {}
+      }
+      delete report.shotSources;
       await env.CHECKUP_KV.put("r:" + id, JSON.stringify(report), { expirationTtl: 60 * 60 * 24 * 90 });
       await env.CHECKUP_KV.put(siteKey, id, { expirationTtl: 60 * 60 * 24 });
       await emit({ done: true, id });
