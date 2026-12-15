@@ -15,7 +15,7 @@ It's the home page for eight sites built that way. All eight are free to read, q
 | [Strasbourg Record](https://strasbourgrecord.org) (preview) | | |
 | [World Trade Record](https://worldtraderecord.org) (preview) | | |
 | [Asia Climate Atlas](https://asiaclimateatlas.org) (with Nonprofit Builder) | | |
-| [Opening Closed Societies](https://openingclosedsocieties.org) (independent tribute; kept out of search engines, so not in llms.txt) | | |
+| [Evidence Desk](https://evidencedesk.org) (prototype for testing) | [evidencedesk](https://github.com/funkyfreedom/evidencedesk) | |
 
 The site is one page. The 36 power tools are a section of the home page (`#tools`), with screenshots in `public/img/tools/`. The old `/power-tools/` and `/contact/` addresses are redirected by `worker.js`.
 

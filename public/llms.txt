@@ -23,6 +23,7 @@
 - [Strasbourg Record](https://strasbourgrecord.org/): every judgment of the European Court of Human Rights joined to the record of its execution, by case, country and subject. Preview.
 - [World Trade Record](https://worldtraderecord.org/): the findings of WTO dispute rulings, quoted word for word, labelled and counted. Preview.
 - [Asia Climate Atlas](https://asiaclimateatlas.org/): a map of public climate finance across developing Asia and the Pacific: who pays, how much, for what, country by country. A joint project with Nonprofit Builder.
+- [Evidence Desk](https://evidencedesk.org/): a free, open-source prototype for human rights defenders who document violations. Hand in testimonies and reports; the AI codes who did what to whom, shows the gaps and drafts the legal analysis, and a person approves each draft.
 
 ## News
 
