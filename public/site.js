@@ -55,3 +55,31 @@ if (bar && form && 'IntersectionObserver' in window) {
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
   window.addEventListener('scroll', function () { if (cur) hide(); }, { passive: true });
 })();
+
+/* Power tools: show the tools for one audience. The five use-case groups stay, empty ones are hidden. ?for=lawyers opens the page filtered. */
+(function () {
+  var bar = document.querySelector('.ptfilter'); if (!bar) return;
+  var btns = bar.querySelectorAll('button'), tools = document.querySelectorAll('#tools article.pt'), count = bar.querySelector('.ptcount');
+  var by = document.querySelector('.ptby');
+  bar.hidden = false; if (by) by.hidden = false;
+  function apply(key, push) {
+    var shown = 0, label = '';
+    btns.forEach(function (b) { var on = b.getAttribute('data-for') === key; b.setAttribute('aria-pressed', String(on)); if (on) label = b.textContent; });
+    tools.forEach(function (a) { var ok = !key || (' ' + a.getAttribute('data-for') + ' ').indexOf(' ' + key + ' ') > -1; a.hidden = !ok; if (ok) shown++; });
+    document.querySelectorAll('#tools .ptgroup').forEach(function (g) {
+      var n = g.querySelectorAll('article.pt:not([hidden])').length; g.hidden = !n;
+      var link = document.querySelector('.jump a[href="#' + g.id + '"]'); if (link) link.parentNode.hidden = !n;
+    });
+    count.textContent = key ? shown + ' of ' + tools.length + ' tools for ' + label.toLowerCase().replace('ngos', 'NGOs') : 'All ' + tools.length + ' tools';
+    if (push && window.history && history.replaceState) {
+      var u = new URL(location.href), on = bar.querySelector('button[aria-pressed="true"]'), slug = on && on.getAttribute('data-slug');
+      if (slug) u.searchParams.set('for', slug); else u.searchParams.delete('for');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    }
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-for'), true); }); });
+  var want = new URLSearchParams(location.search).get('for'), start = '';
+  btns.forEach(function (b) { if (want && b.getAttribute('data-slug') === want) start = b.getAttribute('data-for'); });
+  apply(start, false);
+  if (start && !location.hash) { var t = document.getElementById('tools'); if (t) t.scrollIntoView(); }
+})();
