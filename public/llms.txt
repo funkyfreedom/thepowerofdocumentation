@@ -4,7 +4,7 @@
 
 ## Pages
 
-- [Home](https://thepowerofdocumentation.org/): one page with the argument, eight live projects, 36 power tools with how to use each, the four layers that make them possible (imagination, AI, cheap storage and, underneath them all, complete and open documentation), and a project form.
+- [Home](https://thepowerofdocumentation.org/): one page with the argument, eight live projects, 37 power tools with how to use each, the four layers that make them possible (imagination, AI, cheap storage and, underneath them all, complete and open documentation), and a project form.
 - [Imagine your digital library](https://thepowerofdocumentation.org/imagine-your-digital-library/): build a digital library one or two documentalists can run, with twelve templates, a Claude app that writes the build plan, ten rules, technical guidelines on preservation and hosting, and the tool setup (Claude, GitHub, Cloudflare, Firecrawl, Apify).
 - [Library check-up](https://thepowerofdocumentation.org/imagine-your-digital-library/check-up/): give the address of an existing online library (WordPress or another system) and get what already works, quick wins and its biggest potential, in the system it already uses.
 - [Ten rules for a digital library](https://thepowerofdocumentation.org/imagine-your-digital-library/ten-rules/)

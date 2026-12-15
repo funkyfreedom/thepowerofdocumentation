@@ -17,7 +17,7 @@ It's the home page for eight sites built that way. All eight are free to read, q
 | [Asia Climate Atlas](https://asiaclimateatlas.org) (with Nonprofit Builder) | | |
 | [Evidence Desk](https://evidencedesk.org) (prototype for testing) | [evidencedesk](https://github.com/funkyfreedom/evidencedesk) | |
 
-The site is one page. The 36 power tools are a section of the home page (`#tools`), with screenshots in `public/img/tools/`. The old `/power-tools/` and `/contact/` addresses are redirected by `worker.js`.
+The site is one page. The 37 power tools are a section of the home page (`#tools`), with screenshots in `public/img/tools/`. The old `/power-tools/` and `/contact/` addresses are redirected by `worker.js`.
 
 `public/how-we-made-it/` is a method page that is live but unlisted for now: it has `noindex`, and it is not in the menu or the sitemap. To release it, remove the `noindex` line, add it to `sitemap.xml` and link it.
 
