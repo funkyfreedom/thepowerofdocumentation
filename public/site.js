@@ -56,30 +56,59 @@ if (bar && form && 'IntersectionObserver' in window) {
   window.addEventListener('scroll', function () { if (cur) hide(); }, { passive: true });
 })();
 
-/* Power tools: show the tools for one audience. The five use-case groups stay, empty ones are hidden. ?for=lawyers opens the page filtered. */
+/* Power tools: one grid, two filters (who you are, what you want to do). The filters stay at the top; ?for=lawyers&use=claims opens the page filtered. */
 (function () {
   var bar = document.querySelector('.ptfilter'); if (!bar) return;
-  var btns = bar.querySelectorAll('button'), tools = document.querySelectorAll('#tools article.pt'), count = bar.querySelector('.ptcount');
-  var by = document.querySelector('.ptby');
-  bar.hidden = false; if (by) by.hidden = false;
-  function apply(key, push) {
-    var shown = 0, label = '';
-    btns.forEach(function (b) { var on = b.getAttribute('data-for') === key; b.setAttribute('aria-pressed', String(on)); if (on) label = b.textContent; });
-    tools.forEach(function (a) { var ok = !key || (' ' + a.getAttribute('data-for') + ' ').indexOf(' ' + key + ' ') > -1; a.hidden = !ok; if (ok) shown++; });
-    document.querySelectorAll('#tools .ptgroup').forEach(function (g) {
-      var n = g.querySelectorAll('article.pt:not([hidden])').length; g.hidden = !n;
-      var link = document.querySelector('.jump a[href="#' + g.id + '"]'); if (link) link.parentNode.hidden = !n;
+  var rows = bar.querySelectorAll('.ptf'), tools = document.querySelectorAll('#tools article.pt'), count = bar.querySelector('.ptcount');
+  var none = document.querySelector('.ptnone'), grid = document.querySelector('.ptall');
+  bar.hidden = false;
+  var state = { for: '', use: '' };
+  function row(key) { return bar.querySelector('.ptf[data-key="' + key + '"]'); }
+  function has(a, attr, v) { return !v || (' ' + a.getAttribute(attr) + ' ').indexOf(' ' + v + ' ') > -1; }
+  function render(fromClick) {
+    var shown = 0;
+    ['for', 'use'].forEach(function (k) {
+      row(k).querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === state[k])); });
     });
-    count.textContent = key ? shown + ' of ' + tools.length + ' tools for ' + label.toLowerCase().replace('ngos', 'NGOs') : 'All ' + tools.length + ' tools';
-    if (push && window.history && history.replaceState) {
-      var u = new URL(location.href), on = bar.querySelector('button[aria-pressed="true"]'), slug = on && on.getAttribute('data-slug');
-      if (slug) u.searchParams.set('for', slug); else u.searchParams.delete('for');
-      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    tools.forEach(function (a) { var ok = has(a, 'data-for', state.for) && has(a, 'data-use', state.use); a.hidden = !ok; if (ok) shown++; });
+    var fb = row('for').querySelector('[aria-pressed="true"]'), ub = row('use').querySelector('[aria-pressed="true"]');
+    var txt = '<b>' + shown + '</b> of ' + tools.length + ' tools';
+    if (state.for) txt += ' for ' + fb.textContent.toLowerCase().replace('ngos', 'NGOs');
+    if (state.use) txt += ' · ' + ub.textContent + ': ' + ub.getAttribute('data-sub');
+    count.innerHTML = txt;
+    if (none) none.hidden = shown > 0;
+    if (fromClick) {
+      var u = new URL(location.href);
+      ['for', 'use'].forEach(function (k) {
+        var on = row(k).querySelector('[aria-pressed="true"]'), slug = on && on.getAttribute('data-slug');
+        if (slug) u.searchParams.set(k, slug); else u.searchParams.delete(k);
+      });
+      if (window.history && history.replaceState) history.replaceState(null, '', u.pathname + u.search);
+      // If the filters are stuck at the top, bring the first matching tool into view under them.
+      var top = grid.getBoundingClientRect().top;
+      if (top < bar.offsetHeight) window.scrollTo({ top: window.scrollY + top - bar.offsetHeight - 12, behavior: 'auto' });
     }
   }
-  btns.forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-for'), true); }); });
-  var want = new URLSearchParams(location.search).get('for'), start = '';
-  btns.forEach(function (b) { if (want && b.getAttribute('data-slug') === want) start = b.getAttribute('data-for'); });
-  apply(start, false);
-  if (start && !location.hash) { var t = document.getElementById('tools'); if (t) t.scrollIntoView(); }
+  rows.forEach(function (r) {
+    var k = r.getAttribute('data-key');
+    r.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button'); if (!b) return;
+      state[k] = b.getAttribute('data-v'); render(true);
+    });
+  });
+  var reset = document.querySelector('.ptreset');
+  if (reset) reset.addEventListener('click', function () { state.for = ''; state.use = ''; render(true); });
+  // Start from the address: ?for=lawyers&use=claims, or an old #picture, #text, #claims, #case or #links link.
+  var q = new URLSearchParams(location.search);
+  ['for', 'use'].forEach(function (k) {
+    var want = q.get(k);
+    if (want) row(k).querySelectorAll('button').forEach(function (b) { if (b.getAttribute('data-slug') === want) state[k] = b.getAttribute('data-v'); });
+  });
+  var h = location.hash.slice(1);
+  if (row('use').querySelector('[data-v="' + h + '"]') && h) state.use = h;
+  render(false);
+  if ((state.for || state.use) && !location.hash) {
+    var go = function () { var t = document.getElementById('tools'); if (t) t.scrollIntoView(); };
+    go(); window.addEventListener('load', go, { once: true });
+  }
 })();

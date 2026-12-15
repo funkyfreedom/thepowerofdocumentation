@@ -17,7 +17,7 @@ It's the home page for eight sites built that way. All eight are free to read, q
 | [Asia Climate Atlas](https://asiaclimateatlas.org) (with Nonprofit Builder) | | |
 | [Evidence Desk](https://evidencedesk.org) (prototype for testing) | [evidencedesk](https://github.com/funkyfreedom/evidencedesk) | |
 
-The site is one page. The 37 power tools are a section of the home page (`#tools`), with screenshots in `public/img/tools/`. The old `/power-tools/` and `/contact/` addresses are redirected by `worker.js`.
+The site is one page. The 37 power tools are a section of the home page (`#tools`), with screenshots in `public/img/tools/`. They sit in one grid with two filters at the top, who you are (`data-for` on each tool) and what for (`data-use`); `?for=lawyers&use=claims` opens the page filtered, and the old `#picture`, `#text`, `#claims`, `#case` and `#links` links still work. The filter script is in `public/site.js`. The old `/power-tools/` and `/contact/` addresses are redirected by `worker.js`.
 
 `public/how-we-made-it/` is a method page that is live but unlisted for now: it has `noindex`, and it is not in the menu or the sitemap. To release it, remove the `noindex` line, add it to `sitemap.xml` and link it.
 
